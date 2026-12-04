@@ -1,0 +1,295 @@
+{
+  "asOf": "2026-12-04",
+  "statementUrl": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+  "statementDate": "2026-12-02",
+  "coreSignatories": [
+    "amazon",
+    "anthropic",
+    "apple",
+    "cloudflare",
+    "google",
+    "microsoft",
+    "openai",
+    "oracle"
+  ],
+  "companies": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "core": true,
+      "role": "Cloud, retail, infrastructure",
+      "primaryHost": "www.amazon.com",
+      "hosts": ["www.amazon.com", "amazon.com", "aws.amazon.com"],
+      "privatePki": {
+        "level": "ga",
+        "label": "GA — private PKI",
+        "detail": "AWS Private CA has issued ML-DSA certificates since November 2025; AWS KMS signs with ML-DSA."
+      },
+      "publicPki": {
+        "level": "none",
+        "label": "No public PQ certs",
+        "target": "No public PQ TLS certificate date",
+        "detail": "AWS Certificate Manager public certificates are still classically signed."
+      },
+      "detail": "Ships ML-DSA in AWS Private CA and AWS KMS for private PKI and code signing. Its public HTTPS endpoints use hybrid PQ key exchange, but classical certificates.",
+      "sources": [
+        {
+          "label": "AWS Private CA: ML-DSA certificates (Nov 2025)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/"
+        },
+        {
+          "label": "AWS post-quantum cryptography",
+          "url": "https://aws.amazon.com/security/post-quantum-cryptography/"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "core": true,
+      "role": "AI lab",
+      "primaryHost": "www.anthropic.com",
+      "hosts": ["www.anthropic.com", "anthropic.com", "claude.ai"],
+      "privatePki": {
+        "level": "none",
+        "label": "No PKI product",
+        "detail": "Anthropic does not operate a certificate authority or sell PKI services."
+      },
+      "publicPki": {
+        "level": "none",
+        "label": "No public PQ certs",
+        "target": "N/A — not a PKI operator",
+        "detail": "No public post-quantum certificate programme."
+      },
+      "detail": "Does not operate public PKI. Its own sites use hybrid PQ key exchange with classical (ECDSA) certificates. Anthropic published the AI-assisted lattice cryptanalysis that triggered the December 2026 alarm.",
+      "sources": [
+        {
+          "label": "Joint statement (Anthropic copy)",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        },
+        {
+          "label": "CIRG initial assessment of the lattice results",
+          "url": "https://cirg.org/statements/1/"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "core": true,
+      "role": "Devices, OS, browser, root program",
+      "primaryHost": "www.apple.com",
+      "hosts": ["www.apple.com", "apple.com", "support.apple.com"],
+      "privatePki": {
+        "level": "none",
+        "label": "No CA product",
+        "detail": "Apple operates a root program, not a public CA. It accepts certificates; it does not issue them."
+      },
+      "publicPki": {
+        "level": "committed",
+        "label": "Policy committed",
+        "target": "Operator applications late summer 2027; production date TBD",
+        "detail": "Published a Merkle Tree Certificate policy for TLS in September 2026. No Apple-trusted PQ certificate is served today."
+      },
+      "detail": "Shipped hybrid PQ key exchange and ML-DSA APIs in OS 26. Its Root Program has committed to Merkle Tree Certificates for public TLS, with MTC operator applications expected in late summer 2027.",
+      "sources": [
+        {
+          "label": "Apple quantum-secure cryptography (OS 26)",
+          "url": "https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web"
+        },
+        {
+          "label": "Apple MTC policy analysis (Sep 2026)",
+          "url": "https://postquantum.com/security-pqc/apple-mtc-policy-post-quantum/"
+        },
+        {
+          "label": "Apple Root Program",
+          "url": "https://github.com/apple/apple-root-program"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "core": true,
+      "role": "CDN, edge, CA (new)",
+      "primaryHost": "www.cloudflare.com",
+      "hosts": ["www.cloudflare.com", "cloudflare.com", "developers.cloudflare.com"],
+      "privatePki": {
+        "level": "ga",
+        "label": "GA — private PKI",
+        "detail": "Post-quantum authentication to origins using a private CA is already available."
+      },
+      "publicPki": {
+        "level": "committed",
+        "label": "Pilot complete; production targeted",
+        "target": "Q1 2027 — MTC issuance; end-2027 fully PQ",
+        "detail": "Ran the first MTC pilot with Chrome in 2026 (billions of certificates). Building a CA with MTC issuance targeted for Q1 2027."
+      },
+      "detail": "The most advanced public-web PQ certificate plan among the eight. Its own site uses hybrid PQ key exchange today, but still serves a classical certificate. Full company-wide PQ target moved from 2029 to 2027.",
+      "sources": [
+        {
+          "label": "Cloudflare: fully post-quantum in 2027",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/"
+        },
+        {
+          "label": "Cloudflare: PQ CA with Merkle Tree Certificates",
+          "url": "https://blog.cloudflare.com/pq-ca-with-mtcs/"
+        },
+        {
+          "label": "Cloudflare/Chrome MTC pilot",
+          "url": "https://blog.cloudflare.com/bootstrap-mtc/"
+        },
+        {
+          "label": "Cloudflare: PQ authentication to origins",
+          "url": "https://blog.cloudflare.com/post-quantum-authentication-to-origins/"
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "core": true,
+      "role": "Cloud, browser, root program, CA",
+      "primaryHost": "www.google.com",
+      "hosts": ["www.google.com", "google.com", "cloud.google.com"],
+      "privatePki": {
+        "level": "roadmap",
+        "label": "Roadmap — 2027",
+        "detail": "ML-DSA/SLH-DSA in Certificate Authority Service targeted for 2027; Cloud KMS PQC algorithms are GA."
+      },
+      "publicPki": {
+        "level": "pilot",
+        "label": "Pilot / roadmap",
+        "target": "2028 — Google Trust Services MTC",
+        "detail": "Chrome published a four-stage PQ authentication roadmap and is piloting MTCs with Cloudflare. Google Trust Services targets MTCs in 2028."
+      },
+      "detail": "Chrome's PQ authentication roadmap explicitly says PQ HTTPS is staged over years, not live. Google Cloud has hybrid PQ key exchange on API endpoints today; public PQ certificates are a 2028 target.",
+      "sources": [
+        {
+          "label": "Chrome: Post-Quantum HTTPS Authentication Roadmap",
+          "url": "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/"
+        },
+        {
+          "label": "Google Cloud PQC roadmap (Aug 2026)",
+          "url": "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
+        },
+        {
+          "label": "Chrome Quantum-resistant Root Program policy",
+          "url": "https://googlechrome.github.io/chromerootprogram/cqrp/draft-policy"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "core": true,
+      "role": "Cloud, OS, enterprise PKI",
+      "primaryHost": "www.microsoft.com",
+      "hosts": ["www.microsoft.com", "microsoft.com", "azure.microsoft.com"],
+      "privatePki": {
+        "level": "ga",
+        "label": "GA — private PKI",
+        "detail": "AD CS on Windows Server 2025 can build ML-DSA CAs and issue ML-DSA certificates (GA May 2026)."
+      },
+      "publicPki": {
+        "level": "pilot",
+        "label": "Pilot — test roots only",
+        "target": "No public date; ML-DSA-87 test roots",
+        "detail": "Microsoft's Trusted Root Program PQC pilot uses ML-DSA-87 roots that are explicitly test-only, not publicly trusted and not for production. No public PQ certificate is served today."
+      },
+      "detail": "The strongest private-PKI story among the eight: ML-DSA is generally available in AD CS, but it requires a new parallel CA hierarchy. Public HTTPS certificates remain classical.",
+      "sources": [
+        {
+          "label": "Microsoft Learn: ML-DSA support in AD CS",
+          "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview"
+        },
+        {
+          "label": "Microsoft Trusted Root: PQC pilot requirements",
+          "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/PQC%20Pilot%20Program.md"
+        },
+        {
+          "label": "Microsoft: post-quantum authentication testing",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/08/post-quantum-authentication-why-organizations-should-start-testing-certificate-ecosystems-now/"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "core": true,
+      "role": "AI lab",
+      "primaryHost": "openai.com",
+      "hosts": ["openai.com", "www.openai.com", "chatgpt.com"],
+      "privatePki": {
+        "level": "none",
+        "label": "No PKI product",
+        "detail": "OpenAI does not operate a certificate authority or sell PKI services."
+      },
+      "publicPki": {
+        "level": "none",
+        "label": "No public PQ certs",
+        "target": "N/A — not a PKI operator",
+        "detail": "No public post-quantum certificate programme."
+      },
+      "detail": "Does not operate public PKI. Its sites use hybrid PQ key exchange with classical (ECDSA) certificates. It hosted the joint statement but has no PQ certificate deployment.",
+      "sources": [
+        {
+          "label": "Joint statement (OpenAI copy)",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "core": true,
+      "role": "Cloud, database, enterprise software",
+      "primaryHost": "www.oracle.com",
+      "hosts": ["www.oracle.com", "oracle.com", "cloud.oracle.com"],
+      "privatePki": {
+        "level": "limited",
+        "label": "Limited — testing",
+        "detail": "Oracle Database 19c can use ML-DSA certificates, but its own docs recommend self-signed certificates for development and internal testing."
+      },
+      "publicPki": {
+        "level": "none",
+        "label": "No public PQ certs",
+        "target": "No public PQ TLS certificate date",
+        "detail": "Oracle says public CAs do not yet broadly issue ML-DSA certificates for production TLS."
+      },
+      "detail": "Database-level PQ support exists for ML-KEM key exchange and ML-DSA signatures. Oracle's own guidance stops short of public TLS because the CA/trust ecosystem is not ready.",
+      "sources": [
+        {
+          "label": "Oracle Database: post-quantum cryptography",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/dbseg/post-quantum-cryptography-reference.html"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "core": false,
+      "role": "Social platforms, AI",
+      "primaryHost": "www.meta.com",
+      "hosts": ["www.meta.com", "meta.com", "facebook.com"],
+      "privatePki": {
+        "level": "none",
+        "label": "No known PQ PKI",
+        "detail": "No publicly documented PQ certificate programme."
+      },
+      "publicPki": {
+        "level": "none",
+        "label": "No public PQ certs",
+        "target": "No public PQ TLS certificate date",
+        "detail": "No publicly documented MTC or PQ root commitment."
+      },
+      "detail": "Meta appears in Anthropic's copy of the joint statement but not in OpenAI's. It is shown separately and excluded from the eight-signatory counters. Its sites use hybrid PQ key exchange with classical certificates.",
+      "sources": [
+        {
+          "label": "Joint statement (Anthropic copy lists Meta)",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        }
+      ]
+    }
+  ]
+}

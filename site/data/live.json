@@ -1,0 +1,2077 @@
+{
+  "generatedAt": "2026-12-04T02:13:00.190Z",
+  "date": "2026-12-04",
+  "runId": null,
+  "summary": {
+    "signatories": 8,
+    "pqKemPrimary": 8,
+    "pqCertPrimary": 0,
+    "pqKemAny": 8,
+    "pqCertAny": 0,
+    "hostsChecked": 27,
+    "hostsOk": 27,
+    "hostsFailed": 0
+  },
+  "companies": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "core": true,
+      "primaryHost": "www.amazon.com",
+      "results": [
+        {
+          "host": "www.amazon.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "www.amazon.com",
+            "issuer": "Amazon RSA 2048 M04",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Jan 11 23:59:59 2027 GMT",
+            "chain": [
+              {
+                "subject": "www.amazon.com",
+                "issuer": "Amazon RSA 2048 M04",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 11 23:59:59 2027 GMT"
+              },
+              {
+                "subject": "Amazon RSA 2048 M04",
+                "issuer": "Amazon Root CA 1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Aug 23 22:26:35 2030 GMT"
+              },
+              {
+                "subject": "Amazon Root CA 1",
+                "issuer": "Starfield Services Root Certificate Authority - G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Dec 31 01:00:00 2037 GMT"
+              },
+              {
+                "subject": "Starfield Services Root Certificate Authority - G2",
+                "issuer": "Starfield Services Root Certificate Authority - G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Dec 31 23:59:59 2037 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "amazon.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519",
+          "pqKem": false,
+          "cert": {
+            "subject": "*.peg.a2z.com",
+            "issuer": "GeoTrust TLS RSA CA G1",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Apr  5 23:59:59 2027 GMT",
+            "chain": [
+              {
+                "subject": "*.peg.a2z.com",
+                "issuer": "GeoTrust TLS RSA CA G1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Apr  5 23:59:59 2027 GMT"
+              },
+              {
+                "subject": "GeoTrust TLS RSA CA G1",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Nov  2 12:23:37 2027 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "VeriSign Class 3 Public Primary Certification Authority - G5",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Apr  2 23:59:59 2028 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "aws.amazon.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "aws.amazon.com",
+            "issuer": "Amazon RSA 2048 M04",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Mar  4 23:59:59 2027 GMT",
+            "chain": [
+              {
+                "subject": "aws.amazon.com",
+                "issuer": "Amazon RSA 2048 M04",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Mar  4 23:59:59 2027 GMT"
+              },
+              {
+                "subject": "Amazon RSA 2048 M04",
+                "issuer": "Amazon Root CA 1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Aug 23 22:26:35 2030 GMT"
+              },
+              {
+                "subject": "Amazon Root CA 1",
+                "issuer": "Starfield Services Root Certificate Authority - G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Dec 31 01:00:00 2037 GMT"
+              },
+              {
+                "subject": "Starfield Services Root Certificate Authority - G2",
+                "issuer": "Starfield Services Root Certificate Authority - G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Dec 31 23:59:59 2037 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.amazon.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "www.amazon.com",
+          "issuer": "Amazon RSA 2048 M04",
+          "signature": "RSA-SHA256",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "key": "RSA",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "pq": false,
+          "validTo": "Jan 11 23:59:59 2027 GMT",
+          "chain": [
+            {
+              "subject": "www.amazon.com",
+              "issuer": "Amazon RSA 2048 M04",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jan 11 23:59:59 2027 GMT"
+            },
+            {
+              "subject": "Amazon RSA 2048 M04",
+              "issuer": "Amazon Root CA 1",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Aug 23 22:26:35 2030 GMT"
+            },
+            {
+              "subject": "Amazon Root CA 1",
+              "issuer": "Starfield Services Root Certificate Authority - G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Dec 31 01:00:00 2037 GMT"
+            },
+            {
+              "subject": "Starfield Services Root Certificate Authority - G2",
+              "issuer": "Starfield Services Root Certificate Authority - G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Dec 31 23:59:59 2037 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "core": true,
+      "primaryHost": "www.anthropic.com",
+      "results": [
+        {
+          "host": "www.anthropic.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "www.anthropic.com",
+            "issuer": "YE1",
+            "signature": "ECDSA P-384",
+            "signatureOid": "1.2.840.10045.4.3.3",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb  1 15:26:22 2027 GMT",
+            "chain": [
+              {
+                "subject": "www.anthropic.com",
+                "issuer": "YE1",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb  1 15:26:22 2027 GMT"
+              },
+              {
+                "subject": "YE1",
+                "issuer": "Root YE",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2028 GMT"
+              },
+              {
+                "subject": "Root YE",
+                "issuer": "ISRG Root X2",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X2",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X1",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  4 11:04:38 2035 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "anthropic.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "anthropic.com",
+            "issuer": "YE2",
+            "signature": "ECDSA P-384",
+            "signatureOid": "1.2.840.10045.4.3.3",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb  1 18:24:43 2027 GMT",
+            "chain": [
+              {
+                "subject": "anthropic.com",
+                "issuer": "YE2",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb  1 18:24:43 2027 GMT"
+              },
+              {
+                "subject": "YE2",
+                "issuer": "Root YE",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2028 GMT"
+              },
+              {
+                "subject": "Root YE",
+                "issuer": "ISRG Root X2",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X2",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X1",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  4 11:04:38 2035 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "claude.ai",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "claude.ai",
+            "issuer": "YE2",
+            "signature": "ECDSA P-384",
+            "signatureOid": "1.2.840.10045.4.3.3",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb  6 13:43:36 2027 GMT",
+            "chain": [
+              {
+                "subject": "claude.ai",
+                "issuer": "YE2",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb  6 13:43:36 2027 GMT"
+              },
+              {
+                "subject": "YE2",
+                "issuer": "Root YE",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2028 GMT"
+              },
+              {
+                "subject": "Root YE",
+                "issuer": "ISRG Root X2",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X2",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X1",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  4 11:04:38 2035 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.anthropic.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "www.anthropic.com",
+          "issuer": "YE1",
+          "signature": "ECDSA P-384",
+          "signatureOid": "1.2.840.10045.4.3.3",
+          "key": "EC (prime256v1)",
+          "keyOid": "1.2.840.10045.2.1",
+          "pq": false,
+          "validTo": "Feb  1 15:26:22 2027 GMT",
+          "chain": [
+            {
+              "subject": "www.anthropic.com",
+              "issuer": "YE1",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Feb  1 15:26:22 2027 GMT"
+            },
+            {
+              "subject": "YE1",
+              "issuer": "Root YE",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Sep  2 23:59:59 2028 GMT"
+            },
+            {
+              "subject": "Root YE",
+              "issuer": "ISRG Root X2",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Sep  2 23:59:59 2032 GMT"
+            },
+            {
+              "subject": "ISRG Root X2",
+              "issuer": "ISRG Root X1",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Sep  2 23:59:59 2032 GMT"
+            },
+            {
+              "subject": "ISRG Root X1",
+              "issuer": "ISRG Root X1",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jun  4 11:04:38 2035 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "core": true,
+      "primaryHost": "www.apple.com",
+      "results": [
+        {
+          "host": "www.apple.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "www.apple.com",
+            "issuer": "Apple Public EV Server RSA CA 1 - G1",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "May 13 17:54:00 2027 GMT",
+            "chain": [
+              {
+                "subject": "www.apple.com",
+                "issuer": "Apple Public EV Server RSA CA 1 - G1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "May 13 17:54:00 2027 GMT"
+              },
+              {
+                "subject": "Apple Public EV Server RSA CA 1 - G1",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Apr 10 23:59:59 2030 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "apple.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "apple.com",
+            "issuer": "Apple Public EV Server ECC CA 1 - G1",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb  9 20:22:52 2027 GMT",
+            "chain": [
+              {
+                "subject": "apple.com",
+                "issuer": "Apple Public EV Server ECC CA 1 - G1",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb  9 20:22:52 2027 GMT"
+              },
+              {
+                "subject": "Apple Public EV Server ECC CA 1 - G1",
+                "issuer": "DigiCert Global Root G3",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Apr 10 23:59:59 2030 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G3",
+                "issuer": "DigiCert Global Root G3",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "support.apple.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "download.info.apple.com",
+            "issuer": "Apple Public EV Server RSA CA 1 - G1",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "May 18 17:29:05 2027 GMT",
+            "chain": [
+              {
+                "subject": "download.info.apple.com",
+                "issuer": "Apple Public EV Server RSA CA 1 - G1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "May 18 17:29:05 2027 GMT"
+              },
+              {
+                "subject": "Apple Public EV Server RSA CA 1 - G1",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Apr 10 23:59:59 2030 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.apple.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "www.apple.com",
+          "issuer": "Apple Public EV Server RSA CA 1 - G1",
+          "signature": "RSA-SHA256",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "key": "RSA",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "pq": false,
+          "validTo": "May 13 17:54:00 2027 GMT",
+          "chain": [
+            {
+              "subject": "www.apple.com",
+              "issuer": "Apple Public EV Server RSA CA 1 - G1",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "May 13 17:54:00 2027 GMT"
+            },
+            {
+              "subject": "Apple Public EV Server RSA CA 1 - G1",
+              "issuer": "DigiCert Global Root G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Apr 10 23:59:59 2030 GMT"
+            },
+            {
+              "subject": "DigiCert Global Root G2",
+              "issuer": "DigiCert Global Root G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jan 15 12:00:00 2038 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "core": true,
+      "primaryHost": "www.cloudflare.com",
+      "results": [
+        {
+          "host": "www.cloudflare.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "www.cloudflare.com",
+            "issuer": "WE1",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb 14 18:06:04 2027 GMT",
+            "chain": [
+              {
+                "subject": "www.cloudflare.com",
+                "issuer": "WE1",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 14 18:06:04 2027 GMT"
+              },
+              {
+                "subject": "WE1",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "cloudflare.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "cloudflare.com",
+            "issuer": "WE1",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb  1 23:47:08 2027 GMT",
+            "chain": [
+              {
+                "subject": "cloudflare.com",
+                "issuer": "WE1",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb  1 23:47:08 2027 GMT"
+              },
+              {
+                "subject": "WE1",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "developers.cloudflare.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "developers.cloudflare.com",
+            "issuer": "YE2",
+            "signature": "ECDSA P-384",
+            "signatureOid": "1.2.840.10045.4.3.3",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Mar  3 06:35:15 2027 GMT",
+            "chain": [
+              {
+                "subject": "developers.cloudflare.com",
+                "issuer": "YE2",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Mar  3 06:35:15 2027 GMT"
+              },
+              {
+                "subject": "YE2",
+                "issuer": "Root YE",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2028 GMT"
+              },
+              {
+                "subject": "Root YE",
+                "issuer": "ISRG Root X2",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X2",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Sep  2 23:59:59 2032 GMT"
+              },
+              {
+                "subject": "ISRG Root X1",
+                "issuer": "ISRG Root X1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  4 11:04:38 2035 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.cloudflare.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "www.cloudflare.com",
+          "issuer": "WE1",
+          "signature": "ECDSA P-256",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "key": "EC (prime256v1)",
+          "keyOid": "1.2.840.10045.2.1",
+          "pq": false,
+          "validTo": "Feb 14 18:06:04 2027 GMT",
+          "chain": [
+            {
+              "subject": "www.cloudflare.com",
+              "issuer": "WE1",
+              "signature": "ECDSA P-256",
+              "signatureOid": "1.2.840.10045.4.3.2",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Feb 14 18:06:04 2027 GMT"
+            },
+            {
+              "subject": "WE1",
+              "issuer": "GTS Root R4",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Feb 20 14:00:00 2029 GMT"
+            },
+            {
+              "subject": "GTS Root R4",
+              "issuer": "GlobalSign Root CA",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Jan 28 00:00:42 2028 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "core": true,
+      "primaryHost": "www.google.com",
+      "results": [
+        {
+          "host": "www.google.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "www.google.com",
+            "issuer": "WE2",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Jan 26 08:29:36 2027 GMT",
+            "chain": [
+              {
+                "subject": "www.google.com",
+                "issuer": "WE2",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 26 08:29:36 2027 GMT"
+              },
+              {
+                "subject": "WE2",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "google.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "*.google.com",
+            "issuer": "WE2",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Jan 26 08:26:49 2027 GMT",
+            "chain": [
+              {
+                "subject": "*.google.com",
+                "issuer": "WE2",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 26 08:26:49 2027 GMT"
+              },
+              {
+                "subject": "WE2",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "cloud.google.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "*.google.com",
+            "issuer": "WE2",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Jan 26 08:26:49 2027 GMT",
+            "chain": [
+              {
+                "subject": "*.google.com",
+                "issuer": "WE2",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 26 08:26:49 2027 GMT"
+              },
+              {
+                "subject": "WE2",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.google.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "www.google.com",
+          "issuer": "WE2",
+          "signature": "ECDSA P-256",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "key": "EC (prime256v1)",
+          "keyOid": "1.2.840.10045.2.1",
+          "pq": false,
+          "validTo": "Jan 26 08:29:36 2027 GMT",
+          "chain": [
+            {
+              "subject": "www.google.com",
+              "issuer": "WE2",
+              "signature": "ECDSA P-256",
+              "signatureOid": "1.2.840.10045.4.3.2",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Jan 26 08:29:36 2027 GMT"
+            },
+            {
+              "subject": "WE2",
+              "issuer": "GTS Root R4",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Feb 20 14:00:00 2029 GMT"
+            },
+            {
+              "subject": "GTS Root R4",
+              "issuer": "GlobalSign Root CA",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Jan 28 00:00:42 2028 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "core": true,
+      "primaryHost": "www.microsoft.com",
+      "results": [
+        {
+          "host": "www.microsoft.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "www.microsoft.com",
+            "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+            "signature": "RSA-SHA384",
+            "signatureOid": "1.2.840.113549.1.1.12",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Jan 17 19:55:21 2027 GMT",
+            "chain": [
+              {
+                "subject": "www.microsoft.com",
+                "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 17 19:55:21 2027 GMT"
+              },
+              {
+                "subject": "Microsoft TLS G2 RSA CA OCSP 04",
+                "issuer": "Microsoft TLS RSA Root G2",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  3 20:02:59 2029 GMT"
+              },
+              {
+                "subject": "Microsoft TLS RSA Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun 19 23:59:59 2029 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "microsoft.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "microsoft.com",
+            "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+            "signature": "RSA-SHA384",
+            "signatureOid": "1.2.840.113549.1.1.12",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Jan 30 14:50:49 2027 GMT",
+            "chain": [
+              {
+                "subject": "microsoft.com",
+                "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 30 14:50:49 2027 GMT"
+              },
+              {
+                "subject": "Microsoft TLS G2 RSA CA OCSP 04",
+                "issuer": "Microsoft TLS RSA Root G2",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  3 20:02:59 2029 GMT"
+              },
+              {
+                "subject": "Microsoft TLS RSA Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun 19 23:59:59 2029 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "azure.microsoft.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "azure.microsoft.com",
+            "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+            "signature": "RSA-SHA384",
+            "signatureOid": "1.2.840.113549.1.1.12",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Apr  2 19:05:38 2027 GMT",
+            "chain": [
+              {
+                "subject": "azure.microsoft.com",
+                "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Apr  2 19:05:38 2027 GMT"
+              },
+              {
+                "subject": "Microsoft TLS G2 RSA CA OCSP 04",
+                "issuer": "Microsoft TLS RSA Root G2",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  3 20:02:59 2029 GMT"
+              },
+              {
+                "subject": "Microsoft TLS RSA Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA384",
+                "signatureOid": "1.2.840.113549.1.1.12",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun 19 23:59:59 2029 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.microsoft.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "www.microsoft.com",
+          "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+          "signature": "RSA-SHA384",
+          "signatureOid": "1.2.840.113549.1.1.12",
+          "key": "RSA",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "pq": false,
+          "validTo": "Jan 17 19:55:21 2027 GMT",
+          "chain": [
+            {
+              "subject": "www.microsoft.com",
+              "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+              "signature": "RSA-SHA384",
+              "signatureOid": "1.2.840.113549.1.1.12",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jan 17 19:55:21 2027 GMT"
+            },
+            {
+              "subject": "Microsoft TLS G2 RSA CA OCSP 04",
+              "issuer": "Microsoft TLS RSA Root G2",
+              "signature": "RSA-SHA384",
+              "signatureOid": "1.2.840.113549.1.1.12",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jun  3 20:02:59 2029 GMT"
+            },
+            {
+              "subject": "Microsoft TLS RSA Root G2",
+              "issuer": "DigiCert Global Root G2",
+              "signature": "RSA-SHA384",
+              "signatureOid": "1.2.840.113549.1.1.12",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jun 19 23:59:59 2029 GMT"
+            },
+            {
+              "subject": "DigiCert Global Root G2",
+              "issuer": "DigiCert Global Root G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jan 15 12:00:00 2038 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "core": true,
+      "primaryHost": "openai.com",
+      "results": [
+        {
+          "host": "openai.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "openai.com",
+            "issuer": "WE1",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb 12 06:25:38 2027 GMT",
+            "chain": [
+              {
+                "subject": "openai.com",
+                "issuer": "WE1",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 12 06:25:38 2027 GMT"
+              },
+              {
+                "subject": "WE1",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "www.openai.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "openai.com",
+            "issuer": "WE1",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb 12 06:25:38 2027 GMT",
+            "chain": [
+              {
+                "subject": "openai.com",
+                "issuer": "WE1",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 12 06:25:38 2027 GMT"
+              },
+              {
+                "subject": "WE1",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "chatgpt.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "chatgpt.com",
+            "issuer": "WE1",
+            "signature": "ECDSA P-256",
+            "signatureOid": "1.2.840.10045.4.3.2",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb 16 22:08:19 2027 GMT",
+            "chain": [
+              {
+                "subject": "chatgpt.com",
+                "issuer": "WE1",
+                "signature": "ECDSA P-256",
+                "signatureOid": "1.2.840.10045.4.3.2",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 16 22:08:19 2027 GMT"
+              },
+              {
+                "subject": "WE1",
+                "issuer": "GTS Root R4",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb 20 14:00:00 2029 GMT"
+              },
+              {
+                "subject": "GTS Root R4",
+                "issuer": "GlobalSign Root CA",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 28 00:00:42 2028 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "openai.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "openai.com",
+          "issuer": "WE1",
+          "signature": "ECDSA P-256",
+          "signatureOid": "1.2.840.10045.4.3.2",
+          "key": "EC (prime256v1)",
+          "keyOid": "1.2.840.10045.2.1",
+          "pq": false,
+          "validTo": "Feb 12 06:25:38 2027 GMT",
+          "chain": [
+            {
+              "subject": "openai.com",
+              "issuer": "WE1",
+              "signature": "ECDSA P-256",
+              "signatureOid": "1.2.840.10045.4.3.2",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Feb 12 06:25:38 2027 GMT"
+            },
+            {
+              "subject": "WE1",
+              "issuer": "GTS Root R4",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Feb 20 14:00:00 2029 GMT"
+            },
+            {
+              "subject": "GTS Root R4",
+              "issuer": "GlobalSign Root CA",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Jan 28 00:00:42 2028 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "core": true,
+      "primaryHost": "www.oracle.com",
+      "results": [
+        {
+          "host": "www.oracle.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "www-cs-02.oracle.com",
+            "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+            "signature": "ECDSA P-384",
+            "signatureOid": "1.2.840.10045.4.3.3",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Feb  7 23:59:59 2027 GMT",
+            "chain": [
+              {
+                "subject": "www-cs-02.oracle.com",
+                "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Feb  7 23:59:59 2027 GMT"
+              },
+              {
+                "subject": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+                "issuer": "DigiCert Global Root G3",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Apr 13 23:59:59 2031 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G3",
+                "issuer": "DigiCert Global Root G3",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "oracle.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "oracle.com",
+            "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Jun  6 23:59:59 2027 GMT",
+            "chain": [
+              {
+                "subject": "oracle.com",
+                "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jun  6 23:59:59 2027 GMT"
+              },
+              {
+                "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Sep 23 23:59:59 2030 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "cloud.oracle.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "oci-console-01.cloud.oracle.com",
+            "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+            "signature": "ECDSA P-384",
+            "signatureOid": "1.2.840.10045.4.3.3",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Apr 30 23:59:59 2027 GMT",
+            "chain": [
+              {
+                "subject": "oci-console-01.cloud.oracle.com",
+                "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Apr 30 23:59:59 2027 GMT"
+              },
+              {
+                "subject": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+                "issuer": "DigiCert Global Root G3",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Apr 13 23:59:59 2031 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G3",
+                "issuer": "DigiCert Global Root G3",
+                "signature": "ECDSA P-384",
+                "signatureOid": "1.2.840.10045.4.3.3",
+                "key": "EC (secp384r1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.oracle.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "www-cs-02.oracle.com",
+          "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "signature": "ECDSA P-384",
+          "signatureOid": "1.2.840.10045.4.3.3",
+          "key": "EC (prime256v1)",
+          "keyOid": "1.2.840.10045.2.1",
+          "pq": false,
+          "validTo": "Feb  7 23:59:59 2027 GMT",
+          "chain": [
+            {
+              "subject": "www-cs-02.oracle.com",
+              "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (prime256v1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Feb  7 23:59:59 2027 GMT"
+            },
+            {
+              "subject": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+              "issuer": "DigiCert Global Root G3",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Apr 13 23:59:59 2031 GMT"
+            },
+            {
+              "subject": "DigiCert Global Root G3",
+              "issuer": "DigiCert Global Root G3",
+              "signature": "ECDSA P-384",
+              "signatureOid": "1.2.840.10045.4.3.3",
+              "key": "EC (secp384r1)",
+              "keyOid": "1.2.840.10045.2.1",
+              "pq": false,
+              "validTo": "Jan 15 12:00:00 2038 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "core": false,
+      "primaryHost": "www.meta.com",
+      "results": [
+        {
+          "host": "www.meta.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "*.www.meta.com",
+            "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Dec 11 23:59:59 2026 GMT",
+            "chain": [
+              {
+                "subject": "*.www.meta.com",
+                "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Dec 11 23:59:59 2026 GMT"
+              },
+              {
+                "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Mar 29 23:59:59 2031 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "meta.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "*.meta.com",
+            "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "RSA",
+            "keyOid": "1.2.840.113549.1.1.1",
+            "pq": false,
+            "validTo": "Dec 11 23:59:59 2026 GMT",
+            "chain": [
+              {
+                "subject": "*.meta.com",
+                "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Dec 11 23:59:59 2026 GMT"
+              },
+              {
+                "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Mar 29 23:59:59 2031 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        },
+        {
+          "host": "facebook.com",
+          "ok": true,
+          "tlsVersion": "TLSv1.3",
+          "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+          "group": "X25519MLKEM768",
+          "pqKem": true,
+          "cert": {
+            "subject": "*.facebook.com",
+            "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+            "signature": "RSA-SHA256",
+            "signatureOid": "1.2.840.113549.1.1.11",
+            "key": "EC (prime256v1)",
+            "keyOid": "1.2.840.10045.2.1",
+            "pq": false,
+            "validTo": "Dec 11 23:59:59 2026 GMT",
+            "chain": [
+              {
+                "subject": "*.facebook.com",
+                "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "EC (prime256v1)",
+                "keyOid": "1.2.840.10045.2.1",
+                "pq": false,
+                "validTo": "Dec 11 23:59:59 2026 GMT"
+              },
+              {
+                "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Mar 29 23:59:59 2031 GMT"
+              },
+              {
+                "subject": "DigiCert Global Root G2",
+                "issuer": "DigiCert Global Root G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "pq": false,
+                "validTo": "Jan 15 12:00:00 2038 GMT"
+              }
+            ]
+          }
+        }
+      ],
+      "primary": {
+        "host": "www.meta.com",
+        "ok": true,
+        "tlsVersion": "TLSv1.3",
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+        "group": "X25519MLKEM768",
+        "pqKem": true,
+        "cert": {
+          "subject": "*.www.meta.com",
+          "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "signature": "RSA-SHA256",
+          "signatureOid": "1.2.840.113549.1.1.11",
+          "key": "RSA",
+          "keyOid": "1.2.840.113549.1.1.1",
+          "pq": false,
+          "validTo": "Dec 11 23:59:59 2026 GMT",
+          "chain": [
+            {
+              "subject": "*.www.meta.com",
+              "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Dec 11 23:59:59 2026 GMT"
+            },
+            {
+              "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+              "issuer": "DigiCert Global Root G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Mar 29 23:59:59 2031 GMT"
+            },
+            {
+              "subject": "DigiCert Global Root G2",
+              "issuer": "DigiCert Global Root G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "pq": false,
+              "validTo": "Jan 15 12:00:00 2038 GMT"
+            }
+          ]
+        }
+      },
+      "pqKemAny": true,
+      "pqCertAny": false
+    }
+  ]
+}

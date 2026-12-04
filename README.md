@@ -1,0 +1,99 @@
+# PQ HTTPS Reality Check
+
+A public dashboard that separates two things the December 2026 headlines blurred:
+
+- **Post-quantum key exchange** — hybrid `X25519MLKEM768` in the TLS handshake.
+- **Post-quantum certificate signatures** — an ML-DSA, SLH-DSA or Merkle Tree Certificate authenticating the site.
+
+The eight companies named in OpenAI's copy of the [joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) all negotiate hybrid post-quantum key exchange on their primary website. **None serves a post-quantum-signed HTTPS certificate.** That gap is the story.
+
+Live page: deploy `site/` with GitHub Pages (see below).
+
+## What the page contains
+
+- Counter cards for key exchange, certificates, public PQ certificate plans and private PKI shipped.
+- A per-company table with the negotiated TLS group, parsed certificate signature, issuer and key type.
+- An expandable table of every hostname probed.
+- A curated capability table covering private PKI, public WebPKI status and earliest public PQ certificate targets, with primary-source links.
+- Claim-by-claim fact checks of the NSA, Cloudflare and joint-statement headlines.
+- A daily trend chart built from committed history snapshots.
+- Methodology, limits and a source list.
+
+## How the live check works
+
+`scripts/check.mjs` opens a TLS 1.3 connection to three first-party hostnames per company (27 in total, including Meta):
+
+1. Reads the negotiated key-exchange group with `socket.getEphemeralKeyInfo()`. It counts as PQ when the name contains `MLKEM`.
+2. Parses the leaf certificate's DER bytes to get the outer `signatureAlgorithm` OID. It also walks the served chain. PQ means ML-DSA, SLH-DSA or an MTC OID.
+3. Retries up to three times, with one fallback handshake that does not pin TLS 1.3.
+4. Writes `site/data/live.json` and appends one snapshot per UTC day to `site/data/history.json`.
+
+No HTTP request is made, and certificate trust is not graded. The probe reports what the server actually sent. A CDN edge may terminate TLS rather than the company's origin.
+
+`scripts/build.mjs` renders `site/index.html` from the curated `data/companies.json` plus the latest live and history JSON. There are no runtime dependencies.
+
+## Run it locally
+
+You need **Node.js 24 or newer** (OpenSSL 3.5, which knows `X25519MLKEM768`). Node 22 will handshake but cannot negotiate or report the hybrid group.
+
+```sh
+npm run check   # probe 27 hostnames, write live.json + history.json
+npm run build   # render site/index.html
+npm run update  # both
+```
+
+Preview the static site:
+
+```sh
+python3 -m http.server 8765 -d site
+# http://localhost:8765
+```
+
+## Daily updates and deployment
+
+`.github/workflows/update.yml` runs at **06:17 UTC every day**, and on manual dispatch or a push that changes the data, scripts, styles or workflow.
+
+The job:
+
+1. Probes the endpoints and rebuilds the page on Node 24.
+2. Commits `site/index.html`, `site/data/live.json` and `site/data/history.json` back to `main` when they change.
+3. Uploads `site/` as a Pages artifact and deploys it with the official GitHub Pages actions.
+
+### One-time GitHub setup
+
+1. Push this repository to GitHub.
+2. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Run **Actions → Refresh live data and deploy → Run workflow** once.
+
+If `main` is protected, allow GitHub Actions to push to it or replace the commit step with a pull request.
+
+The workflow needs `contents: write` (to commit history), `pages: write` and `id-token: write` (to deploy). These are declared in the workflow.
+
+## Files
+
+```text
+data/companies.json          curated companies, roles, roadmap and sources
+scripts/check.mjs            live TLS probe and history writer
+scripts/build.mjs            dependency-free static renderer
+site/index.html              generated dashboard
+site/assets/style.css        design system and responsive layout
+site/assets/app.js           local-time enhancement only
+site/data/live.json          latest probe output
+site/data/history.json       daily snapshots
+.github/workflows/update.yml daily probe, commit and Pages deploy
+```
+
+## Caveats
+
+- Three hostnames per company, one client profile, one point in time per day. Different clients can receive different certificates.
+- The headline counters use the primary hostname. Amazon's apex `amazon.com` still negotiates classical `X25519`; `www.amazon.com` and `aws.amazon.com` negotiate the hybrid group.
+- Private PKI is not public WebPKI. AWS Private CA, Windows Server AD CS and Cloudflare origin authentication are real deployments, but they do not make a browser-trusted public certificate post-quantum.
+- Microsoft's Trusted Root PQC pilot roots are ML-DSA-87, test-only, and explicitly **not publicly trusted or for production**.
+- Roadmap dates and percentages such as Cloudflare's are self-reported and can slip. Curated facts are reviewed manually; the live numbers are automatic.
+- Meta appears in Anthropic's copy of the statement but not OpenAI's. It is shown separately and excluded from the eight-signatory counters.
+
+## Corrections
+
+Open a GitHub issue with the hostname, the observed handshake, and a source. Live measurements can be reproduced with `npm run check`; curated facts should cite a primary source.
+
+Code is MIT licensed. Quoted facts remain the property of their publishers.

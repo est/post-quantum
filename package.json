@@ -1,0 +1,16 @@
+{
+  "name": "pq-https-reality-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily, reproducible check of post-quantum key exchange versus post-quantum HTTPS certificates at the eight signatories of the December 2026 joint statement.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "update": "npm run check && npm run build"
+  },
+  "license": "MIT"
+}
