@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-04",
-  "note": "A representative set of government, standards, vendor, community and media sites that publish post-quantum guidance or promote post-quantum products. This is a curated list, not a census of every site that mentions PQC.",
+  "note": "A representative set of government, standards, browser, vendor, community and media sites that publish post-quantum guidance or promote post-quantum products. This is a curated list, not a census of every site that mentions PQC.",
   "organisations": [
     {
       "id": "nsa",
@@ -180,6 +180,21 @@
         {
           "label": "Open Quantum Safe",
           "url": "https://openquantumsafe.org/"
+        }
+      ]
+    },
+    {
+      "id": "mozilla",
+      "name": "Mozilla",
+      "category": "Browser",
+      "role": "Firefox browser vendor",
+      "primaryHost": "www.mozilla.org",
+      "hosts": ["www.mozilla.org", "mozilla.org", "blog.mozilla.org"],
+      "detail": "Published the 3 December 2026 plan to accelerate Firefox's post-quantum transition: hybrid X25519MLKEM768 first, P-384 as the classical fallback, and MTC as the path to public PQ authentication.",
+      "sources": [
+        {
+          "label": "Mozilla: accelerating the PQ transition",
+          "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
         }
       ]
     },

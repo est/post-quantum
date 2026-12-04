@@ -789,7 +789,7 @@ function render() {
         <h2 id="promoters-title">Do the promoters use it?</h2>
         <p>
           The eight signatories are not the only organisations promoting the transition. We also probe
-          ${advocateCount} government, standards, vendor, community and media sites that publish post-quantum
+          ${advocateCount} government, standards, browser, vendor, community and media sites that publish post-quantum
           guidance or promote post-quantum products — including the NSA, the White House ONCD, CISA and NIST.
         </p>
       </div>
@@ -1052,7 +1052,7 @@ function render() {
             <li>Renewed / next renewal are the certificate’s <span class="mono">notBefore</span> and <span class="mono">notAfter</span> dates. The leaf PEM is saved once per SHA-256 fingerprint under <span class="mono">data/certs/</span> and linked from each row.</li>
             <li>Chrome 2027: the public-key curve of every CA certificate in the served chain. A CA key on <span class="mono">prime256v1</span> / <span class="mono">secp256r1</span> is flagged. A P-256 <em>leaf</em> key is recorded separately as advisory, because Chrome’s trust cutoff is about CA keys.</li>
             <li>Firefox fallback: non-hybrid handshakes are classified as P-384, X25519, P-256 or other from the negotiated group. Non-PQ hosts also get a forced TLS 1.2 handshake offering only <span class="mono">secp384r1</span>.</li>
-            <li>Same probe for ${advocateCount} curated government, standards, vendor, community and media promoters, ${summary.advocateHostsChecked ?? "—"} hostnames in total.</li>
+            <li>Same probe for ${advocateCount} curated government, standards, browser, vendor, community and media promoters, ${summary.advocateHostsChecked ?? "—"} hostnames in total.</li>
             <li>Up to three attempts per host; one fallback handshake without the TLS 1.3 pin. No HTTP request is made.</li>
             <li>Trust is not graded. The page reports what the server actually sent, not whether your device trusts it.</li>
           </ul>

@@ -47,7 +47,7 @@
       </p>
       <p class="lede lede--strong">
         But a post-quantum handshake is not a post-quantum certificate. We probe the signatories’ own HTTPS endpoints
-        every day. As of <time datetime="2026-12-04T07:08:54.721Z" data-local-time>4 Dec 2026, 07:08 UTC</time>:
+        every day. As of <time datetime="2026-12-04T07:12:08.787Z" data-local-time>4 Dec 2026, 07:12 UTC</time>:
       </p>
 
       <div class="verdict" id="verdict">
@@ -201,9 +201,9 @@
           <p>No ECDSA P-256 CA key in the served chain. 3 of 8 still have one and need a reissue.</p>
         </article>
         <article class="counter counter--info">
-          <span class="counter-num">13<span class="counter-den">/19</span></span>
+          <span class="counter-num">14<span class="counter-den">/20</span></span>
           <h3>Chrome-clear promoters</h3>
-          <p>The same test for the agencies, standards bodies and vendors. 6 of 19 still chain to a P-256 CA key.</p>
+          <p>The same test for the agencies, standards bodies and vendors. 6 of 20 still chain to a P-256 CA key.</p>
         </article>
         <article class="counter counter--warn">
           <span class="counter-num">0<span class="counter-den">/8</span></span>
@@ -226,13 +226,13 @@
               <th scope="row">Hybrid PQ key exchange (<span class="mono">X25519MLKEM768</span>)</th>
               <td data-label="Set by">Chrome recommends; Firefox prefers</td>
               <td data-label="How this page checks it">Negotiated TLS group in a live handshake</td>
-              <td data-label="Result now">8/8 signatories · 19/19 promoters</td>
+              <td data-label="Result now">8/8 signatories · 20/20 promoters</td>
             </tr>
             <tr>
               <th scope="row">Public PQ certificate (ML-DSA, SLH-DSA or MTC)</th>
               <td data-label="Set by">Chrome and Mozilla: not yet available</td>
               <td data-label="How this page checks it">Outer signature OID on the leaf and every served chain certificate</td>
-              <td data-label="Result now">0/8 signatories · 0/19 promoters</td>
+              <td data-label="Result now">0/8 signatories · 0/20 promoters</td>
             </tr>
             <tr>
               <th scope="row">No ECDSA P-256 CA key after 15 Mar 2027</th>
@@ -244,7 +244,7 @@
               <th scope="row">Server key moved off ECDSA P-256 <span class="tag">advisory</span></th>
               <td data-label="Set by">Chrome strongly encourages</td>
               <td data-label="How this page checks it">Public-key curve of the leaf certificate</td>
-              <td data-label="Result now">5/8 signatories · 10/19 promoters use a P-256 leaf key</td>
+              <td data-label="Result now">5/8 signatories · 10/20 promoters use a P-256 leaf key</td>
             </tr>
             <tr>
               <th scope="row">Replacement CA is CNSA 1.0-grade</th>
@@ -817,7 +817,7 @@
       </div>
     </details>
       <p class="footnote">
-        Probe time: 4 Dec 2026, 07:08 UTC. We probe three hostnames per company; the table above shows the primary.
+        Probe time: 4 Dec 2026, 07:12 UTC. We probe three hostnames per company; the table above shows the primary.
         A handshake can terminate at a CDN or edge provider rather than the company’s own origin. That still tells you
         what a browser sees at the front door; it does not describe every internal system. Amazon’s apex
         <span class="mono">amazon.com</span> still negotiates classical <span class="mono">X25519</span>;
@@ -830,23 +830,23 @@
         <h2 id="promoters-title">Do the promoters use it?</h2>
         <p>
           The eight signatories are not the only organisations promoting the transition. We also probe
-          19 government, standards, vendor, community and media sites that publish post-quantum
+          20 government, standards, browser, vendor, community and media sites that publish post-quantum
           guidance or promote post-quantum products — including the NSA, the White House ONCD, CISA and NIST.
         </p>
       </div>
       <div class="counters counters--promoters">
         <article class="counter counter--good">
-          <span class="counter-num">19<span class="counter-den">/19</span></span>
+          <span class="counter-num">20<span class="counter-den">/20</span></span>
           <h3>PQ key exchange</h3>
           <p>Promoters whose primary host negotiated <span class="mono">X25519MLKEM768</span> in the same TLS 1.3 probe.</p>
         </article>
         <article class="counter counter--bad">
-          <span class="counter-num">0<span class="counter-den">/19</span></span>
+          <span class="counter-num">0<span class="counter-den">/20</span></span>
           <h3>PQ certificate</h3>
           <p>Promoters serving a post-quantum-signed certificate. Every leaf so far is RSA or ECDSA.</p>
         </article>
         <article class="counter counter--info">
-          <span class="counter-num">27<span class="counter-den">/27</span></span>
+          <span class="counter-num">30<span class="counter-den">/30</span></span>
           <h3>Probes OK</h3>
           <p>Hostnames checked across government, standards and vendor sites. Failures are shown, not hidden.</p>
         </article>
@@ -1153,6 +1153,32 @@
         </tr>
         <tr>
           <th scope="row">
+            <span class="co">Mozilla</span>
+            <span class="role">Firefox browser vendor · Browser</span>
+            <span class="cell-note">Published the 3 December 2026 plan to accelerate Firefox&#39;s post-quantum transition: hybrid X25519MLKEM768 first, P-384 as the classical fallback, and MTC as the path to public PQ authentication.</span>
+            <span class="sources"><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla: accelerating the PQ transition</a></span>
+          </th>
+          <td data-label="Host probed">
+            <a class="mono" href="https://www.mozilla.org/" target="_blank" rel="noopener noreferrer">www.mozilla.org</a>
+          </td>
+          <td data-label="Key exchange">
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
+          </td>
+          <td data-label="Certificate signature">
+            <span class="badge badge--classical">RSA-SHA256</span>
+            <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
+          </td>
+          <td data-label="Validity"><span class="small">Renewed 21 Oct 2026</span><span class="cell-note">Next renewal 19 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
+          <td data-label="Issued by">
+            <span class="small">YR1</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 4096 → RSA 4096</span>
+            <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 40:BE:2A:A7:A5:D9:85:D9:16:01:12:07:6D:F1:4F:BF:D4:2F:FF:D1:EC:A7:C9:92:0B:6C:2B:E0:65:50:DA:CD">SHA-256 40be2aa7a5d985d9…</a></span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">
             <span class="co">IBM</span>
             <span class="role">Quantum-safe technology vendor · Vendor</span>
             <span class="cell-note">Markets IBM Quantum Safe and post-quantum migration services.</span>
@@ -1362,10 +1388,10 @@
         </table>
       </div>
       <p class="footnote">
-        Probe time: 4 Dec 2026, 07:08 UTC. This is a curated, representative list, not every site that uses the phrase
+        Probe time: 4 Dec 2026, 07:12 UTC. This is a curated, representative list, not every site that uses the phrase
         “post-quantum”. Government and standards bodies are included because they publish the migration rules; vendors,
         community projects and media sites are included because they promote it. Promoter results are excluded from the eight-signatory counters
-        and from the daily trend chart. All 27 promoter probes succeeded.
+        and from the daily trend chart. All 30 promoter probes succeeded.
       </p>
     </section>
 
@@ -1831,7 +1857,7 @@
             <li>Renewed / next renewal are the certificate’s <span class="mono">notBefore</span> and <span class="mono">notAfter</span> dates. The leaf PEM is saved once per SHA-256 fingerprint under <span class="mono">data/certs/</span> and linked from each row.</li>
             <li>Chrome 2027: the public-key curve of every CA certificate in the served chain. A CA key on <span class="mono">prime256v1</span> / <span class="mono">secp256r1</span> is flagged. A P-256 <em>leaf</em> key is recorded separately as advisory, because Chrome’s trust cutoff is about CA keys.</li>
             <li>Firefox fallback: non-hybrid handshakes are classified as P-384, X25519, P-256 or other from the negotiated group. Non-PQ hosts also get a forced TLS 1.2 handshake offering only <span class="mono">secp384r1</span>.</li>
-            <li>Same probe for 19 curated government, standards, vendor, community and media promoters, 27 hostnames in total.</li>
+            <li>Same probe for 20 curated government, standards, browser, vendor, community and media promoters, 30 hostnames in total.</li>
             <li>Up to three attempts per host; one fallback handshake without the TLS 1.3 pin. No HTTP request is made.</li>
             <li>Trust is not graded. The page reports what the server actually sent, not whether your device trusts it.</li>
           </ul>
@@ -1889,7 +1915,7 @@
         <p class="muted">Live facts, public sources, no tracking.</p>
       </div>
       <div class="footer-meta">
-        <p>Last probe: <time datetime="2026-12-04T07:08:54.721Z">4 Dec 2026, 07:08 UTC</time></p>
+        <p>Last probe: <time datetime="2026-12-04T07:12:08.787Z">4 Dec 2026, 07:12 UTC</time></p>
         <p>
           <a href="data/live.json">Raw JSON</a>
           <span aria-hidden="true">·</span><a href="data/certs/index.json">Certificate evidence</a>

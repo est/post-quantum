@@ -7,7 +7,7 @@ A public dashboard that separates two things the December 2026 headlines blurred
 
 The eight companies named in OpenAI's copy of the [joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) all negotiate hybrid post-quantum key exchange on their primary website. **None serves a post-quantum-signed HTTPS certificate.** That gap is the story.
 
-The dashboard also probes **19 government, standards, vendor, community and media sites that promote PQC** — including the NSA, the White House ONCD, CISA, NIST, UK NCSC, ENISA, BSI, ANSSI, ACSC and ETSI, plus major PQC vendors. All 19 negotiate hybrid PQ key exchange; none serves a PQ certificate.
+The dashboard also probes **20 government, standards, browser, vendor, community and media sites that promote PQC** — including the NSA, the White House ONCD, CISA, NIST, UK NCSC, ENISA, BSI, ANSSI, ACSC, ETSI, Mozilla and major PQC vendors. All 20 negotiate hybrid PQ key exchange; none serves a PQ certificate.
 
 On 3 December 2026 Chrome and Mozilla tightened the rules again. The page now also checks **Chrome's 15 March 2027 distrust of ECDSA P-256 CA keys** and **Mozilla's P-384 fallback ranking**. As of the latest run, 5 of the 8 signatories have no P-256 CA key in their served chain; Cloudflare, Google and OpenAI still chain through a GTS `WE1`/`WE2` P-256 intermediate and need a reissue.
 
@@ -29,7 +29,7 @@ Live page: deploy `site/` with GitHub Pages (see below).
 
 ## How the live check works
 
-`scripts/check.mjs` opens a TLS 1.3 connection to three first-party hostnames per company (27 in total, including Meta), plus 27 hostnames across 19 promoter organisations:
+`scripts/check.mjs` opens a TLS 1.3 connection to three first-party hostnames per company (27 in total, including Meta), plus 30 hostnames across 20 promoter organisations:
 
 1. Reads the negotiated key-exchange group with `socket.getEphemeralKeyInfo()`. It counts as PQ when the name contains `MLKEM`. Non-hybrid handshakes are classified as P-384, X25519, P-256 or other, matching Mozilla's fallback ranking.
 2. Parses the leaf certificate's DER bytes to get the outer `signatureAlgorithm` OID. It also walks the served chain. PQ means ML-DSA, SLH-DSA or an MTC OID.
@@ -48,7 +48,7 @@ No HTTP request is made, and certificate trust is not graded. The probe reports 
 You need **Node.js 24 or newer** (OpenSSL 3.5, which knows `X25519MLKEM768`). Node 22 will handshake but cannot negotiate or report the hybrid group.
 
 ```sh
-npm run check   # probe 54 hostnames, write live.json + history.json
+npm run check   # probe 57 hostnames, write live.json + history.json
 npm run build   # render site/index.html
 npm run update  # both
 ```
@@ -84,7 +84,7 @@ The workflow needs `contents: write` (to commit history), `pages: write` and `id
 
 ```text
 data/companies.json          curated companies, roles, roadmap and sources
-data/advocates.json          curated promoter list: government, standards and vendors
+data/advocates.json          curated promoter list: government, standards, browsers and vendors
 scripts/check.mjs            live TLS probe and history writer
 scripts/build.mjs            dependency-free static renderer
 site/index.html              generated dashboard
@@ -112,7 +112,7 @@ site/data/certs/index.json   fingerprint, validity, issuer and host list
 - Microsoft's Trusted Root PQC pilot roots are ML-DSA-87, test-only, and explicitly **not publicly trusted or for production**.
 - Roadmap dates and percentages such as Cloudflare's are self-reported and can slip. Curated facts are reviewed manually; the live numbers are automatic.
 - Meta appears in Anthropic's copy of the statement but not OpenAI's. It is shown separately and excluded from the eight-signatory counters.
-- The 19 promoters are a curated, representative list, not a census of every site that mentions post-quantum cryptography. Promoter results are excluded from the eight-signatory counters and the trend chart.
+- The 20 promoters are a curated, representative list, not a census of every site that mentions post-quantum cryptography. Promoter results are excluded from the eight-signatory counters and the trend chart.
 
 ## Corrections
 
