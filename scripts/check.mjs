@@ -164,10 +164,37 @@ function describeSignature(oid) {
   return SIGNATURE_OIDS[oid] ?? (isPostQuantumOid(oid) ? `PQ OID ${oid}` : `OID ${oid}`);
 }
 
-function describeKey(oid, cert) {
-  if (oid === "1.2.840.10045.2.1" && cert?.asn1Curve) return `EC (${cert.asn1Curve})`;
-  if (oid === "1.2.840.10045.2.1" && cert?.nistCurve) return `EC (${cert.nistCurve})`;
+function normalizeCurve(name) {
+  if (!name) return null;
+  const value = String(name).toLowerCase();
+  if (value === "prime256v1" || value === "secp256r1" || value === "p-256") return "P-256";
+  if (value === "secp384r1" || value === "p-384") return "P-384";
+  if (value === "secp521r1" || value === "p-521") return "P-521";
+  if (value === "x25519") return "X25519";
+  if (value === "x448") return "X448";
+  return name;
+}
+
+function describeKey(oid, cert, curve, bits) {
+  const namedCurve = curve ?? normalizeCurve(cert?.asn1Curve ?? cert?.nistCurve);
+  if (oid === "1.2.840.10045.2.1") return namedCurve ? `EC ${namedCurve}` : "EC";
+  if (oid === "1.2.840.113549.1.1.1") return bits ? `RSA ${bits}` : "RSA";
   return KEY_OIDS[oid] ?? (isPostQuantumOid(oid) ? `PQ key OID ${oid}` : `OID ${oid}`);
+}
+
+/**
+ * Classify the negotiated key-exchange group against the browser guidance:
+ *   pq    — hybrid post-quantum (X25519MLKEM768)
+ *   p384  — Mozilla's preferred classical fallback when hybrid is unavailable
+ *   x25519 / p256 — weaker classical fallbacks Mozilla now ranks below P-384
+ */
+function classifyKex(group) {
+  if (!group || group === "unknown") return "none";
+  if (/MLKEM|ML-KEM/i.test(group)) return "pq";
+  if (/secp384r1|P-384/i.test(group)) return "p384";
+  if (/X25519/i.test(group)) return "x25519";
+  if (/prime256v1|secp256r1|P-256/i.test(group)) return "p256";
+  return "other";
 }
 
 /* ------------------------------------------------------------------ */
@@ -211,6 +238,8 @@ function probeOnce(host, forceTls13) {
           const sigOid = certificateSignatureOid(raw);
           const keyOid = certificateKeyOid(raw);
           const sha256 = crypto.createHash("sha256").update(raw).digest("hex");
+          const keyCurve = normalizeCurve(current.asn1Curve ?? current.nistCurve);
+          const keyBits = Number.isFinite(current.bits) ? current.bits : null;
           const fingerprint256 =
             current.fingerprint256 ??
             sha256
@@ -222,8 +251,12 @@ function probeOnce(host, forceTls13) {
             issuer: current.issuer?.CN ?? "",
             signature: describeSignature(sigOid),
             signatureOid: sigOid,
-            key: describeKey(keyOid, current),
+            key: describeKey(keyOid, current, keyCurve, keyBits),
             keyOid,
+            keyCurve,
+            keyBits,
+            isP256: keyCurve === "P-256",
+            isCa: depth > 0,
             pq: isPostQuantumOid(sigOid),
             sha256,
             fingerprint256,
@@ -239,7 +272,10 @@ function probeOnce(host, forceTls13) {
         const ephemeral = socket.getEphemeralKeyInfo();
         const group = ephemeral?.name ?? "unknown";
         const pqKem = /MLKEM|ML-KEM/i.test(group);
+        const kexClass = classifyKex(group);
         const leaf = chain[0] ?? null;
+        const p256Ca = chain.filter((link) => link.isCa && link.isP256);
+        const p256Any = chain.filter((link) => link.isP256);
 
         resolve({
           host,
@@ -248,6 +284,7 @@ function probeOnce(host, forceTls13) {
           cipher: socket.getCipher()?.name ?? "",
           group,
           pqKem,
+          kexClass,
           cert: leaf
             ? {
                 subject: leaf.subject,
@@ -256,12 +293,21 @@ function probeOnce(host, forceTls13) {
                 signatureOid: leaf.signatureOid,
                 key: leaf.key,
                 keyOid: leaf.keyOid,
+                keyCurve: leaf.keyCurve,
+                keyBits: leaf.keyBits,
                 pq: leaf.pq,
                 sha256: leaf.sha256,
                 fingerprint256: leaf.fingerprint256,
                 validFrom: leaf.validFrom,
                 validTo: leaf.validTo,
                 derBase64: leaf.derBase64,
+                // Chrome (15 Mar 2027): distrust a chain that contains a
+                // CA key using ECDSA P-256. The leaf key is not a CA key.
+                p256Ca: p256Ca.length > 0,
+                p256CaNames: [...new Set(p256Ca.map((link) => link.subject).filter(Boolean))],
+                p256Any: p256Any.length > 0,
+                chrome2027: p256Ca.length === 0,
+                chainKeys: chain.map((link) => link.key),
                 chain
               }
             : null
@@ -282,11 +328,57 @@ function probeOnce(host, forceTls13) {
   });
 }
 
+/**
+ * Mozilla recommends P-384 key exchange where hybrid PQ cannot be deployed,
+ * including on TLS 1.2-only servers. Force a TLS 1.2 handshake that offers
+ * only secp384r1 so the result is unambiguous.
+ */
+function probeTls12P384(host) {
+  return new Promise((resolve) => {
+    const socket = tls.connect(
+      {
+        host,
+        port: 443,
+        servername: host,
+        ALPNProtocols: ["http/1.1"],
+        rejectUnauthorized: false,
+        checkServerIdentity: () => undefined,
+        minVersion: "TLSv1.2",
+        maxVersion: "TLSv1.2",
+        ecdhCurve: "secp384r1",
+        timeout: TIMEOUT_MS
+      },
+      () => {
+        try {
+          const info = socket.getEphemeralKeyInfo();
+          resolve({
+            ok: true,
+            protocol: socket.getProtocol(),
+            group: info?.name ?? "unknown",
+            size: info?.size ?? null,
+            cipher: socket.getCipher()?.name ?? ""
+          });
+        } catch (error) {
+          resolve({ ok: false, error: error.message });
+        }
+        socket.end();
+      }
+    );
+    socket.on("error", (error) => resolve({ ok: false, error: error.message }));
+    socket.on("timeout", () => {
+      socket.destroy();
+      resolve({ ok: false, error: "TLS 1.2 P-384 handshake timed out" });
+    });
+  });
+}
+
 async function probeHost(host) {
   let lastError;
+  let result = null;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     try {
-      return await probeOnce(host, true);
+      result = await probeOnce(host, true);
+      break;
     } catch (error) {
       lastError = error;
       // Some old endpoints may not do TLS 1.3. Retry once with the default
@@ -294,7 +386,7 @@ async function probeHost(host) {
       // "handshake failed".
       if (attempt === ATTEMPTS) {
         try {
-          return await probeOnce(host, false);
+          result = await probeOnce(host, false);
         } catch (fallbackError) {
           lastError = fallbackError;
         }
@@ -303,7 +395,13 @@ async function probeHost(host) {
       }
     }
   }
-  return { host, ok: false, error: lastError?.message ?? "unknown error" };
+  if (!result) {
+    return { host, ok: false, error: lastError?.message ?? "unknown error" };
+  }
+  if (!result.pqKem) {
+    result.tls12P384 = await probeTls12P384(host);
+  }
+  return result;
 }
 
 async function mapLimit(items, limit, fn) {
@@ -478,7 +576,9 @@ async function main() {
       results,
       primary,
       pqKemAny: results.some((result) => result.ok && result.pqKem),
-      pqCertAny: results.some((result) => result.ok && result.cert?.pq)
+      pqCertAny: results.some((result) => result.ok && result.cert?.pq),
+      chrome2027Any: results.some((result) => result.ok && result.cert?.chrome2027),
+      p256CaAny: results.some((result) => result.ok && result.cert?.p256Ca)
     };
   };
 
@@ -503,6 +603,34 @@ async function main() {
     hostsChecked: allResults.length,
     hostsOk: allResults.filter((result) => result.ok).length,
     hostsFailed: allResults.filter((result) => !result.ok).length,
+    // Chrome, 15 March 2027: a chain with an ECDSA P-256 CA key will be
+    // distrusted. "Primary" is the headline host; "any" covers every probe.
+    chrome2027Primary: core.filter(
+      (company) => company.primary?.ok && company.primary.cert?.chrome2027
+    ).length,
+    chrome2027Any: core.filter((company) => company.chrome2027Any).length,
+    p256CaPrimary: core.filter(
+      (company) => company.primary?.ok && company.primary.cert?.p256Ca
+    ).length,
+    // Chrome also *encourages* moving the server's own leaf key off P-256.
+    // This is advisory, not the 2027 trust cutoff.
+    leafP256Primary: core.filter(
+      (company) => company.primary?.ok && company.primary.cert?.keyCurve === "P-256"
+    ).length,
+    // Mozilla: P-384 fallback on hosts that did not get hybrid PQ.
+    nonPqHosts: [...allResults, ...advocateResults].filter(
+      (result) => result.ok && !result.pqKem
+    ).length,
+    nonPqP384Ok: [...allResults, ...advocateResults].filter(
+      (result) => result.ok && !result.pqKem && result.tls12P384?.ok
+    ).length,
+    // Mozilla guidance: where hybrid PQ is unavailable, prefer P-384.
+    classicalPrimary: core.filter(
+      (company) => company.primary?.ok && !company.primary.pqKem
+    ).length,
+    classicalP384: allResults.filter((result) => result.ok && result.kexClass === "p384").length,
+    classicalX25519: allResults.filter((result) => result.ok && result.kexClass === "x25519").length,
+    classicalP256: allResults.filter((result) => result.ok && result.kexClass === "p256").length,
     advocates: liveAdvocates.length,
     advocateKemPrimary: liveAdvocates.filter(
       (organisation) => organisation.primary?.ok && organisation.primary.pqKem
@@ -514,7 +642,16 @@ async function main() {
     advocateCertAny: liveAdvocates.filter((organisation) => organisation.pqCertAny).length,
     advocateHostsChecked: advocateResults.length,
     advocateHostsOk: advocateResults.filter((result) => result.ok).length,
-    advocateHostsFailed: advocateResults.filter((result) => !result.ok).length
+    advocateHostsFailed: advocateResults.filter((result) => !result.ok).length,
+    advocateChrome2027Primary: liveAdvocates.filter(
+      (organisation) => organisation.primary?.ok && organisation.primary.cert?.chrome2027
+    ).length,
+    advocateP256CaPrimary: liveAdvocates.filter(
+      (organisation) => organisation.primary?.ok && organisation.primary.cert?.p256Ca
+    ).length,
+    advocateLeafP256Primary: liveAdvocates.filter(
+      (organisation) => organisation.primary?.ok && organisation.primary.cert?.keyCurve === "P-256"
+    ).length
   };
 
   const generatedAt = new Date().toISOString();
@@ -544,9 +681,12 @@ async function main() {
     pqCertAny: summary.pqCertAny,
     hostsOk: summary.hostsOk,
     hostsChecked: summary.hostsChecked,
+    chrome2027Primary: summary.chrome2027Primary,
+    p256CaPrimary: summary.p256CaPrimary,
     advocates: summary.advocates,
     advKemPrimary: summary.advocateKemPrimary,
-    advCertPrimary: summary.advocateCertPrimary
+    advCertPrimary: summary.advocateCertPrimary,
+    advChrome2027Primary: summary.advocateChrome2027Primary
   };
   const withoutToday = history.filter((entry) => entry.date !== snapshot.date);
   const nextHistory = [...withoutToday, snapshot]
@@ -564,6 +704,13 @@ async function main() {
     `Promoters:   PQ key exchange ${summary.advocateKemPrimary}/${summary.advocates} (primary), ` +
       `PQ certificate ${summary.advocateCertPrimary}/${summary.advocates} (primary). ` +
       `${summary.advocateHostsOk}/${summary.advocateHostsChecked} probes succeeded.`
+  );
+  console.error(
+    `Chrome 2027: ${summary.chrome2027Primary}/${summary.signatories} signatories and ` +
+      `${summary.advocateChrome2027Primary}/${summary.advocates} promoters have no P-256 CA key in the served chain.`
+  );
+  console.error(
+    `P-384:       ${summary.nonPqP384Ok}/${summary.nonPqHosts} non-PQ hosts accept a TLS 1.2 P-384 handshake.`
   );
   console.error(`Evidence:    ${evidenceCount} unique leaf certificate(s) in site/data/certs.`);
 

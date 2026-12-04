@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T02:43:24.586Z",
+  "generatedAt": "2026-12-04T07:08:54.721Z",
   "certificates": [
     {
       "sha256": "f466456ab9a189f99aee6c61f43592fa8bce11cff50f36cce6ad2e625ca5691c",
@@ -8,11 +8,11 @@
       "subject": "*.www.meta.com",
       "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Sep 12 00:00:00 2026 GMT",
       "validTo": "Dec 11 23:59:59 2026 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.meta.com"
       ]
@@ -24,11 +24,11 @@
       "subject": "*.meta.com",
       "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Sep 12 00:00:00 2026 GMT",
       "validTo": "Dec 11 23:59:59 2026 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "meta.com"
       ]
@@ -40,11 +40,11 @@
       "subject": "*.facebook.com",
       "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
       "signature": "RSA-SHA256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Sep 12 00:00:00 2026 GMT",
       "validTo": "Dec 11 23:59:59 2026 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "facebook.com"
       ]
@@ -56,11 +56,11 @@
       "subject": "www.digicert.com",
       "issuer": "DigiCert EV RSA CA G2",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Nov 11 00:00:00 2026 GMT",
       "validTo": "Dec 27 23:59:59 2026 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.digicert.com"
       ]
@@ -72,11 +72,11 @@
       "subject": "whitehouse.gov",
       "issuer": "YE1",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Oct  5 18:02:08 2026 GMT",
       "validTo": "Jan  3 18:02:07 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "whitehouse.gov",
         "www.whitehouse.gov"
@@ -89,11 +89,11 @@
       "subject": "www.ibm.com",
       "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Jan  6 00:00:00 2026 GMT",
       "validTo": "Jan  5 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.ibm.com"
       ]
@@ -105,11 +105,11 @@
       "subject": "openquantumsafe.ca",
       "issuer": "YR1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Oct  8 16:42:04 2026 GMT",
       "validTo": "Jan  6 16:42:03 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "openquantumsafe.org"
       ]
@@ -121,11 +121,11 @@
       "subject": "www.amazon.com",
       "issuer": "Amazon RSA 2048 M04",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Jan 19 00:00:00 2026 GMT",
       "validTo": "Jan 11 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.amazon.com"
       ]
@@ -137,11 +137,11 @@
       "subject": "etsi.org",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Oct 17 03:50:13 2026 GMT",
       "validTo": "Jan 15 04:50:10 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.etsi.org"
       ]
@@ -153,11 +153,11 @@
       "subject": "www.microsoft.com",
       "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
       "signature": "RSA-SHA384",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Jan 22 19:55:21 2026 GMT",
       "validTo": "Jan 17 19:55:21 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.microsoft.com"
       ]
@@ -169,11 +169,11 @@
       "subject": "www.nist.gov",
       "issuer": "YE2",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Oct 22 08:12:30 2026 GMT",
       "validTo": "Jan 20 08:12:29 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.nist.gov"
       ]
@@ -185,11 +185,11 @@
       "subject": "imperva.com",
       "issuer": "GlobalSign Atlas R46 DV TLS CA 2026 Q4",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Oct 25 19:56:40 2026 GMT",
       "validTo": "Jan 23 19:56:40 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.thalesgroup.com"
       ]
@@ -201,11 +201,11 @@
       "subject": "www.ncsc.gov.uk",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Oct 26 00:17:23 2026 GMT",
       "validTo": "Jan 24 01:17:21 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.ncsc.gov.uk"
       ]
@@ -217,11 +217,11 @@
       "subject": "cyber.gov.au",
       "issuer": "YR2",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Oct 27 06:01:21 2026 GMT",
       "validTo": "Jan 25 06:01:20 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "cyber.gov.au"
       ]
@@ -233,11 +233,11 @@
       "subject": "*.google.com",
       "issuer": "WE2",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  3 08:26:50 2026 GMT",
       "validTo": "Jan 26 08:26:49 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "cloud.google.com",
         "google.com"
@@ -250,11 +250,11 @@
       "subject": "www.google.com",
       "issuer": "WE2",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  3 08:29:37 2026 GMT",
       "validTo": "Jan 26 08:29:36 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.google.com"
       ]
@@ -266,11 +266,11 @@
       "subject": "csrc.nist.gov",
       "issuer": "YE1",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Oct 28 12:52:23 2026 GMT",
       "validTo": "Jan 26 12:52:22 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "csrc.nist.gov"
       ]
@@ -282,11 +282,11 @@
       "subject": "www.sandboxaq.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Oct 31 12:30:47 2026 GMT",
       "validTo": "Jan 29 13:30:33 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.sandboxaq.com"
       ]
@@ -298,11 +298,11 @@
       "subject": "microsoft.com",
       "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
       "signature": "RSA-SHA384",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Oct 22 15:50:49 2026 GMT",
       "validTo": "Jan 30 14:50:49 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "microsoft.com"
       ]
@@ -314,11 +314,11 @@
       "subject": "postquantum.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  3 00:18:09 2026 GMT",
       "validTo": "Feb  1 01:18:06 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "postquantum.com"
       ]
@@ -330,11 +330,11 @@
       "subject": "www.anthropic.com",
       "issuer": "YE1",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  3 15:26:23 2026 GMT",
       "validTo": "Feb  1 15:26:22 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.anthropic.com"
       ]
@@ -346,11 +346,11 @@
       "subject": "anthropic.com",
       "issuer": "YE2",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  3 18:24:44 2026 GMT",
       "validTo": "Feb  1 18:24:43 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "anthropic.com"
       ]
@@ -362,11 +362,11 @@
       "subject": "www.defense.gov",
       "issuer": "YR2",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Nov  3 20:48:17 2026 GMT",
       "validTo": "Feb  1 20:48:16 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "nsa.gov",
         "www.nsa.gov"
@@ -379,11 +379,11 @@
       "subject": "cloudflare.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  3 22:47:56 2026 GMT",
       "validTo": "Feb  1 23:47:08 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "cloudflare.com"
       ]
@@ -395,11 +395,11 @@
       "subject": "claude.ai",
       "issuer": "YE2",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  8 13:43:37 2026 GMT",
       "validTo": "Feb  6 13:43:36 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "claude.ai"
       ]
@@ -411,11 +411,11 @@
       "subject": "etsi.org",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov  8 14:30:30 2026 GMT",
       "validTo": "Feb  6 15:30:27 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "etsi.org"
       ]
@@ -427,11 +427,11 @@
       "subject": "www-cs-02.oracle.com",
       "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Feb  6 00:00:00 2026 GMT",
       "validTo": "Feb  7 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.oracle.com"
       ]
@@ -443,11 +443,11 @@
       "subject": "pqshield.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov 10 23:05:06 2026 GMT",
       "validTo": "Feb  9 00:03:25 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.pqshield.com"
       ]
@@ -459,11 +459,11 @@
       "subject": "apple.com",
       "issuer": "Apple Public EV Server ECC CA 1 - G1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov 16 16:51:42 2026 GMT",
       "validTo": "Feb  9 20:22:52 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "apple.com"
       ]
@@ -475,11 +475,11 @@
       "subject": "www.keyfactor.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov 13 19:11:51 2026 GMT",
       "validTo": "Feb 11 20:11:39 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.keyfactor.com"
       ]
@@ -491,11 +491,11 @@
       "subject": "openai.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov 14 05:25:41 2026 GMT",
       "validTo": "Feb 12 06:25:38 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "openai.com",
         "www.openai.com"
@@ -508,11 +508,11 @@
       "subject": "www.cloudflare.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov 16 17:06:07 2026 GMT",
       "validTo": "Feb 14 18:06:04 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.cloudflare.com"
       ]
@@ -524,11 +524,11 @@
       "subject": "ncsc.gov.uk",
       "issuer": "Amazon RSA 2048 M01",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Aug  2 00:00:00 2026 GMT",
       "validTo": "Feb 15 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "ncsc.gov.uk"
       ]
@@ -540,11 +540,11 @@
       "subject": "www.cyber.gov.au",
       "issuer": "YR1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Nov 18 12:57:54 2026 GMT",
       "validTo": "Feb 16 12:57:53 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.cyber.gov.au"
       ]
@@ -556,11 +556,11 @@
       "subject": "chatgpt.com",
       "issuer": "WE1",
       "signature": "ECDSA P-256",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov 18 21:08:32 2026 GMT",
       "validTo": "Feb 16 22:08:19 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "chatgpt.com"
       ]
@@ -572,11 +572,11 @@
       "subject": "developers.cloudflare.com",
       "issuer": "YE2",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Dec  3 06:35:16 2026 GMT",
       "validTo": "Mar  3 06:35:15 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "developers.cloudflare.com"
       ]
@@ -588,11 +588,11 @@
       "subject": "www.homelandsecurity.gov",
       "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Aug 17 00:00:00 2026 GMT",
       "validTo": "Mar  3 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "cisa.gov",
         "www.cisa.gov"
@@ -605,11 +605,11 @@
       "subject": "aws.amazon.com",
       "issuer": "Amazon RSA 2048 M04",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Aug 19 00:00:00 2026 GMT",
       "validTo": "Mar  4 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "aws.amazon.com"
       ]
@@ -621,11 +621,11 @@
       "subject": "enisa.europa.eu",
       "issuer": "Amazon RSA 2048 M01",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Sep  1 00:00:00 2026 GMT",
       "validTo": "Mar 17 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.enisa.europa.eu"
       ]
@@ -637,11 +637,11 @@
       "subject": "www.bsi.bund.de",
       "issuer": "D-TRUST BR CA 2-23-1 2023",
       "signature": "RSA-SHA512",
-      "key": "RSA",
+      "key": "RSA 4096",
       "validFrom": "Sep 15 13:19:18 2026 GMT",
       "validTo": "Apr  1 13:19:16 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.bsi.bund.de"
       ]
@@ -653,11 +653,11 @@
       "subject": "azure.microsoft.com",
       "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
       "signature": "RSA-SHA384",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Sep 16 19:05:38 2026 GMT",
       "validTo": "Apr  2 19:05:38 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "azure.microsoft.com"
       ]
@@ -669,11 +669,11 @@
       "subject": "*.peg.a2z.com",
       "issuer": "GeoTrust TLS RSA CA G1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Sep 20 00:00:00 2026 GMT",
       "validTo": "Apr  5 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "amazon.com"
       ]
@@ -685,11 +685,11 @@
       "subject": "oci-console-01.cloud.oracle.com",
       "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Oct 21 00:00:00 2026 GMT",
       "validTo": "Apr 30 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "cloud.oracle.com"
       ]
@@ -701,11 +701,11 @@
       "subject": "www.apple.com",
       "issuer": "Apple Public EV Server RSA CA 1 - G1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Nov 11 19:08:23 2026 GMT",
       "validTo": "May 13 17:54:00 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.apple.com"
       ]
@@ -717,11 +717,11 @@
       "subject": "download.info.apple.com",
       "issuer": "Apple Public EV Server RSA CA 1 - G1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Nov 11 19:08:28 2026 GMT",
       "validTo": "May 18 17:29:05 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "support.apple.com"
       ]
@@ -733,11 +733,11 @@
       "subject": "entrust.com",
       "issuer": "Sectigo Public Server Authentication CA OV R36",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 4096",
       "validFrom": "Nov  9 00:00:00 2026 GMT",
       "validTo": "May 26 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "www.entrust.com"
       ]
@@ -749,11 +749,11 @@
       "subject": "www.cyber.gouv.fr",
       "issuer": "HARICA Qualified Web Authentication Certificates ECC",
       "signature": "ECDSA P-384",
-      "key": "EC (prime256v1)",
+      "key": "EC P-256",
       "validFrom": "Nov 13 15:16:49 2026 GMT",
       "validTo": "May 31 15:16:48 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "cyber.gouv.fr",
         "www.cyber.gouv.fr"
@@ -766,11 +766,11 @@
       "subject": "oracle.com",
       "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
       "signature": "RSA-SHA256",
-      "key": "RSA",
+      "key": "RSA 2048",
       "validFrom": "Nov 20 00:00:00 2026 GMT",
       "validTo": "Jun  6 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-04T02:43:24.586Z",
+      "lastSeen": "2026-12-04T07:08:54.721Z",
       "hosts": [
         "oracle.com"
       ]

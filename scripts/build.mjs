@@ -80,6 +80,38 @@ function validityCell(cert, ok) {
   return `<span class="small">Renewed ${esc(formatCertDate(cert.validFrom))}</span><span class="cell-note">Next renewal ${esc(formatCertDate(cert.validTo))}</span>`;
 }
 
+function chrome2027Cell(cert, ok) {
+  if (!ok || !cert) return "—";
+  if (cert.chrome2027) {
+    return `<span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span>`;
+  }
+  const names = cert.p256CaNames?.length ? cert.p256CaNames.join(", ") : "P-256 CA key";
+  return `<span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: ${esc(names)}</span>`;
+}
+
+function kexCell(result) {
+  if (!result?.ok) return badge("failed", "muted");
+  const group = result.group ?? "unknown";
+  if (result.pqKem) {
+    return `${badge(group, "good")}<span class="cell-note">Hybrid PQ</span>`;
+  }
+  const p384 = result.tls12P384
+    ? `<span class="cell-note">TLS 1.2 P-384: ${result.tls12P384.ok ? "yes" : "no"}</span>`
+    : "";
+  if (result.kexClass === "p384") {
+    return `${badge(group, "warn")}<span class="cell-note">Classical; Mozilla’s preferred fallback</span>${p384}`;
+  }
+  if (result.kexClass === "x25519") {
+    return `${badge(group, "warn")}<span class="cell-note">Classical; Mozilla ranks P-384 above it</span>${p384}`;
+  }
+  return `${badge(group, "classical")}<span class="cell-note">No PQ key exchange</span>${p384}`;
+}
+
+function chainKeysCell(cert, ok) {
+  if (!ok || !cert?.chainKeys?.length) return "";
+  return `<span class="cell-note mono">chain: ${esc(cert.chainKeys.join(" → "))}</span>`;
+}
+
 function sourceLinks(sources = []) {
   return sources
     .map(
@@ -109,11 +141,8 @@ function renderPrimaryTable(rows) {
     .map((row) => {
       const live = row.live?.primary;
       const ok = live?.ok;
-      const group = ok ? live.group : "probe failed";
-      const groupTone = ok && live.pqKem ? "good" : ok ? "warn" : "muted";
       const cert = live?.cert;
       const certTone = cert?.pq ? "good" : ok ? "classical" : "muted";
-      const kemMark = ok ? yes(live.pqKem, "post-quantum key exchange") : "—";
       const certMark = ok
         ? cert?.pq
           ? yes(true, "post-quantum certificate")
@@ -130,17 +159,18 @@ function renderPrimaryTable(rows) {
             <a class="mono" href="https://${esc(row.primaryHost)}/" target="_blank" rel="noopener noreferrer">${esc(row.primaryHost)}</a>
           </td>
           <td data-label="Key exchange">
-            ${badge(group, groupTone)}
-            <span class="cell-note">${kemMark} ${live?.pqKem ? "PQ key exchange" : "no PQ key exchange"}</span>
+            ${kexCell(live)}
           </td>
           <td data-label="Certificate signature">
             ${badge(cert?.signature ?? "unknown", certTone)}
             <span class="cell-note">${certMark} ${ok ? (cert?.pq ? "PQ certificate" : "classical certificate") : "probe failed"}</span>
           </td>
           <td data-label="Validity">${validityCell(cert, ok)}</td>
+          <td data-label="Chrome 2027">${chrome2027Cell(cert, ok)}</td>
           <td data-label="Issued by">
             <span class="small">${esc(cert?.issuer ?? "—")}</span>
             <span class="cell-note mono">${esc(cert?.key ?? "")}</span>
+            ${chainKeysCell(cert, ok)}
             ${cert?.sha256 ? `<span class="cell-note">${fingerprintLink(cert)}</span>` : ""}
           </td>
         </tr>`;
@@ -153,8 +183,6 @@ function renderPromoterTable(rows) {
     .map((row) => {
       const live = row.live?.primary;
       const ok = live?.ok;
-      const group = ok ? live.group : "probe failed";
-      const groupTone = ok && live.pqKem ? "good" : ok ? "warn" : "muted";
       const cert = live?.cert;
       const certTone = cert?.pq ? "good" : ok ? "classical" : "muted";
 
@@ -170,17 +198,18 @@ function renderPromoterTable(rows) {
             <a class="mono" href="https://${esc(row.primaryHost)}/" target="_blank" rel="noopener noreferrer">${esc(row.primaryHost)}</a>
           </td>
           <td data-label="Key exchange">
-            ${badge(group, groupTone)}
-            <span class="cell-note">${ok ? yes(live.pqKem, "post-quantum key exchange") : "—"} ${ok && live.pqKem ? "PQ key exchange" : ok ? "no PQ key exchange" : "probe failed"}</span>
+            ${kexCell(live)}
           </td>
           <td data-label="Certificate signature">
             ${badge(cert?.signature ?? "unknown", certTone)}
             <span class="cell-note">${ok ? (cert?.pq ? yes(true, "post-quantum certificate") : yes(false, "classical certificate")) : "—"} ${ok ? (cert?.pq ? "PQ certificate" : "classical certificate") : "probe failed"}</span>
           </td>
           <td data-label="Validity">${validityCell(cert, ok)}</td>
+          <td data-label="Chrome 2027">${chrome2027Cell(cert, ok)}</td>
           <td data-label="Issued by">
             <span class="small">${esc(cert?.issuer ?? "—")}</span>
             <span class="cell-note mono">${esc(cert?.key ?? "")}</span>
+            ${chainKeysCell(cert, ok)}
             ${cert?.sha256 ? `<span class="cell-note">${fingerprintLink(cert)}</span>` : ""}
           </td>
         </tr>`;
@@ -197,9 +226,10 @@ function renderAllProbes(rows) {
           <tr>
             <td>${esc(row.name)}${row.core ? "" : ' <span class="tag">ninth</span>'}</td>
             <td class="mono">${esc(result.host)}</td>
-            <td>${ok ? badge(result.group, result.pqKem ? "good" : "warn") : badge("failed", "muted")}</td>
+            <td>${kexCell(result)}</td>
             <td>${ok ? badge(result.cert?.signature ?? "—", result.cert?.pq ? "good" : "classical") : "—"}</td>
             <td>${ok ? esc(formatCertDate(result.cert?.validTo)) : "—"}</td>
+            <td>${ok ? (result.cert?.chrome2027 ? badge("clear", "good") : badge("P-256 CA", "bad")) : "—"}</td>
             <td>${ok ? esc(result.cert?.issuer ?? "—") : esc(result.error ?? "—")}${ok && result.cert?.sha256 ? `<br />${fingerprintLink(result.cert)}` : ""}</td>
             <td>${ok ? (result.pqKem ? yes(true, "PQ key exchange") : yes(false, "no PQ key exchange")) : "—"}</td>
             <td>${ok ? (result.cert?.pq ? yes(true, "PQ certificate") : yes(false, "classical certificate")) : "—"}</td>
@@ -220,6 +250,7 @@ function renderAllProbes(rows) {
               <th>Key exchange</th>
               <th>Cert signature</th>
               <th>Next renewal</th>
+              <th>Chrome 2027</th>
               <th>Issuer / error</th>
               <th>PQ KEM</th>
               <th>PQ cert</th>
@@ -407,6 +438,18 @@ function render() {
     const advocateCount = advocateRows.length;
     const advocateKem = summary.advocateKemPrimary ?? 0;
     const advocateCert = summary.advocateCertPrimary ?? 0;
+    const chromeClear = summary.chrome2027Primary ?? 0;
+    const p256CaCount = summary.p256CaPrimary ?? 0;
+    const advChromeClear = summary.advocateChrome2027Primary ?? 0;
+    const advP256CaCount = summary.advocateP256CaPrimary ?? 0;
+    const classicalPrimary = summary.classicalPrimary ?? 0;
+    const classicalP384 = summary.classicalP384 ?? 0;
+    const classicalX25519 = summary.classicalX25519 ?? 0;
+    const classicalP256 = summary.classicalP256 ?? 0;
+    const leafP256 = summary.leafP256Primary ?? 0;
+    const advLeafP256 = summary.advocateLeafP256Primary ?? 0;
+    const nonPqHosts = summary.nonPqHosts ?? 0;
+    const nonPqP384Ok = summary.nonPqP384Ok ?? 0;
     const advocateOk =
       summary.advocateHostsOk === undefined
         ? null
@@ -430,10 +473,10 @@ function render() {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Post-Quantum HTTPS Reality Check — 8/8 use PQ key exchange, 0/8 use PQ certificates</title>
-  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate. We also probe the NSA, ONCD, CISA, NIST and major PQC vendors." />
+  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate. ${p256CaCount} of ${summary.signatories} still chain to an ECDSA P-256 CA key that Chrome will distrust on 15 March 2027." />
   <meta name="theme-color" content="#0b0f14" />
   <meta property="og:title" content="Post-Quantum HTTPS Reality Check" />
-  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. The agencies and vendors promoting PQC are checked too." />
+  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. ${p256CaCount} of 8 still chain to an ECDSA P-256 CA key that Chrome distrusts from 15 March 2027." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext x='50' y='69' font-size='54' text-anchor='middle' fill='%2335e0a1'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
@@ -450,6 +493,7 @@ function render() {
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#verdict">Verdict</a>
+        <a href="#browsers">Browser rules</a>
         <a href="#live">Live check</a>
         <a href="#promoters">Promoters</a>
         <a href="#capability">Roadmap</a>
@@ -485,6 +529,10 @@ function render() {
             <span class="verdict-num bad">${summary.pqCertPrimary}/${summary.signatories}</span>
             <span>serve a post-quantum-signed <strong>HTTPS certificate</strong>.</span>
           </div>
+          <div class="verdict-line">
+            <span class="verdict-num ${chromeClear === summary.signatories ? "good" : "warn"}">${chromeClear}/${summary.signatories}</span>
+            <span>are clear of Chrome’s <strong>P-256 CA shutdown</strong> on 15 March 2027.</span>
+          </div>
         </div>
         <p class="verdict-note">
           A classic <em>“encrypted but not authenticated post-quantum”</em> gap. The padlock is still classically signed.
@@ -496,6 +544,7 @@ function render() {
         <span class="badge badge--good">PQ key exchange: live</span>
         <span class="badge badge--classical">PQ certificates: not live</span>
         <span class="badge badge--info">Public PQ certs: 2027–28 targets</span>
+        <span class="badge badge--warn">Chrome P-256 CA deadline: 15 Mar 2027</span>
         <span class="badge badge--muted">${summary.hostsOk}/${summary.hostsChecked} probes OK</span>
       </div>
     </section>
@@ -571,6 +620,135 @@ function render() {
       </div>
     </section>
 
+    <section class="section wrap" id="browsers" aria-labelledby="browsers-title">
+      <div class="section-head">
+        <h2 id="browsers-title">What the browsers now require</h2>
+        <p>
+          On 3 December 2026, Chrome and Mozilla both moved the goalposts. These are the conditions a public HTTPS
+          site now has to meet — and whether this page actually measures each one.
+        </p>
+      </div>
+      <div class="explain">
+        <article class="explain-card">
+          <div class="explain-icon explain-icon--bad" aria-hidden="true">⌛</div>
+          <h3>Chrome: P-256 CA deadline <span class="badge badge--bad">15 Mar 2027</span></h3>
+          <p>
+            Chrome intends to stop trusting <strong>CA keys using ECDSA P-256</strong> (<span class="mono">secp256r1</span>).
+            A site whose chain contains a P-256 CA key gets a full-page interstitial after that date, even if its leaf
+            certificate is RSA or P-384.
+          </p>
+          <p class="muted">
+            The replacement should chain to a CA that does not use P-256, ideally one that is CNSA 1.0 compliant.
+            This is a CA-key test, not a leaf-key test. Chrome separately <em>encourages</em> moving the server’s own
+            leaf key off P-256; that is advisory and is shown in the key column, not in the 2027 cutoff.
+          </p>
+          <p class="sources">
+            <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Chrome Security blog, 3 Dec 2026</a>
+          </p>
+        </article>
+        <article class="explain-card">
+          <div class="explain-icon explain-icon--good" aria-hidden="true">↔</div>
+          <h3>Firefox: hybrid first, P-384 next <span class="badge badge--good">live policy</span></h3>
+          <p>
+            Firefox prefers <span class="mono">X25519MLKEM768</span>. Where hybrid is unavailable it will rank
+            <strong>P-384 ahead of X25519 and P-256</strong>. It has post-quantum authentication for private PKI, but
+            there is still no publicly trusted PQ certificate authority.
+          </p>
+          <p class="muted">
+            Mozilla also recommends ACME, so certificates can be replaced quickly when the Web PKI changes. MTC is the
+            stated path to public PQ authentication.
+          </p>
+          <p class="sources">
+            <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla, 3 Dec 2026</a>
+          </p>
+        </article>
+      </div>
+      <div class="counters counters--browser">
+        <article class="counter counter--good">
+          <span class="counter-num">${chromeClear}<span class="counter-den">/${summary.signatories}</span></span>
+          <h3>Chrome-clear signatories</h3>
+          <p>No ECDSA P-256 CA key in the served chain. ${p256CaCount} of ${summary.signatories} still have one and need a reissue.</p>
+        </article>
+        <article class="counter counter--info">
+          <span class="counter-num">${advChromeClear}<span class="counter-den">/${advocateCount}</span></span>
+          <h3>Chrome-clear promoters</h3>
+          <p>The same test for the agencies, standards bodies and vendors. ${advP256CaCount} of ${advocateCount} still chain to a P-256 CA key.</p>
+        </article>
+        <article class="counter counter--warn">
+          <span class="counter-num">${classicalPrimary}<span class="counter-den">/${summary.signatories}</span></span>
+          <h3>No hybrid on primary host</h3>
+          <p>Signatories falling back to classical key exchange. Across all probes: ${classicalP384} P-384, ${classicalX25519} X25519, ${classicalP256} P-256.</p>
+        </article>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table condition-table">
+          <thead>
+            <tr>
+              <th scope="col">Condition</th>
+              <th scope="col">Set by</th>
+              <th scope="col">How this page checks it</th>
+              <th scope="col">Result now</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Hybrid PQ key exchange (<span class="mono">X25519MLKEM768</span>)</th>
+              <td data-label="Set by">Chrome recommends; Firefox prefers</td>
+              <td data-label="How this page checks it">Negotiated TLS group in a live handshake</td>
+              <td data-label="Result now">${summary.pqKemPrimary}/${summary.signatories} signatories · ${advocateKem}/${advocateCount} promoters</td>
+            </tr>
+            <tr>
+              <th scope="row">Public PQ certificate (ML-DSA, SLH-DSA or MTC)</th>
+              <td data-label="Set by">Chrome and Mozilla: not yet available</td>
+              <td data-label="How this page checks it">Outer signature OID on the leaf and every served chain certificate</td>
+              <td data-label="Result now">${summary.pqCertPrimary}/${summary.signatories} signatories · ${advocateCert}/${advocateCount} promoters</td>
+            </tr>
+            <tr>
+              <th scope="row">No ECDSA P-256 CA key after 15 Mar 2027</th>
+              <td data-label="Set by">Chrome</td>
+              <td data-label="How this page checks it">Public-key curve of every CA certificate in the served chain</td>
+              <td data-label="Result now">${chromeClear}/${summary.signatories} clear · ${p256CaCount} need reissue</td>
+            </tr>
+            <tr>
+              <th scope="row">Server key moved off ECDSA P-256 <span class="tag">advisory</span></th>
+              <td data-label="Set by">Chrome strongly encourages</td>
+              <td data-label="How this page checks it">Public-key curve of the leaf certificate</td>
+              <td data-label="Result now">${leafP256}/${summary.signatories} signatories · ${advLeafP256}/${advocateCount} promoters use a P-256 leaf key</td>
+            </tr>
+            <tr>
+              <th scope="row">Replacement CA is CNSA 1.0-grade</th>
+              <td data-label="Set by">Chrome: “ideally”</td>
+              <td data-label="How this page checks it">Not scored. Key size and curve are shown in each row; CNSA 1.0 is a suite, not a browser trust rule.</td>
+              <td data-label="Result now">Advisory only</td>
+            </tr>
+            <tr>
+              <th scope="row">P-384 fallback where hybrid is unavailable</th>
+              <td data-label="Set by">Mozilla</td>
+              <td data-label="How this page checks it">Negotiated group on non-PQ probes, plus a forced TLS 1.2 P-384 handshake</td>
+              <td data-label="Result now">${classicalP384} P-384 · ${classicalX25519} X25519 · ${classicalP256} P-256; ${nonPqP384Ok}/${nonPqHosts} non-PQ hosts accept TLS 1.2 P-384</td>
+            </tr>
+            <tr>
+              <th scope="row">MTC support for public PQ authentication</th>
+              <td data-label="Set by">Chrome and Mozilla</td>
+              <td data-label="How this page checks it">Not a server property; tracked in the roadmap table below</td>
+              <td data-label="Result now">Cloudflare Q1 2027 · Apple late summer 2027 · Google 2028</td>
+            </tr>
+            <tr>
+              <th scope="row">ACME / automated certificate lifecycle</th>
+              <td data-label="Set by">Mozilla recommends</td>
+              <td data-label="How this page checks it">Not remotely observable from a TLS handshake; not scored</td>
+              <td data-label="Result now">Operator action — see caveats</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        The Chrome test inspects the <em>served</em> chain. Servers often omit the root, so a P-256 root that is not sent
+        would not be detected. “Chrome-clear” means no P-256 CA key appeared in the certificates the server sent, not a
+        guarantee about the full path in Chrome’s root store.
+      </p>
+    </section>
+
     <section class="section wrap" id="live" aria-labelledby="live-title">
       <div class="section-head">
         <h2 id="live-title">Live check: their own front doors</h2>
@@ -589,6 +767,7 @@ function render() {
               <th scope="col">Key exchange</th>
               <th scope="col">Certificate signature</th>
               <th scope="col">Validity</th>
+              <th scope="col">Chrome 2027</th>
               <th scope="col">Issued by / evidence</th>
             </tr>
           </thead>
@@ -640,6 +819,7 @@ function render() {
               <th scope="col">Key exchange</th>
               <th scope="col">Certificate signature</th>
               <th scope="col">Validity</th>
+              <th scope="col">Chrome 2027</th>
               <th scope="col">Issued by / evidence</th>
             </tr>
           </thead>
@@ -870,6 +1050,8 @@ function render() {
             <li>Key exchange: <span class="mono">getEphemeralKeyInfo().name</span>; PQ when it contains <span class="mono">MLKEM</span>.</li>
             <li>Certificate: outer signature OID parsed from DER for the leaf and every chain certificate. PQ when it is ML-DSA, SLH-DSA or an MTC OID.</li>
             <li>Renewed / next renewal are the certificate’s <span class="mono">notBefore</span> and <span class="mono">notAfter</span> dates. The leaf PEM is saved once per SHA-256 fingerprint under <span class="mono">data/certs/</span> and linked from each row.</li>
+            <li>Chrome 2027: the public-key curve of every CA certificate in the served chain. A CA key on <span class="mono">prime256v1</span> / <span class="mono">secp256r1</span> is flagged. A P-256 <em>leaf</em> key is recorded separately as advisory, because Chrome’s trust cutoff is about CA keys.</li>
+            <li>Firefox fallback: non-hybrid handshakes are classified as P-384, X25519, P-256 or other from the negotiated group. Non-PQ hosts also get a forced TLS 1.2 handshake offering only <span class="mono">secp384r1</span>.</li>
             <li>Same probe for ${advocateCount} curated government, standards, vendor, community and media promoters, ${summary.advocateHostsChecked ?? "—"} hostnames in total.</li>
             <li>Up to three attempts per host; one fallback handshake without the TLS 1.3 pin. No HTTP request is made.</li>
             <li>Trust is not graded. The page reports what the server actually sent, not whether your device trusts it.</li>
@@ -882,6 +1064,8 @@ function render() {
             <li>A point-in-time measurement from GitHub Actions’ network, once per day.</li>
             <li>One client profile. A server could serve a different certificate to a different client.</li>
             <li>“Renewed” and “next renewal” are validity bounds, not a promise about when a CA will replace the certificate.</li>
+            <li>“Chrome-clear” inspects the served chain. Servers often omit the root, so a P-256 root that is not sent is not detected.</li>
+            <li>ACME readiness cannot be inferred from a TLS handshake, so it is listed as an operator action and not scored.</li>
             <li>“Fully post-quantum”, “73%” and roadmap dates are self-reported claims, not independently audited.</li>
             <li>Curated product facts are reviewed manually; the live numbers are automatic.</li>
           </ul>
@@ -898,6 +1082,8 @@ function render() {
         <li><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/" target="_blank" rel="noopener noreferrer">Cloudflare: PQ CA with MTCs</a></li>
         <li><a href="https://blog.cloudflare.com/post-quantum-authentication-to-origins/" target="_blank" rel="noopener noreferrer">Cloudflare: PQ authentication to origins</a></li>
         <li><a href="https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/" target="_blank" rel="noopener noreferrer">Chrome: PQ HTTPS authentication roadmap</a></li>
+        <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Chrome: P-256 CA deadline, 3 Dec 2026</a></li>
+        <li><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla: accelerating the PQ transition, 3 Dec 2026</a></li>
         <li><a href="https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap" target="_blank" rel="noopener noreferrer">Google Cloud: PQC roadmap (Aug 2026)</a></li>
         <li><a href="https://postquantum.com/security-pqc/apple-mtc-policy-post-quantum/" target="_blank" rel="noopener noreferrer">Apple MTC policy analysis (Sep 2026)</a></li>
         <li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview" target="_blank" rel="noopener noreferrer">Microsoft: ML-DSA in AD CS</a></li>

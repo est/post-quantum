@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Post-Quantum HTTPS Reality Check — 8/8 use PQ key exchange, 0/8 use PQ certificates</title>
-  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate. We also probe the NSA, ONCD, CISA, NIST and major PQC vendors." />
+  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate. 3 of 8 still chain to an ECDSA P-256 CA key that Chrome will distrust on 15 March 2027." />
   <meta name="theme-color" content="#0b0f14" />
   <meta property="og:title" content="Post-Quantum HTTPS Reality Check" />
-  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. The agencies and vendors promoting PQC are checked too." />
+  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. 3 of 8 still chain to an ECDSA P-256 CA key that Chrome distrusts from 15 March 2027." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext x='50' y='69' font-size='54' text-anchor='middle' fill='%2335e0a1'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
@@ -24,6 +24,7 @@
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#verdict">Verdict</a>
+        <a href="#browsers">Browser rules</a>
         <a href="#live">Live check</a>
         <a href="#promoters">Promoters</a>
         <a href="#capability">Roadmap</a>
@@ -46,7 +47,7 @@
       </p>
       <p class="lede lede--strong">
         But a post-quantum handshake is not a post-quantum certificate. We probe the signatories’ own HTTPS endpoints
-        every day. As of <time datetime="2026-12-04T02:43:24.586Z" data-local-time>4 Dec 2026, 02:43 UTC</time>:
+        every day. As of <time datetime="2026-12-04T07:08:54.721Z" data-local-time>4 Dec 2026, 07:08 UTC</time>:
       </p>
 
       <div class="verdict" id="verdict">
@@ -59,6 +60,10 @@
             <span class="verdict-num bad">0/8</span>
             <span>serve a post-quantum-signed <strong>HTTPS certificate</strong>.</span>
           </div>
+          <div class="verdict-line">
+            <span class="verdict-num warn">5/8</span>
+            <span>are clear of Chrome’s <strong>P-256 CA shutdown</strong> on 15 March 2027.</span>
+          </div>
         </div>
         <p class="verdict-note">
           A classic <em>“encrypted but not authenticated post-quantum”</em> gap. The padlock is still classically signed.
@@ -70,6 +75,7 @@
         <span class="badge badge--good">PQ key exchange: live</span>
         <span class="badge badge--classical">PQ certificates: not live</span>
         <span class="badge badge--info">Public PQ certs: 2027–28 targets</span>
+        <span class="badge badge--warn">Chrome P-256 CA deadline: 15 Mar 2027</span>
         <span class="badge badge--muted">27/27 probes OK</span>
       </div>
     </section>
@@ -145,6 +151,135 @@
       </div>
     </section>
 
+    <section class="section wrap" id="browsers" aria-labelledby="browsers-title">
+      <div class="section-head">
+        <h2 id="browsers-title">What the browsers now require</h2>
+        <p>
+          On 3 December 2026, Chrome and Mozilla both moved the goalposts. These are the conditions a public HTTPS
+          site now has to meet — and whether this page actually measures each one.
+        </p>
+      </div>
+      <div class="explain">
+        <article class="explain-card">
+          <div class="explain-icon explain-icon--bad" aria-hidden="true">⌛</div>
+          <h3>Chrome: P-256 CA deadline <span class="badge badge--bad">15 Mar 2027</span></h3>
+          <p>
+            Chrome intends to stop trusting <strong>CA keys using ECDSA P-256</strong> (<span class="mono">secp256r1</span>).
+            A site whose chain contains a P-256 CA key gets a full-page interstitial after that date, even if its leaf
+            certificate is RSA or P-384.
+          </p>
+          <p class="muted">
+            The replacement should chain to a CA that does not use P-256, ideally one that is CNSA 1.0 compliant.
+            This is a CA-key test, not a leaf-key test. Chrome separately <em>encourages</em> moving the server’s own
+            leaf key off P-256; that is advisory and is shown in the key column, not in the 2027 cutoff.
+          </p>
+          <p class="sources">
+            <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Chrome Security blog, 3 Dec 2026</a>
+          </p>
+        </article>
+        <article class="explain-card">
+          <div class="explain-icon explain-icon--good" aria-hidden="true">↔</div>
+          <h3>Firefox: hybrid first, P-384 next <span class="badge badge--good">live policy</span></h3>
+          <p>
+            Firefox prefers <span class="mono">X25519MLKEM768</span>. Where hybrid is unavailable it will rank
+            <strong>P-384 ahead of X25519 and P-256</strong>. It has post-quantum authentication for private PKI, but
+            there is still no publicly trusted PQ certificate authority.
+          </p>
+          <p class="muted">
+            Mozilla also recommends ACME, so certificates can be replaced quickly when the Web PKI changes. MTC is the
+            stated path to public PQ authentication.
+          </p>
+          <p class="sources">
+            <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla, 3 Dec 2026</a>
+          </p>
+        </article>
+      </div>
+      <div class="counters counters--browser">
+        <article class="counter counter--good">
+          <span class="counter-num">5<span class="counter-den">/8</span></span>
+          <h3>Chrome-clear signatories</h3>
+          <p>No ECDSA P-256 CA key in the served chain. 3 of 8 still have one and need a reissue.</p>
+        </article>
+        <article class="counter counter--info">
+          <span class="counter-num">13<span class="counter-den">/19</span></span>
+          <h3>Chrome-clear promoters</h3>
+          <p>The same test for the agencies, standards bodies and vendors. 6 of 19 still chain to a P-256 CA key.</p>
+        </article>
+        <article class="counter counter--warn">
+          <span class="counter-num">0<span class="counter-den">/8</span></span>
+          <h3>No hybrid on primary host</h3>
+          <p>Signatories falling back to classical key exchange. Across all probes: 0 P-384, 1 X25519, 0 P-256.</p>
+        </article>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table condition-table">
+          <thead>
+            <tr>
+              <th scope="col">Condition</th>
+              <th scope="col">Set by</th>
+              <th scope="col">How this page checks it</th>
+              <th scope="col">Result now</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Hybrid PQ key exchange (<span class="mono">X25519MLKEM768</span>)</th>
+              <td data-label="Set by">Chrome recommends; Firefox prefers</td>
+              <td data-label="How this page checks it">Negotiated TLS group in a live handshake</td>
+              <td data-label="Result now">8/8 signatories · 19/19 promoters</td>
+            </tr>
+            <tr>
+              <th scope="row">Public PQ certificate (ML-DSA, SLH-DSA or MTC)</th>
+              <td data-label="Set by">Chrome and Mozilla: not yet available</td>
+              <td data-label="How this page checks it">Outer signature OID on the leaf and every served chain certificate</td>
+              <td data-label="Result now">0/8 signatories · 0/19 promoters</td>
+            </tr>
+            <tr>
+              <th scope="row">No ECDSA P-256 CA key after 15 Mar 2027</th>
+              <td data-label="Set by">Chrome</td>
+              <td data-label="How this page checks it">Public-key curve of every CA certificate in the served chain</td>
+              <td data-label="Result now">5/8 clear · 3 need reissue</td>
+            </tr>
+            <tr>
+              <th scope="row">Server key moved off ECDSA P-256 <span class="tag">advisory</span></th>
+              <td data-label="Set by">Chrome strongly encourages</td>
+              <td data-label="How this page checks it">Public-key curve of the leaf certificate</td>
+              <td data-label="Result now">5/8 signatories · 10/19 promoters use a P-256 leaf key</td>
+            </tr>
+            <tr>
+              <th scope="row">Replacement CA is CNSA 1.0-grade</th>
+              <td data-label="Set by">Chrome: “ideally”</td>
+              <td data-label="How this page checks it">Not scored. Key size and curve are shown in each row; CNSA 1.0 is a suite, not a browser trust rule.</td>
+              <td data-label="Result now">Advisory only</td>
+            </tr>
+            <tr>
+              <th scope="row">P-384 fallback where hybrid is unavailable</th>
+              <td data-label="Set by">Mozilla</td>
+              <td data-label="How this page checks it">Negotiated group on non-PQ probes, plus a forced TLS 1.2 P-384 handshake</td>
+              <td data-label="Result now">0 P-384 · 1 X25519 · 0 P-256; 1/1 non-PQ hosts accept TLS 1.2 P-384</td>
+            </tr>
+            <tr>
+              <th scope="row">MTC support for public PQ authentication</th>
+              <td data-label="Set by">Chrome and Mozilla</td>
+              <td data-label="How this page checks it">Not a server property; tracked in the roadmap table below</td>
+              <td data-label="Result now">Cloudflare Q1 2027 · Apple late summer 2027 · Google 2028</td>
+            </tr>
+            <tr>
+              <th scope="row">ACME / automated certificate lifecycle</th>
+              <td data-label="Set by">Mozilla recommends</td>
+              <td data-label="How this page checks it">Not remotely observable from a TLS handshake; not scored</td>
+              <td data-label="Result now">Operator action — see caveats</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        The Chrome test inspects the <em>served</em> chain. Servers often omit the root, so a P-256 root that is not sent
+        would not be detected. “Chrome-clear” means no P-256 CA key appeared in the certificates the server sent, not a
+        guarantee about the full path in Chrome’s root store.
+      </p>
+    </section>
+
     <section class="section wrap" id="live" aria-labelledby="live-title">
       <div class="section-head">
         <h2 id="live-title">Live check: their own front doors</h2>
@@ -163,6 +298,7 @@
               <th scope="col">Key exchange</th>
               <th scope="col">Certificate signature</th>
               <th scope="col">Validity</th>
+              <th scope="col">Chrome 2027</th>
               <th scope="col">Issued by / evidence</th>
             </tr>
           </thead>
@@ -176,17 +312,18 @@
             <a class="mono" href="https://www.amazon.com/" target="_blank" rel="noopener noreferrer">www.amazon.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 19 Jan 2026</span><span class="cell-note">Next renewal 11 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">Amazon RSA 2048 M04</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 2048 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-ab1fe26963731abd166a55c3657277db884d4c2493510eff078a0170586fe565.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: AB:1F:E2:69:63:73:1A:BD:16:6A:55:C3:65:72:77:DB:88:4D:4C:24:93:51:0E:FF:07:8A:01:70:58:6F:E5:65">SHA-256 ab1fe26963731abd…</a></span>
           </td>
         </tr>
@@ -199,17 +336,18 @@
             <a class="mono" href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">www.anthropic.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 3 Nov 2026</span><span class="cell-note">Next renewal 1 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">YE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384 → EC P-384 → RSA 4096</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-3cff8e28623da95f92c71837f667585f70ed411c31935a55458ab6bc825bcf34.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 3C:FF:8E:28:62:3D:A9:5F:92:C7:18:37:F6:67:58:5F:70:ED:41:1C:31:93:5A:55:45:8A:B6:BC:82:5B:CF:34">SHA-256 3cff8e28623da95f…</a></span>
           </td>
         </tr>
@@ -222,17 +360,18 @@
             <a class="mono" href="https://www.apple.com/" target="_blank" rel="noopener noreferrer">www.apple.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 11 Nov 2026</span><span class="cell-note">Next renewal 13 May 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">Apple Public EV Server RSA CA 1 - G1</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-35664ec6ea5bdb84a1ff8206c5288fc04b420712195c552320c139593266fec2.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 35:66:4E:C6:EA:5B:DB:84:A1:FF:82:06:C5:28:8F:C0:4B:42:07:12:19:5C:55:23:20:C1:39:59:32:66:FE:C2">SHA-256 35664ec6ea5bdb84…</a></span>
           </td>
         </tr>
@@ -245,17 +384,18 @@
             <a class="mono" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">www.cloudflare.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 16 Nov 2026</span><span class="cell-note">Next renewal 14 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 2D:9B:EA:C2:BE:DD:71:96:8E:69:8E:C0:4C:B0:38:5B:29:8F:33:B4:EB:13:01:52:05:EB:4D:F0:39:4D:56:0C">SHA-256 2d9beac2bedd7196…</a></span>
           </td>
         </tr>
@@ -268,17 +408,18 @@
             <a class="mono" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">www.google.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 3 Nov 2026</span><span class="cell-note">Next renewal 26 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE2</span></td>
           <td data-label="Issued by">
             <span class="small">WE2</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-df5e2537aea584ee55ea45485540964e1c27cfc6f9ca64382d9c963672a4774d.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: DF:5E:25:37:AE:A5:84:EE:55:EA:45:48:55:40:96:4E:1C:27:CF:C6:F9:CA:64:38:2D:9C:96:36:72:A4:77:4D">SHA-256 df5e2537aea584ee…</a></span>
           </td>
         </tr>
@@ -291,17 +432,18 @@
             <a class="mono" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer">www.microsoft.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 22 Jan 2026</span><span class="cell-note">Next renewal 17 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">Microsoft TLS G2 RSA CA OCSP 04</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 4096 → RSA 4096 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-9f17b548f7d24f309dbcaab571576c0ca73b80559ce69f27fe295f6408cc57bf.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 9F:17:B5:48:F7:D2:4F:30:9D:BC:AA:B5:71:57:6C:0C:A7:3B:80:55:9C:E6:9F:27:FE:29:5F:64:08:CC:57:BF">SHA-256 9f17b548f7d24f30…</a></span>
           </td>
         </tr>
@@ -314,17 +456,18 @@
             <a class="mono" href="https://openai.com/" target="_blank" rel="noopener noreferrer">openai.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 14 Nov 2026</span><span class="cell-note">Next renewal 12 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-aa4f78a457de767031bacf63e5d4b9adef654a0c3282e179a7d77d5abab07d24.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: AA:4F:78:A4:57:DE:76:70:31:BA:CF:63:E5:D4:B9:AD:EF:65:4A:0C:32:82:E1:79:A7:D7:7D:5A:BA:B0:7D:24">SHA-256 aa4f78a457de7670…</a></span>
           </td>
         </tr>
@@ -337,17 +480,18 @@
             <a class="mono" href="https://www.oracle.com/" target="_blank" rel="noopener noreferrer">www.oracle.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 6 Feb 2026</span><span class="cell-note">Next renewal 7 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">DigiCert Global G3 TLS ECC SHA384 2020 CA1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-56a929c32c5c8495b82dc37538aac398fb84d3cffe19dd8d60e59a885b75f497.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 56:A9:29:C3:2C:5C:84:95:B8:2D:C3:75:38:AA:C3:98:FB:84:D3:CF:FE:19:DD:8D:60:E5:9A:88:5B:75:F4:97">SHA-256 56a929c32c5c8495…</a></span>
           </td>
         </tr></tbody>
@@ -365,6 +509,7 @@
               <th>Key exchange</th>
               <th>Cert signature</th>
               <th>Next renewal</th>
+              <th>Chrome 2027</th>
               <th>Issuer / error</th>
               <th>PQ KEM</th>
               <th>PQ cert</th>
@@ -374,9 +519,10 @@
           <tr>
             <td>Amazon</td>
             <td class="mono">www.amazon.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>11 Jan 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>Amazon RSA 2048 M04<br /><a class="fingerprint mono" href="data/certs/sha256-ab1fe26963731abd166a55c3657277db884d4c2493510eff078a0170586fe565.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: AB:1F:E2:69:63:73:1A:BD:16:6A:55:C3:65:72:77:DB:88:4D:4C:24:93:51:0E:FF:07:8A:01:70:58:6F:E5:65">SHA-256 ab1fe26963731abd…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -384,9 +530,10 @@
           <tr>
             <td>Amazon</td>
             <td class="mono">amazon.com</td>
-            <td><span class="badge badge--warn">X25519</span></td>
+            <td><span class="badge badge--warn">X25519</span><span class="cell-note">Classical; Mozilla ranks P-384 above it</span><span class="cell-note">TLS 1.2 P-384: yes</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>5 Apr 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>GeoTrust TLS RSA CA G1<br /><a class="fingerprint mono" href="data/certs/sha256-38e76460a4322f4fc9c07112b129e181a87a064e4600ae2880e64bcf3607ad32.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 38:E7:64:60:A4:32:2F:4F:C9:C0:71:12:B1:29:E1:81:A8:7A:06:4E:46:00:AE:28:80:E6:4B:CF:36:07:AD:32">SHA-256 38e76460a4322f4f…</a></td>
             <td><span class="mark mark--no" aria-label="no PQ key exchange">✗</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -394,9 +541,10 @@
           <tr>
             <td>Amazon</td>
             <td class="mono">aws.amazon.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>4 Mar 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>Amazon RSA 2048 M04<br /><a class="fingerprint mono" href="data/certs/sha256-f3b86d1250b710387c9892505cde627cab1e8b6875ce78dea80f42107d6c3e0e.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: F3:B8:6D:12:50:B7:10:38:7C:98:92:50:5C:DE:62:7C:AB:1E:8B:68:75:CE:78:DE:A8:0F:42:10:7D:6C:3E:0E">SHA-256 f3b86d1250b71038…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -404,9 +552,10 @@
           <tr>
             <td>Anthropic</td>
             <td class="mono">www.anthropic.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-384</span></td>
             <td>1 Feb 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>YE1<br /><a class="fingerprint mono" href="data/certs/sha256-3cff8e28623da95f92c71837f667585f70ed411c31935a55458ab6bc825bcf34.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 3C:FF:8E:28:62:3D:A9:5F:92:C7:18:37:F6:67:58:5F:70:ED:41:1C:31:93:5A:55:45:8A:B6:BC:82:5B:CF:34">SHA-256 3cff8e28623da95f…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -414,9 +563,10 @@
           <tr>
             <td>Anthropic</td>
             <td class="mono">anthropic.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-384</span></td>
             <td>1 Feb 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>YE2<br /><a class="fingerprint mono" href="data/certs/sha256-9ae37633a4f04c542fc0785eeffb375d578b430f611fe009a1098fa98cec8e41.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 9A:E3:76:33:A4:F0:4C:54:2F:C0:78:5E:EF:FB:37:5D:57:8B:43:0F:61:1F:E0:09:A1:09:8F:A9:8C:EC:8E:41">SHA-256 9ae37633a4f04c54…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -424,9 +574,10 @@
           <tr>
             <td>Anthropic</td>
             <td class="mono">claude.ai</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-384</span></td>
             <td>6 Feb 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>YE2<br /><a class="fingerprint mono" href="data/certs/sha256-189f10934c50e254cb76f26fb5223ca05598a36fe92a82b87039af9a9395e88a.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 18:9F:10:93:4C:50:E2:54:CB:76:F2:6F:B5:22:3C:A0:55:98:A3:6F:E9:2A:82:B8:70:39:AF:9A:93:95:E8:8A">SHA-256 189f10934c50e254…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -434,9 +585,10 @@
           <tr>
             <td>Apple</td>
             <td class="mono">www.apple.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>13 May 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>Apple Public EV Server RSA CA 1 - G1<br /><a class="fingerprint mono" href="data/certs/sha256-35664ec6ea5bdb84a1ff8206c5288fc04b420712195c552320c139593266fec2.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 35:66:4E:C6:EA:5B:DB:84:A1:FF:82:06:C5:28:8F:C0:4B:42:07:12:19:5C:55:23:20:C1:39:59:32:66:FE:C2">SHA-256 35664ec6ea5bdb84…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -444,9 +596,10 @@
           <tr>
             <td>Apple</td>
             <td class="mono">apple.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>9 Feb 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>Apple Public EV Server ECC CA 1 - G1<br /><a class="fingerprint mono" href="data/certs/sha256-cda806f50c945f7ea752365f5601296b150034debb78ef808c3257d5f1f3fc0b.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: CD:A8:06:F5:0C:94:5F:7E:A7:52:36:5F:56:01:29:6B:15:00:34:DE:BB:78:EF:80:8C:32:57:D5:F1:F3:FC:0B">SHA-256 cda806f50c945f7e…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -454,9 +607,10 @@
           <tr>
             <td>Apple</td>
             <td class="mono">support.apple.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>18 May 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>Apple Public EV Server RSA CA 1 - G1<br /><a class="fingerprint mono" href="data/certs/sha256-f08f272da26a75537743ad256e4ebec60e886a1fa916c7451dc2d890fb1dab3f.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: F0:8F:27:2D:A2:6A:75:53:77:43:AD:25:6E:4E:BE:C6:0E:88:6A:1F:A9:16:C7:45:1D:C2:D8:90:FB:1D:AB:3F">SHA-256 f08f272da26a7553…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -464,9 +618,10 @@
           <tr>
             <td>Cloudflare</td>
             <td class="mono">www.cloudflare.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>14 Feb 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE1<br /><a class="fingerprint mono" href="data/certs/sha256-2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 2D:9B:EA:C2:BE:DD:71:96:8E:69:8E:C0:4C:B0:38:5B:29:8F:33:B4:EB:13:01:52:05:EB:4D:F0:39:4D:56:0C">SHA-256 2d9beac2bedd7196…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -474,9 +629,10 @@
           <tr>
             <td>Cloudflare</td>
             <td class="mono">cloudflare.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>1 Feb 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE1<br /><a class="fingerprint mono" href="data/certs/sha256-8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 8C:52:54:7F:D8:62:49:98:72:85:F5:5D:10:A7:81:C6:85:D4:1D:AE:12:55:F6:89:C7:53:0E:DC:D8:94:72:D9">SHA-256 8c52547fd8624998…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -484,9 +640,10 @@
           <tr>
             <td>Cloudflare</td>
             <td class="mono">developers.cloudflare.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-384</span></td>
             <td>3 Mar 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>YE2<br /><a class="fingerprint mono" href="data/certs/sha256-6d4461609010a71f6b71f9b5045e14d249f097ab96979172ef40a46e4fb0de7b.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 6D:44:61:60:90:10:A7:1F:6B:71:F9:B5:04:5E:14:D2:49:F0:97:AB:96:97:91:72:EF:40:A4:6E:4F:B0:DE:7B">SHA-256 6d4461609010a71f…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -494,9 +651,10 @@
           <tr>
             <td>Google</td>
             <td class="mono">www.google.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>26 Jan 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE2<br /><a class="fingerprint mono" href="data/certs/sha256-df5e2537aea584ee55ea45485540964e1c27cfc6f9ca64382d9c963672a4774d.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: DF:5E:25:37:AE:A5:84:EE:55:EA:45:48:55:40:96:4E:1C:27:CF:C6:F9:CA:64:38:2D:9C:96:36:72:A4:77:4D">SHA-256 df5e2537aea584ee…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -504,9 +662,10 @@
           <tr>
             <td>Google</td>
             <td class="mono">google.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>26 Jan 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE2<br /><a class="fingerprint mono" href="data/certs/sha256-2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 2B:1E:9F:EC:6E:AD:F7:A8:70:AF:64:3F:92:4F:BB:95:2F:8C:C6:75:A9:3F:33:92:6C:5E:9B:39:2E:C5:74:F2">SHA-256 2b1e9fec6eadf7a8…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -514,9 +673,10 @@
           <tr>
             <td>Google</td>
             <td class="mono">cloud.google.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>26 Jan 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE2<br /><a class="fingerprint mono" href="data/certs/sha256-2b1e9fec6eadf7a870af643f924fbb952f8cc675a93f33926c5e9b392ec574f2.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 2B:1E:9F:EC:6E:AD:F7:A8:70:AF:64:3F:92:4F:BB:95:2F:8C:C6:75:A9:3F:33:92:6C:5E:9B:39:2E:C5:74:F2">SHA-256 2b1e9fec6eadf7a8…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -524,9 +684,10 @@
           <tr>
             <td>Microsoft</td>
             <td class="mono">www.microsoft.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA384</span></td>
             <td>17 Jan 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>Microsoft TLS G2 RSA CA OCSP 04<br /><a class="fingerprint mono" href="data/certs/sha256-9f17b548f7d24f309dbcaab571576c0ca73b80559ce69f27fe295f6408cc57bf.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 9F:17:B5:48:F7:D2:4F:30:9D:BC:AA:B5:71:57:6C:0C:A7:3B:80:55:9C:E6:9F:27:FE:29:5F:64:08:CC:57:BF">SHA-256 9f17b548f7d24f30…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -534,9 +695,10 @@
           <tr>
             <td>Microsoft</td>
             <td class="mono">microsoft.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA384</span></td>
             <td>30 Jan 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>Microsoft TLS G2 RSA CA OCSP 04<br /><a class="fingerprint mono" href="data/certs/sha256-3ca23160dd4e70f960a9a3652a166d93c1c927ad7197cad8c78f4bd4f08a77e2.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 3C:A2:31:60:DD:4E:70:F9:60:A9:A3:65:2A:16:6D:93:C1:C9:27:AD:71:97:CA:D8:C7:8F:4B:D4:F0:8A:77:E2">SHA-256 3ca23160dd4e70f9…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -544,9 +706,10 @@
           <tr>
             <td>Microsoft</td>
             <td class="mono">azure.microsoft.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA384</span></td>
             <td>2 Apr 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>Microsoft TLS G2 RSA CA OCSP 04<br /><a class="fingerprint mono" href="data/certs/sha256-24a3fac35c47c79e269abea4dae6da73471c59314be901e2a4cac02fc26ff25f.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 24:A3:FA:C3:5C:47:C7:9E:26:9A:BE:A4:DA:E6:DA:73:47:1C:59:31:4B:E9:01:E2:A4:CA:C0:2F:C2:6F:F2:5F">SHA-256 24a3fac35c47c79e…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -554,9 +717,10 @@
           <tr>
             <td>OpenAI</td>
             <td class="mono">openai.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>12 Feb 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE1<br /><a class="fingerprint mono" href="data/certs/sha256-aa4f78a457de767031bacf63e5d4b9adef654a0c3282e179a7d77d5abab07d24.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: AA:4F:78:A4:57:DE:76:70:31:BA:CF:63:E5:D4:B9:AD:EF:65:4A:0C:32:82:E1:79:A7:D7:7D:5A:BA:B0:7D:24">SHA-256 aa4f78a457de7670…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -564,9 +728,10 @@
           <tr>
             <td>OpenAI</td>
             <td class="mono">www.openai.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>12 Feb 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE1<br /><a class="fingerprint mono" href="data/certs/sha256-aa4f78a457de767031bacf63e5d4b9adef654a0c3282e179a7d77d5abab07d24.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: AA:4F:78:A4:57:DE:76:70:31:BA:CF:63:E5:D4:B9:AD:EF:65:4A:0C:32:82:E1:79:A7:D7:7D:5A:BA:B0:7D:24">SHA-256 aa4f78a457de7670…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -574,9 +739,10 @@
           <tr>
             <td>OpenAI</td>
             <td class="mono">chatgpt.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-256</span></td>
             <td>16 Feb 2027</td>
+            <td><span class="badge badge--bad">P-256 CA</span></td>
             <td>WE1<br /><a class="fingerprint mono" href="data/certs/sha256-283a2025d3dc19df716b51c7f7b921cd4dccd11dfb809590d5de0ba8d10c4880.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 28:3A:20:25:D3:DC:19:DF:71:6B:51:C7:F7:B9:21:CD:4D:CC:D1:1D:FB:80:95:90:D5:DE:0B:A8:D1:0C:48:80">SHA-256 283a2025d3dc19df…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -584,9 +750,10 @@
           <tr>
             <td>Oracle</td>
             <td class="mono">www.oracle.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-384</span></td>
             <td>7 Feb 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>DigiCert Global G3 TLS ECC SHA384 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-56a929c32c5c8495b82dc37538aac398fb84d3cffe19dd8d60e59a885b75f497.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 56:A9:29:C3:2C:5C:84:95:B8:2D:C3:75:38:AA:C3:98:FB:84:D3:CF:FE:19:DD:8D:60:E5:9A:88:5B:75:F4:97">SHA-256 56a929c32c5c8495…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -594,9 +761,10 @@
           <tr>
             <td>Oracle</td>
             <td class="mono">oracle.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>6 Jun 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-eba35da47cf2a40ea19fccbb390deeb7ff19b1680b9f68b6cf275c8e82c576bf.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: EB:A3:5D:A4:7C:F2:A4:0E:A1:9F:CC:BB:39:0D:EE:B7:FF:19:B1:68:0B:9F:68:B6:CF:27:5C:8E:82:C5:76:BF">SHA-256 eba35da47cf2a40e…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -604,9 +772,10 @@
           <tr>
             <td>Oracle</td>
             <td class="mono">cloud.oracle.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">ECDSA P-384</span></td>
             <td>30 Apr 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>DigiCert Global G3 TLS ECC SHA384 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-8bf736875ef93eae0e626591547d61e3552188db18f63fb1b09a0cbdb0f47d47.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 8B:F7:36:87:5E:F9:3E:AE:0E:62:65:91:54:7D:61:E3:55:21:88:DB:18:F6:3F:B1:B0:9A:0C:BD:B0:F4:7D:47">SHA-256 8bf736875ef93eae…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -614,9 +783,10 @@
           <tr>
             <td>Meta <span class="tag">ninth</span></td>
             <td class="mono">www.meta.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>11 Dec 2026</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-f466456ab9a189f99aee6c61f43592fa8bce11cff50f36cce6ad2e625ca5691c.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: F4:66:45:6A:B9:A1:89:F9:9A:EE:6C:61:F4:35:92:FA:8B:CE:11:CF:F5:0F:36:CC:E6:AD:2E:62:5C:A5:69:1C">SHA-256 f466456ab9a189f9…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -624,9 +794,10 @@
           <tr>
             <td>Meta <span class="tag">ninth</span></td>
             <td class="mono">meta.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>11 Dec 2026</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-69352ec402893e8c6ab6b6889367788e19e777cb1f462bd3e1d476c3c7d734e7.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 69:35:2E:C4:02:89:3E:8C:6A:B6:B6:88:93:67:78:8E:19:E7:77:CB:1F:46:2B:D3:E1:D4:76:C3:C7:D7:34:E7">SHA-256 69352ec402893e8c…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -634,9 +805,10 @@
           <tr>
             <td>Meta <span class="tag">ninth</span></td>
             <td class="mono">facebook.com</td>
-            <td><span class="badge badge--good">X25519MLKEM768</span></td>
+            <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
             <td>11 Dec 2026</td>
+            <td><span class="badge badge--good">clear</span></td>
             <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-610069d7ca2714dc306bdc99ad14904a83d78f07080ccab7e0144a3af3851858.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 61:00:69:D7:CA:27:14:DC:30:6B:DC:99:AD:14:90:4A:83:D7:8F:07:08:0C:CA:B7:E0:14:4A:3A:F3:85:18:58">SHA-256 610069d7ca2714dc…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
@@ -645,7 +817,7 @@
       </div>
     </details>
       <p class="footnote">
-        Probe time: 4 Dec 2026, 02:43 UTC. We probe three hostnames per company; the table above shows the primary.
+        Probe time: 4 Dec 2026, 07:08 UTC. We probe three hostnames per company; the table above shows the primary.
         A handshake can terminate at a CDN or edge provider rather than the company’s own origin. That still tells you
         what a browser sees at the front door; it does not describe every internal system. Amazon’s apex
         <span class="mono">amazon.com</span> still negotiates classical <span class="mono">X25519</span>;
@@ -688,6 +860,7 @@
               <th scope="col">Key exchange</th>
               <th scope="col">Certificate signature</th>
               <th scope="col">Validity</th>
+              <th scope="col">Chrome 2027</th>
               <th scope="col">Issued by / evidence</th>
             </tr>
           </thead>
@@ -703,17 +876,18 @@
             <a class="mono" href="https://www.nsa.gov/" target="_blank" rel="noopener noreferrer">www.nsa.gov</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 3 Nov 2026</span><span class="cell-note">Next renewal 1 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">YR2</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 4096 → RSA 4096</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-dda8198c1a9bc4a32ad464b958c350cb68d93d8f82efd0489d3d08a9806f9547.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: DD:A8:19:8C:1A:9B:C4:A3:2A:D4:64:B9:58:C3:50:CB:68:D9:3D:8F:82:EF:D0:48:9D:3D:08:A9:80:6F:95:47">SHA-256 dda8198c1a9bc4a3…</a></span>
           </td>
         </tr>
@@ -728,17 +902,18 @@
             <a class="mono" href="https://www.whitehouse.gov/" target="_blank" rel="noopener noreferrer">www.whitehouse.gov</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 5 Oct 2026</span><span class="cell-note">Next renewal 3 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">YE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384 → EC P-384 → RSA 4096</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-f42c456afffcae42883472b2af20a15d6a0676e9eb819536f92a0297c75f8541.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: F4:2C:45:6A:FF:FC:AE:42:88:34:72:B2:AF:20:A1:5D:6A:06:76:E9:EB:81:95:36:F9:2A:02:97:C7:5F:85:41">SHA-256 f42c456afffcae42…</a></span>
           </td>
         </tr>
@@ -753,17 +928,18 @@
             <a class="mono" href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer">www.cisa.gov</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 17 Aug 2026</span><span class="cell-note">Next renewal 3 Mar 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">DigiCert Global G3 TLS ECC SHA384 2020 CA1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-c18a811082b1febb0a9319409b5eb700882f47c05c052f0ca0c02f28f87e0bd5.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: C1:8A:81:10:82:B1:FE:BB:0A:93:19:40:9B:5E:B7:00:88:2F:47:C0:5C:05:2F:0C:A0:C0:2F:28:F8:7E:0B:D5">SHA-256 c18a811082b1febb…</a></span>
           </td>
         </tr>
@@ -778,17 +954,18 @@
             <a class="mono" href="https://www.nist.gov/" target="_blank" rel="noopener noreferrer">www.nist.gov</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 22 Oct 2026</span><span class="cell-note">Next renewal 20 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">YE2</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384 → EC P-384 → RSA 4096</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-2e87c083da19689bf36fe628b1343f211fcab3c1998e9c23bfcfb0c55a0232da.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 2E:87:C0:83:DA:19:68:9B:F3:6F:E6:28:B1:34:3F:21:1F:CA:B3:C1:99:8E:9C:23:BF:CF:B0:C5:5A:02:32:DA">SHA-256 2e87c083da19689b…</a></span>
           </td>
         </tr>
@@ -803,17 +980,18 @@
             <a class="mono" href="https://www.ncsc.gov.uk/" target="_blank" rel="noopener noreferrer">www.ncsc.gov.uk</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 26 Oct 2026</span><span class="cell-note">Next renewal 24 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-45975fa52d4746f161c702d395db62304fb812f32dddef0f3af143917adfb9b1.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 45:97:5F:A5:2D:47:46:F1:61:C7:02:D3:95:DB:62:30:4F:B8:12:F3:2D:DD:EF:0F:3A:F1:43:91:7A:DF:B9:B1">SHA-256 45975fa52d4746f1…</a></span>
           </td>
         </tr>
@@ -828,17 +1006,18 @@
             <a class="mono" href="https://www.enisa.europa.eu/" target="_blank" rel="noopener noreferrer">www.enisa.europa.eu</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 1 Sept 2026</span><span class="cell-note">Next renewal 17 Mar 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">Amazon RSA 2048 M01</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 2048 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-0a3c8896af3d1df0bb1cec17af5d43129c395a67bb5e6ec90b2d909c08d99e93.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 0A:3C:88:96:AF:3D:1D:F0:BB:1C:EC:17:AF:5D:43:12:9C:39:5A:67:BB:5E:6E:C9:0B:2D:90:9C:08:D9:9E:93">SHA-256 0a3c8896af3d1df0…</a></span>
           </td>
         </tr>
@@ -853,17 +1032,18 @@
             <a class="mono" href="https://www.bsi.bund.de/" target="_blank" rel="noopener noreferrer">www.bsi.bund.de</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA512</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 15 Sept 2026</span><span class="cell-note">Next renewal 1 Apr 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">D-TRUST BR CA 2-23-1 2023</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 4096</span>
+            <span class="cell-note mono">chain: RSA 4096 → RSA 4096 → RSA 4096 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-b8a26f6bbb9a01a952bea389ebfa18fd3185c3dac0deb382fc56a88bb198782c.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: B8:A2:6F:6B:BB:9A:01:A9:52:BE:A3:89:EB:FA:18:FD:31:85:C3:DA:C0:DE:B3:82:FC:56:A8:8B:B1:98:78:2C">SHA-256 b8a26f6bbb9a01a9…</a></span>
           </td>
         </tr>
@@ -878,17 +1058,18 @@
             <a class="mono" href="https://www.cyber.gouv.fr/" target="_blank" rel="noopener noreferrer">www.cyber.gouv.fr</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 13 Nov 2026</span><span class="cell-note">Next renewal 31 May 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">HARICA Qualified Web Authentication Certificates ECC</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-ec57d7e1594dad65009ef13d8964d91a2889c570ad29a8e0a74b869054b99487.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: EC:57:D7:E1:59:4D:AD:65:00:9E:F1:3D:89:64:D9:1A:28:89:C5:70:AD:29:A8:E0:A7:4B:86:90:54:B9:94:87">SHA-256 ec57d7e1594dad65…</a></span>
           </td>
         </tr>
@@ -903,17 +1084,18 @@
             <a class="mono" href="https://www.cyber.gov.au/" target="_blank" rel="noopener noreferrer">www.cyber.gov.au</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 18 Nov 2026</span><span class="cell-note">Next renewal 16 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">YR1</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 4096 → RSA 4096</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-4e03469dc8234025e9ba69bd60d3fec97e83b0ce2c872ca52e87843777412963.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 4E:03:46:9D:C8:23:40:25:E9:BA:69:BD:60:D3:FE:C9:7E:83:B0:CE:2C:87:2C:A5:2E:87:84:37:77:41:29:63">SHA-256 4e03469dc8234025…</a></span>
           </td>
         </tr>
@@ -928,17 +1110,18 @@
             <a class="mono" href="https://www.etsi.org/" target="_blank" rel="noopener noreferrer">www.etsi.org</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 17 Oct 2026</span><span class="cell-note">Next renewal 15 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-e938a1b63a86b70b44f285f9ede11898b0053b882b43ae5a76a6f4409fe60118.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: E9:38:A1:B6:3A:86:B7:0B:44:F2:85:F9:ED:E1:18:98:B0:05:3B:88:2B:43:AE:5A:76:A6:F4:40:9F:E6:01:18">SHA-256 e938a1b63a86b70b…</a></span>
           </td>
         </tr>
@@ -953,17 +1136,18 @@
             <a class="mono" href="https://openquantumsafe.org/" target="_blank" rel="noopener noreferrer">openquantumsafe.org</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 8 Oct 2026</span><span class="cell-note">Next renewal 6 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">YR1</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 4096 → RSA 4096</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-3cc972928825c531ff0ba668c79fe249b635f0e2cbd51ff6bca8f6ab71ad4d52.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 3C:C9:72:92:88:25:C5:31:FF:0B:A6:68:C7:9F:E2:49:B6:35:F0:E2:CB:D5:1F:F6:BC:A8:F6:AB:71:AD:4D:52">SHA-256 3cc972928825c531…</a></span>
           </td>
         </tr>
@@ -978,17 +1162,18 @@
             <a class="mono" href="https://www.ibm.com/" target="_blank" rel="noopener noreferrer">www.ibm.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 6 Jan 2026</span><span class="cell-note">Next renewal 5 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">DigiCert Global G2 TLS RSA SHA256 2020 CA1</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-7f44ff8cdc046e15c95169be72ce8cff052550263116b54af62b90d4e01f8216.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 7F:44:FF:8C:DC:04:6E:15:C9:51:69:BE:72:CE:8C:FF:05:25:50:26:31:16:B5:4A:F6:2B:90:D4:E0:1F:82:16">SHA-256 7f44ff8cdc046e15…</a></span>
           </td>
         </tr>
@@ -1003,17 +1188,18 @@
             <a class="mono" href="https://www.thalesgroup.com/" target="_blank" rel="noopener noreferrer">www.thalesgroup.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 25 Oct 2026</span><span class="cell-note">Next renewal 23 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">GlobalSign Atlas R46 DV TLS CA 2026 Q4</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 4096 → RSA 4096 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-d92aee1eeacb7e247a329dab95ae52a9c43f440b4972d529d1ef54248ab429b7.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: D9:2A:EE:1E:EA:CB:7E:24:7A:32:9D:AB:95:AE:52:A9:C4:3F:44:0B:49:72:D5:29:D1:EF:54:24:8A:B4:29:B7">SHA-256 d92aee1eeacb7e24…</a></span>
           </td>
         </tr>
@@ -1028,17 +1214,18 @@
             <a class="mono" href="https://www.entrust.com/" target="_blank" rel="noopener noreferrer">www.entrust.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 9 Nov 2026</span><span class="cell-note">Next renewal 26 May 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">Sectigo Public Server Authentication CA OV R36</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 4096</span>
+            <span class="cell-note mono">chain: RSA 4096 → RSA 3072 → RSA 4096 → RSA 4096</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-e626d63dda0a30bbc7e7923f13be0c7df298a92da97de10e660ac94540015d44.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: E6:26:D6:3D:DA:0A:30:BB:C7:E7:92:3F:13:BE:0C:7D:F2:98:A9:2D:A9:7D:E1:0E:66:0A:C9:45:40:01:5D:44">SHA-256 e626d63dda0a30bb…</a></span>
           </td>
         </tr>
@@ -1053,17 +1240,18 @@
             <a class="mono" href="https://www.digicert.com/" target="_blank" rel="noopener noreferrer">www.digicert.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">RSA-SHA256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 11 Nov 2026</span><span class="cell-note">Next renewal 27 Dec 2026</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
             <span class="small">DigiCert EV RSA CA G2</span>
-            <span class="cell-note mono">RSA</span>
+            <span class="cell-note mono">RSA 2048</span>
+            <span class="cell-note mono">chain: RSA 2048 → RSA 2048 → RSA 2048</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-e8720d0102903c6b51a7f2514dc8d6d6d576b6c41c55ef3880c5f37e9820da6e.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: E8:72:0D:01:02:90:3C:6B:51:A7:F2:51:4D:C8:D6:D6:D5:76:B6:C4:1C:55:EF:38:80:C5:F3:7E:98:20:DA:6E">SHA-256 e8720d0102903c6b…</a></span>
           </td>
         </tr>
@@ -1078,17 +1266,18 @@
             <a class="mono" href="https://www.pqshield.com/" target="_blank" rel="noopener noreferrer">www.pqshield.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 10 Nov 2026</span><span class="cell-note">Next renewal 9 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-58f2bc52d510e2c0ccf55bd9416714aff6920ef5517b86381a0d990039f4c0d6.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 58:F2:BC:52:D5:10:E2:C0:CC:F5:5B:D9:41:67:14:AF:F6:92:0E:F5:51:7B:86:38:1A:0D:99:00:39:F4:C0:D6">SHA-256 58f2bc52d510e2c0…</a></span>
           </td>
         </tr>
@@ -1103,17 +1292,18 @@
             <a class="mono" href="https://www.sandboxaq.com/" target="_blank" rel="noopener noreferrer">www.sandboxaq.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 31 Oct 2026</span><span class="cell-note">Next renewal 29 Jan 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-6efc08e102780f82b4664f80fc7d466beaad0f531ec2990554126f57a3c3fe8a.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 6E:FC:08:E1:02:78:0F:82:B4:66:4F:80:FC:7D:46:6B:EA:AD:0F:53:1E:C2:99:05:54:12:6F:57:A3:C3:FE:8A">SHA-256 6efc08e102780f82…</a></span>
           </td>
         </tr>
@@ -1128,17 +1318,18 @@
             <a class="mono" href="https://www.keyfactor.com/" target="_blank" rel="noopener noreferrer">www.keyfactor.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 13 Nov 2026</span><span class="cell-note">Next renewal 11 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-4481a5db8d544eb4d4bb414be38f4e215f788556ec276d1ae9de73ebbebfa0e8.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 44:81:A5:DB:8D:54:4E:B4:D4:BB:41:4B:E3:8F:4E:21:5F:78:85:56:EC:27:6D:1A:E9:DE:73:EB:BE:BF:A0:E8">SHA-256 4481a5db8d544eb4…</a></span>
           </td>
         </tr>
@@ -1153,24 +1344,25 @@
             <a class="mono" href="https://postquantum.com/" target="_blank" rel="noopener noreferrer">postquantum.com</a>
           </td>
           <td data-label="Key exchange">
-            <span class="badge badge--good">X25519MLKEM768</span>
-            <span class="cell-note"><span class="mark mark--yes" aria-label="post-quantum key exchange">✓</span> PQ key exchange</span>
+            <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
             <span class="badge badge--classical">ECDSA P-256</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
           <td data-label="Validity"><span class="small">Renewed 3 Nov 2026</span><span class="cell-note">Next renewal 1 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
           <td data-label="Issued by">
             <span class="small">WE1</span>
-            <span class="cell-note mono">EC (prime256v1)</span>
+            <span class="cell-note mono">EC P-256</span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
             <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-8e462e8e0167b1bedec163335962df65fbdc1d90df2dbcf42531d14ba59c08ea.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 8E:46:2E:8E:01:67:B1:BE:DE:C1:63:33:59:62:DF:65:FB:DC:1D:90:DF:2D:BC:F4:25:31:D1:4B:A5:9C:08:EA">SHA-256 8e462e8e0167b1be…</a></span>
           </td>
         </tr></tbody>
         </table>
       </div>
       <p class="footnote">
-        Probe time: 4 Dec 2026, 02:43 UTC. This is a curated, representative list, not every site that uses the phrase
+        Probe time: 4 Dec 2026, 07:08 UTC. This is a curated, representative list, not every site that uses the phrase
         “post-quantum”. Government and standards bodies are included because they publish the migration rules; vendors,
         community projects and media sites are included because they promote it. Promoter results are excluded from the eight-signatory counters
         and from the daily trend chart. All 27 promoter probes succeeded.
@@ -1637,6 +1829,8 @@
             <li>Key exchange: <span class="mono">getEphemeralKeyInfo().name</span>; PQ when it contains <span class="mono">MLKEM</span>.</li>
             <li>Certificate: outer signature OID parsed from DER for the leaf and every chain certificate. PQ when it is ML-DSA, SLH-DSA or an MTC OID.</li>
             <li>Renewed / next renewal are the certificate’s <span class="mono">notBefore</span> and <span class="mono">notAfter</span> dates. The leaf PEM is saved once per SHA-256 fingerprint under <span class="mono">data/certs/</span> and linked from each row.</li>
+            <li>Chrome 2027: the public-key curve of every CA certificate in the served chain. A CA key on <span class="mono">prime256v1</span> / <span class="mono">secp256r1</span> is flagged. A P-256 <em>leaf</em> key is recorded separately as advisory, because Chrome’s trust cutoff is about CA keys.</li>
+            <li>Firefox fallback: non-hybrid handshakes are classified as P-384, X25519, P-256 or other from the negotiated group. Non-PQ hosts also get a forced TLS 1.2 handshake offering only <span class="mono">secp384r1</span>.</li>
             <li>Same probe for 19 curated government, standards, vendor, community and media promoters, 27 hostnames in total.</li>
             <li>Up to three attempts per host; one fallback handshake without the TLS 1.3 pin. No HTTP request is made.</li>
             <li>Trust is not graded. The page reports what the server actually sent, not whether your device trusts it.</li>
@@ -1649,6 +1843,8 @@
             <li>A point-in-time measurement from GitHub Actions’ network, once per day.</li>
             <li>One client profile. A server could serve a different certificate to a different client.</li>
             <li>“Renewed” and “next renewal” are validity bounds, not a promise about when a CA will replace the certificate.</li>
+            <li>“Chrome-clear” inspects the served chain. Servers often omit the root, so a P-256 root that is not sent is not detected.</li>
+            <li>ACME readiness cannot be inferred from a TLS handshake, so it is listed as an operator action and not scored.</li>
             <li>“Fully post-quantum”, “73%” and roadmap dates are self-reported claims, not independently audited.</li>
             <li>Curated product facts are reviewed manually; the live numbers are automatic.</li>
           </ul>
@@ -1665,6 +1861,8 @@
         <li><a href="https://blog.cloudflare.com/pq-ca-with-mtcs/" target="_blank" rel="noopener noreferrer">Cloudflare: PQ CA with MTCs</a></li>
         <li><a href="https://blog.cloudflare.com/post-quantum-authentication-to-origins/" target="_blank" rel="noopener noreferrer">Cloudflare: PQ authentication to origins</a></li>
         <li><a href="https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/" target="_blank" rel="noopener noreferrer">Chrome: PQ HTTPS authentication roadmap</a></li>
+        <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">Chrome: P-256 CA deadline, 3 Dec 2026</a></li>
+        <li><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">Mozilla: accelerating the PQ transition, 3 Dec 2026</a></li>
         <li><a href="https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap" target="_blank" rel="noopener noreferrer">Google Cloud: PQC roadmap (Aug 2026)</a></li>
         <li><a href="https://postquantum.com/security-pqc/apple-mtc-policy-post-quantum/" target="_blank" rel="noopener noreferrer">Apple MTC policy analysis (Sep 2026)</a></li>
         <li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview" target="_blank" rel="noopener noreferrer">Microsoft: ML-DSA in AD CS</a></li>
@@ -1691,7 +1889,7 @@
         <p class="muted">Live facts, public sources, no tracking.</p>
       </div>
       <div class="footer-meta">
-        <p>Last probe: <time datetime="2026-12-04T02:43:24.586Z">4 Dec 2026, 02:43 UTC</time></p>
+        <p>Last probe: <time datetime="2026-12-04T07:08:54.721Z">4 Dec 2026, 07:08 UTC</time></p>
         <p>
           <a href="data/live.json">Raw JSON</a>
           <span aria-hidden="true">·</span><a href="data/certs/index.json">Certificate evidence</a>
