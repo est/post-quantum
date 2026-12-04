@@ -473,6 +473,11 @@ code,
   gap: 14px;
 }
 
+.counters--promoters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+
 .counter {
   position: relative;
   overflow: hidden;
@@ -704,6 +709,15 @@ code,
   color: var(--muted);
 }
 
+.data-table td a.mono {
+  white-space: nowrap;
+}
+
+.data-table td[data-label="Validity"] .small,
+.data-table td[data-label="Validity"] .cell-note {
+  white-space: nowrap;
+}
+
 .co {
   display: block;
   color: var(--text);
@@ -766,6 +780,17 @@ code,
 }
 
 .sources a {
+  color: var(--info);
+}
+
+.fingerprint {
+  color: var(--dim);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+
+.fingerprint:hover {
   color: var(--info);
 }
 

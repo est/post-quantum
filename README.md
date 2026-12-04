@@ -7,13 +7,17 @@ A public dashboard that separates two things the December 2026 headlines blurred
 
 The eight companies named in OpenAI's copy of the [joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) all negotiate hybrid post-quantum key exchange on their primary website. **None serves a post-quantum-signed HTTPS certificate.** That gap is the story.
 
+The dashboard also probes **19 government, standards, vendor, community and media sites that promote PQC** — including the NSA, the White House ONCD, CISA, NIST, UK NCSC, ENISA, BSI, ANSSI, ACSC and ETSI, plus major PQC vendors. All 19 negotiate hybrid PQ key exchange; none serves a PQ certificate.
+
 Live page: deploy `site/` with GitHub Pages (see below).
 
 ## What the page contains
 
 - Counter cards for key exchange, certificates, public PQ certificate plans and private PKI shipped.
-- A per-company table with the negotiated TLS group, parsed certificate signature, issuer and key type.
-- An expandable table of every hostname probed.
+- A per-company table with the negotiated TLS group, parsed certificate signature, validity dates, issuer and key type.
+- A promoter table covering the agencies, standards bodies and vendors that publish PQC guidance or sell PQC products, with the same live measurements.
+- A SHA-256 fingerprint for every leaf certificate, linked to the saved PEM certificate in `site/data/certs/` as public evidence.
+- An expandable table of every signatory hostname probed.
 - A curated capability table covering private PKI, public WebPKI status and earliest public PQ certificate targets, with primary-source links.
 - Claim-by-claim fact checks of the NSA, Cloudflare and joint-statement headlines.
 - A daily trend chart built from committed history snapshots.
@@ -21,12 +25,13 @@ Live page: deploy `site/` with GitHub Pages (see below).
 
 ## How the live check works
 
-`scripts/check.mjs` opens a TLS 1.3 connection to three first-party hostnames per company (27 in total, including Meta):
+`scripts/check.mjs` opens a TLS 1.3 connection to three first-party hostnames per company (27 in total, including Meta), plus 27 hostnames across 19 promoter organisations:
 
 1. Reads the negotiated key-exchange group with `socket.getEphemeralKeyInfo()`. It counts as PQ when the name contains `MLKEM`.
 2. Parses the leaf certificate's DER bytes to get the outer `signatureAlgorithm` OID. It also walks the served chain. PQ means ML-DSA, SLH-DSA or an MTC OID.
 3. Retries up to three times, with one fallback handshake that does not pin TLS 1.3.
-4. Writes `site/data/live.json` and appends one snapshot per UTC day to `site/data/history.json`.
+4. Saves the leaf certificate once per unique SHA-256 fingerprint under `site/data/certs/`, with a public `index.json` recording the first and last time it was seen, every hostname that served it, its validity window and its issuer.
+5. Writes `site/data/live.json` and appends one snapshot per UTC day to `site/data/history.json`.
 
 No HTTP request is made, and certificate trust is not graded. The probe reports what the server actually sent. A CDN edge may terminate TLS rather than the company's origin.
 
@@ -37,7 +42,7 @@ No HTTP request is made, and certificate trust is not graded. The probe reports 
 You need **Node.js 24 or newer** (OpenSSL 3.5, which knows `X25519MLKEM768`). Node 22 will handshake but cannot negotiate or report the hybrid group.
 
 ```sh
-npm run check   # probe 27 hostnames, write live.json + history.json
+npm run check   # probe 54 hostnames, write live.json + history.json
 npm run build   # render site/index.html
 npm run update  # both
 ```
@@ -56,7 +61,7 @@ python3 -m http.server 8765 -d site
 The job:
 
 1. Probes the endpoints and rebuilds the page on Node 24.
-2. Commits `site/index.html`, `site/data/live.json` and `site/data/history.json` back to `main` when they change.
+2. Commits `site/index.html`, the live and history JSON, and new leaf certificates under `site/data/certs/` back to `main` when they change.
 3. Uploads `site/` as a Pages artifact and deploys it with the official GitHub Pages actions.
 
 ### One-time GitHub setup
@@ -73,6 +78,7 @@ The workflow needs `contents: write` (to commit history), `pages: write` and `id
 
 ```text
 data/companies.json          curated companies, roles, roadmap and sources
+data/advocates.json          curated promoter list: government, standards and vendors
 scripts/check.mjs            live TLS probe and history writer
 scripts/build.mjs            dependency-free static renderer
 site/index.html              generated dashboard
@@ -80,17 +86,22 @@ site/assets/style.css        design system and responsive layout
 site/assets/app.js           local-time enhancement only
 site/data/live.json          latest probe output
 site/data/history.json       daily snapshots
+site/data/certs/*.pem        deduplicated leaf certificate evidence
+site/data/certs/index.json   fingerprint, validity, issuer and host list
 .github/workflows/update.yml daily probe, commit and Pages deploy
 ```
 
 ## Caveats
 
 - Three hostnames per company, one client profile, one point in time per day. Different clients can receive different certificates.
+- “Renewed” is the certificate's `notBefore` date and “Next renewal” is `notAfter`. These are validity bounds, not a guarantee about when a CA will actually renew or replace the certificate.
+- Certificate files are saved once per unique SHA-256 fingerprint. Old certificates remain in the evidence directory after rotation.
 - The headline counters use the primary hostname. Amazon's apex `amazon.com` still negotiates classical `X25519`; `www.amazon.com` and `aws.amazon.com` negotiate the hybrid group.
 - Private PKI is not public WebPKI. AWS Private CA, Windows Server AD CS and Cloudflare origin authentication are real deployments, but they do not make a browser-trusted public certificate post-quantum.
 - Microsoft's Trusted Root PQC pilot roots are ML-DSA-87, test-only, and explicitly **not publicly trusted or for production**.
 - Roadmap dates and percentages such as Cloudflare's are self-reported and can slip. Curated facts are reviewed manually; the live numbers are automatic.
 - Meta appears in Anthropic's copy of the statement but not OpenAI's. It is shown separately and excluded from the eight-signatory counters.
+- The 19 promoters are a curated, representative list, not a census of every site that mentions post-quantum cryptography. Promoter results are excluded from the eight-signatory counters and the trend chart.
 
 ## Corrections
 

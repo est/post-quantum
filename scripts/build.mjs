@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const COMPANIES_FILE = path.join(ROOT, "data", "companies.json");
+const ADVOCATES_FILE = path.join(ROOT, "data", "advocates.json");
 const LIVE_FILE = path.join(ROOT, "site", "data", "live.json");
 const HISTORY_FILE = path.join(ROOT, "site", "data", "history.json");
 const OUTPUT_FILE = path.join(ROOT, "site", "index.html");
@@ -56,6 +57,29 @@ function formatDate(iso) {
   }).format(date);
 }
 
+function formatCertDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC"
+  }).format(date);
+}
+
+function fingerprintLink(cert) {
+  if (!cert?.sha256) return "";
+  const href = cert.evidence ?? `data/certs/sha256-${cert.sha256}.pem`;
+  return `<a class="fingerprint mono" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="SHA-256: ${esc(cert.fingerprint256 ?? cert.sha256)}">SHA-256 ${esc(cert.sha256.slice(0, 16))}…</a>`;
+}
+
+function validityCell(cert, ok) {
+  if (!ok || !cert) return "—";
+  return `<span class="small">Renewed ${esc(formatCertDate(cert.validFrom))}</span><span class="cell-note">Next renewal ${esc(formatCertDate(cert.validTo))}</span>`;
+}
+
 function sourceLinks(sources = []) {
   return sources
     .map(
@@ -88,9 +112,13 @@ function renderPrimaryTable(rows) {
       const group = ok ? live.group : "probe failed";
       const groupTone = ok && live.pqKem ? "good" : ok ? "warn" : "muted";
       const cert = live?.cert;
-      const certTone = cert?.pq ? "good" : "classical";
+      const certTone = cert?.pq ? "good" : ok ? "classical" : "muted";
       const kemMark = ok ? yes(live.pqKem, "post-quantum key exchange") : "—";
-      const certMark = ok && cert?.pq ? yes(true, "post-quantum certificate") : yes(false, "classical certificate");
+      const certMark = ok
+        ? cert?.pq
+          ? yes(true, "post-quantum certificate")
+          : yes(false, "classical certificate")
+        : "—";
 
       return `
         <tr>
@@ -107,11 +135,53 @@ function renderPrimaryTable(rows) {
           </td>
           <td data-label="Certificate signature">
             ${badge(cert?.signature ?? "unknown", certTone)}
-            <span class="cell-note">${certMark} ${cert?.pq ? "PQ certificate" : "classical certificate"}</span>
+            <span class="cell-note">${certMark} ${ok ? (cert?.pq ? "PQ certificate" : "classical certificate") : "probe failed"}</span>
           </td>
+          <td data-label="Validity">${validityCell(cert, ok)}</td>
           <td data-label="Issued by">
             <span class="small">${esc(cert?.issuer ?? "—")}</span>
             <span class="cell-note mono">${esc(cert?.key ?? "")}</span>
+            ${cert?.sha256 ? `<span class="cell-note">${fingerprintLink(cert)}</span>` : ""}
+          </td>
+        </tr>`;
+    })
+    .join("");
+}
+
+function renderPromoterTable(rows) {
+  return rows
+    .map((row) => {
+      const live = row.live?.primary;
+      const ok = live?.ok;
+      const group = ok ? live.group : "probe failed";
+      const groupTone = ok && live.pqKem ? "good" : ok ? "warn" : "muted";
+      const cert = live?.cert;
+      const certTone = cert?.pq ? "good" : ok ? "classical" : "muted";
+
+      return `
+        <tr>
+          <th scope="row">
+            <span class="co">${esc(row.name)}</span>
+            <span class="role">${esc(row.role)} · ${esc(row.category)}</span>
+            <span class="cell-note">${esc(row.detail)}</span>
+            <span class="sources">${sourceLinks(row.sources)}</span>
+          </th>
+          <td data-label="Host probed">
+            <a class="mono" href="https://${esc(row.primaryHost)}/" target="_blank" rel="noopener noreferrer">${esc(row.primaryHost)}</a>
+          </td>
+          <td data-label="Key exchange">
+            ${badge(group, groupTone)}
+            <span class="cell-note">${ok ? yes(live.pqKem, "post-quantum key exchange") : "—"} ${ok && live.pqKem ? "PQ key exchange" : ok ? "no PQ key exchange" : "probe failed"}</span>
+          </td>
+          <td data-label="Certificate signature">
+            ${badge(cert?.signature ?? "unknown", certTone)}
+            <span class="cell-note">${ok ? (cert?.pq ? yes(true, "post-quantum certificate") : yes(false, "classical certificate")) : "—"} ${ok ? (cert?.pq ? "PQ certificate" : "classical certificate") : "probe failed"}</span>
+          </td>
+          <td data-label="Validity">${validityCell(cert, ok)}</td>
+          <td data-label="Issued by">
+            <span class="small">${esc(cert?.issuer ?? "—")}</span>
+            <span class="cell-note mono">${esc(cert?.key ?? "")}</span>
+            ${cert?.sha256 ? `<span class="cell-note">${fingerprintLink(cert)}</span>` : ""}
           </td>
         </tr>`;
     })
@@ -129,7 +199,8 @@ function renderAllProbes(rows) {
             <td class="mono">${esc(result.host)}</td>
             <td>${ok ? badge(result.group, result.pqKem ? "good" : "warn") : badge("failed", "muted")}</td>
             <td>${ok ? badge(result.cert?.signature ?? "—", result.cert?.pq ? "good" : "classical") : "—"}</td>
-            <td>${ok ? esc(result.cert?.issuer ?? "—") : esc(result.error ?? "—")}</td>
+            <td>${ok ? esc(formatCertDate(result.cert?.validTo)) : "—"}</td>
+            <td>${ok ? esc(result.cert?.issuer ?? "—") : esc(result.error ?? "—")}${ok && result.cert?.sha256 ? `<br />${fingerprintLink(result.cert)}` : ""}</td>
             <td>${ok ? (result.pqKem ? yes(true, "PQ key exchange") : yes(false, "no PQ key exchange")) : "—"}</td>
             <td>${ok ? (result.cert?.pq ? yes(true, "PQ certificate") : yes(false, "classical certificate")) : "—"}</td>
           </tr>`;
@@ -139,7 +210,7 @@ function renderAllProbes(rows) {
 
   return `
     <details class="probe-details">
-      <summary>See all ${rows.reduce((total, row) => total + (row.live?.results?.length ?? 0), 0)} hostname probes</summary>
+      <summary>See all ${rows.reduce((total, row) => total + (row.live?.results?.length ?? 0), 0)} signatory hostname probes</summary>
       <div class="table-wrap">
         <table class="data-table data-table--compact">
           <thead>
@@ -148,6 +219,7 @@ function renderAllProbes(rows) {
               <th>Hostname</th>
               <th>Key exchange</th>
               <th>Cert signature</th>
+              <th>Next renewal</th>
               <th>Issuer / error</th>
               <th>PQ KEM</th>
               <th>PQ cert</th>
@@ -302,10 +374,12 @@ function renderTimeline() {
 function render() {
   return Promise.all([
     fs.readFile(COMPANIES_FILE, "utf8"),
+    fs.readFile(ADVOCATES_FILE, "utf8").catch(() => '{"organisations":[]}'),
     fs.readFile(LIVE_FILE, "utf8"),
     fs.readFile(HISTORY_FILE, "utf8").catch(() => "[]")
-  ]).then(([companiesRaw, liveRaw, historyRaw]) => {
+  ]).then(([companiesRaw, advocatesRaw, liveRaw, historyRaw]) => {
     const meta = JSON.parse(companiesRaw);
+    const advocateMeta = JSON.parse(advocatesRaw);
     const live = JSON.parse(liveRaw);
     const history = JSON.parse(historyRaw);
 
@@ -316,6 +390,12 @@ function render() {
       live: liveById.get(company.id) ?? null
     }));
 
+    const advocateById = new Map((live.advocates ?? []).map((org) => [org.id, org]));
+    const advocateRows = (advocateMeta.organisations ?? []).map((organisation) => ({
+      ...organisation,
+      live: advocateById.get(organisation.id) ?? null
+    }));
+
     const core = rows.filter((row) => row.core);
     const coreCount = core.length;
     const publicPlanCount = core.filter((row) =>
@@ -324,6 +404,13 @@ function render() {
     const privateShippedCount = core.filter((row) => row.privatePki.level === "ga").length;
 
     const summary = live.summary;
+    const advocateCount = advocateRows.length;
+    const advocateKem = summary.advocateKemPrimary ?? 0;
+    const advocateCert = summary.advocateCertPrimary ?? 0;
+    const advocateOk =
+      summary.advocateHostsOk === undefined
+        ? null
+        : summary.advocateHostsOk === summary.advocateHostsChecked;
     const generated = formatUtc(live.generatedAt);
     const probeOk = summary.hostsOk === summary.hostsChecked;
     const last = history[history.length - 1];
@@ -343,10 +430,10 @@ function render() {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Post-Quantum HTTPS Reality Check — 8/8 use PQ key exchange, 0/8 use PQ certificates</title>
-  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate." />
+  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate. We also probe the NSA, ONCD, CISA, NIST and major PQC vendors." />
   <meta name="theme-color" content="#0b0f14" />
   <meta property="og:title" content="Post-Quantum HTTPS Reality Check" />
-  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. Live probes, roadmap, and fact check." />
+  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. The agencies and vendors promoting PQC are checked too." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext x='50' y='69' font-size='54' text-anchor='middle' fill='%2335e0a1'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
@@ -364,6 +451,7 @@ function render() {
       <nav class="nav" aria-label="Sections">
         <a href="#verdict">Verdict</a>
         <a href="#live">Live check</a>
+        <a href="#promoters">Promoters</a>
         <a href="#capability">Roadmap</a>
         <a href="#claims">Claims</a>
         <a href="#timeline">Timeline</a>
@@ -488,7 +576,8 @@ function render() {
         <h2 id="live-title">Live check: their own front doors</h2>
         <p>
           One TLS 1.3 handshake per primary hostname, from GitHub Actions, with a modern OpenSSL 3.5 client. Certificate
-          trust is not graded; the served signature algorithm is read directly from the DER bytes.
+          trust is not graded; the served signature algorithm, validity window and SHA-256 fingerprint are read directly
+          from the DER bytes.
         </p>
       </div>
       <div class="table-wrap">
@@ -499,7 +588,8 @@ function render() {
               <th scope="col">Host probed</th>
               <th scope="col">Key exchange</th>
               <th scope="col">Certificate signature</th>
-              <th scope="col">Issued by</th>
+              <th scope="col">Validity</th>
+              <th scope="col">Issued by / evidence</th>
             </tr>
           </thead>
           <tbody>${renderPrimaryTable(rows.filter((row) => row.core))}</tbody>
@@ -512,6 +602,55 @@ function render() {
         what a browser sees at the front door; it does not describe every internal system. Amazon’s apex
         <span class="mono">amazon.com</span> still negotiates classical <span class="mono">X25519</span>;
         <span class="mono">www.amazon.com</span> and <span class="mono">aws.amazon.com</span> negotiate the hybrid group.
+      </p>
+    </section>
+
+    <section class="section wrap" id="promoters" aria-labelledby="promoters-title">
+      <div class="section-head">
+        <h2 id="promoters-title">Do the promoters use it?</h2>
+        <p>
+          The eight signatories are not the only organisations promoting the transition. We also probe
+          ${advocateCount} government, standards, vendor, community and media sites that publish post-quantum
+          guidance or promote post-quantum products — including the NSA, the White House ONCD, CISA and NIST.
+        </p>
+      </div>
+      <div class="counters counters--promoters">
+        <article class="counter counter--good">
+          <span class="counter-num">${advocateKem}<span class="counter-den">/${advocateCount}</span></span>
+          <h3>PQ key exchange</h3>
+          <p>Promoters whose primary host negotiated <span class="mono">X25519MLKEM768</span> in the same TLS 1.3 probe.</p>
+        </article>
+        <article class="counter counter--bad">
+          <span class="counter-num">${advocateCert}<span class="counter-den">/${advocateCount}</span></span>
+          <h3>PQ certificate</h3>
+          <p>Promoters serving a post-quantum-signed certificate. Every leaf so far is RSA or ECDSA.</p>
+        </article>
+        <article class="counter counter--info">
+          <span class="counter-num">${summary.advocateHostsOk ?? "—"}<span class="counter-den">/${summary.advocateHostsChecked ?? "—"}</span></span>
+          <h3>Probes OK</h3>
+          <p>Hostnames checked across government, standards and vendor sites. Failures are shown, not hidden.</p>
+        </article>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table data-table--wide">
+          <thead>
+            <tr>
+              <th scope="col">Organisation</th>
+              <th scope="col">Host probed</th>
+              <th scope="col">Key exchange</th>
+              <th scope="col">Certificate signature</th>
+              <th scope="col">Validity</th>
+              <th scope="col">Issued by / evidence</th>
+            </tr>
+          </thead>
+          <tbody>${renderPromoterTable(advocateRows)}</tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        Probe time: ${esc(generated)}. This is a curated, representative list, not every site that uses the phrase
+        “post-quantum”. Government and standards bodies are included because they publish the migration rules; vendors,
+        community projects and media sites are included because they promote it. Promoter results are excluded from the eight-signatory counters
+        and from the daily trend chart. ${advocateOk === null ? "" : advocateOk ? `All ${summary.advocateHostsChecked} promoter probes succeeded.` : `${summary.advocateHostsFailed} promoter probe(s) failed.`}
       </p>
     </section>
 
@@ -730,6 +869,8 @@ function render() {
             <li>Node.js 24 / OpenSSL 3.5, TLS 1.3 only, SNI set to the hostname.</li>
             <li>Key exchange: <span class="mono">getEphemeralKeyInfo().name</span>; PQ when it contains <span class="mono">MLKEM</span>.</li>
             <li>Certificate: outer signature OID parsed from DER for the leaf and every chain certificate. PQ when it is ML-DSA, SLH-DSA or an MTC OID.</li>
+            <li>Renewed / next renewal are the certificate’s <span class="mono">notBefore</span> and <span class="mono">notAfter</span> dates. The leaf PEM is saved once per SHA-256 fingerprint under <span class="mono">data/certs/</span> and linked from each row.</li>
+            <li>Same probe for ${advocateCount} curated government, standards, vendor, community and media promoters, ${summary.advocateHostsChecked ?? "—"} hostnames in total.</li>
             <li>Up to three attempts per host; one fallback handshake without the TLS 1.3 pin. No HTTP request is made.</li>
             <li>Trust is not graded. The page reports what the server actually sent, not whether your device trusts it.</li>
           </ul>
@@ -737,9 +878,10 @@ function render() {
         <div>
           <h3>Limits</h3>
           <ul>
-            <li>Three hostnames per company; the headline counters use the primary host. A CDN edge may terminate TLS, not the company’s origin.</li>
+            <li>Three hostnames per signatory and one or two per promoter; the headline counters use the primary host. A CDN edge may terminate TLS, not the organisation’s origin.</li>
             <li>A point-in-time measurement from GitHub Actions’ network, once per day.</li>
             <li>One client profile. A server could serve a different certificate to a different client.</li>
+            <li>“Renewed” and “next renewal” are validity bounds, not a promise about when a CA will replace the certificate.</li>
             <li>“Fully post-quantum”, “73%” and roadmap dates are self-reported claims, not independently audited.</li>
             <li>Curated product facts are reviewed manually; the live numbers are automatic.</li>
           </ul>
@@ -785,6 +927,7 @@ function render() {
         <p>Last probe: <time datetime="${esc(live.generatedAt)}">${esc(generated)}</time></p>
         <p>
           <a href="data/live.json">Raw JSON</a>
+          <span aria-hidden="true">·</span><a href="data/certs/index.json">Certificate evidence</a>
           ${sourceLink ? `<span aria-hidden="true">·</span>${sourceLink}` : ""}
         </p>
         <p class="muted">

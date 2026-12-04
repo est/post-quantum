@@ -1,0 +1,307 @@
+{
+  "asOf": "2026-12-04",
+  "note": "A representative set of government, standards, vendor, community and media sites that publish post-quantum guidance or promote post-quantum products. This is a curated list, not a census of every site that mentions PQC.",
+  "organisations": [
+    {
+      "id": "nsa",
+      "name": "NSA",
+      "category": "Government",
+      "role": "US National Security Agency",
+      "primaryHost": "www.nsa.gov",
+      "hosts": ["www.nsa.gov", "nsa.gov"],
+      "detail": "Published the 1 December 2026 advisory telling National Security Systems to move to CNSA 2.0 now, plus technical steps for TLS, CAs and trust roots.",
+      "sources": [
+        {
+          "label": "NSA press release",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "label": "Technical advisory (PDF)",
+          "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        }
+      ]
+    },
+    {
+      "id": "oncd",
+      "name": "ONCD / White House",
+      "category": "Government",
+      "role": "US Office of the National Cyber Director",
+      "primaryHost": "www.whitehouse.gov",
+      "hosts": ["www.whitehouse.gov", "whitehouse.gov"],
+      "detail": "Co-signed the 2 December 2026 statement saying the new cryptanalytic advances do not present an immediate and widespread threat, while urging accelerated migration.",
+      "sources": [
+        {
+          "label": "ONCD/NSA/CISA statement",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+        },
+        {
+          "label": "ONCD",
+          "url": "https://www.whitehouse.gov/oncd/"
+        }
+      ]
+    },
+    {
+      "id": "cisa",
+      "name": "CISA",
+      "category": "Government",
+      "role": "US Cybersecurity and Infrastructure Security Agency",
+      "primaryHost": "www.cisa.gov",
+      "hosts": ["www.cisa.gov", "cisa.gov"],
+      "detail": "Co-signed the 2 December 2026 statement and publishes post-quantum migration guidance for critical infrastructure.",
+      "sources": [
+        {
+          "label": "ONCD/NSA/CISA statement",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+        },
+        {
+          "label": "CISA quantum resources",
+          "url": "https://www.cisa.gov/quantum"
+        }
+      ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST",
+      "category": "Standards",
+      "role": "US National Institute of Standards and Technology",
+      "primaryHost": "www.nist.gov",
+      "hosts": ["www.nist.gov", "csrc.nist.gov"],
+      "detail": "Published FIPS 203, 204 and 205 and NIST IR 8547, which sets the transition timeline for quantum-vulnerable algorithms.",
+      "sources": [
+        {
+          "label": "NIST post-quantum cryptography",
+          "url": "https://www.nist.gov/pqcrypto"
+        },
+        {
+          "label": "NIST IR 8547",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+        }
+      ]
+    },
+    {
+      "id": "ncsc",
+      "name": "UK NCSC",
+      "category": "Government",
+      "role": "UK National Cyber Security Centre",
+      "primaryHost": "www.ncsc.gov.uk",
+      "hosts": ["www.ncsc.gov.uk", "ncsc.gov.uk"],
+      "detail": "Publishes post-quantum migration guidance and a transition timeline for UK organisations.",
+      "sources": [
+        {
+          "label": "UK NCSC",
+          "url": "https://www.ncsc.gov.uk/"
+        }
+      ]
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "category": "Government",
+      "role": "EU Agency for Cybersecurity",
+      "primaryHost": "www.enisa.europa.eu",
+      "hosts": ["www.enisa.europa.eu"],
+      "detail": "Publishes post-quantum cryptography reports and EU-facing migration recommendations.",
+      "sources": [
+        {
+          "label": "ENISA",
+          "url": "https://www.enisa.europa.eu/"
+        }
+      ]
+    },
+    {
+      "id": "bsi",
+      "name": "BSI",
+      "category": "Government",
+      "role": "German Federal Office for Information Security",
+      "primaryHost": "www.bsi.bund.de",
+      "hosts": ["www.bsi.bund.de"],
+      "detail": "Publishes post-quantum recommendations and migration guidance for German federal systems.",
+      "sources": [
+        {
+          "label": "BSI",
+          "url": "https://www.bsi.bund.de/EN/Home/home_node.html"
+        }
+      ]
+    },
+    {
+      "id": "anssi",
+      "name": "ANSSI",
+      "category": "Government",
+      "role": "French National Cybersecurity Agency",
+      "primaryHost": "www.cyber.gouv.fr",
+      "hosts": ["www.cyber.gouv.fr", "cyber.gouv.fr"],
+      "detail": "Publishes post-quantum position papers and follows the EU coordinated transition.",
+      "sources": [
+        {
+          "label": "ANSSI PQC position paper",
+          "url": "https://cyber.gouv.fr/en/publications/anssi-follow-up-position-paper-post-quantum-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "acsc",
+      "name": "ACSC",
+      "category": "Government",
+      "role": "Australian Cyber Security Centre",
+      "primaryHost": "www.cyber.gov.au",
+      "hosts": ["www.cyber.gov.au", "cyber.gov.au"],
+      "detail": "Publishes post-quantum planning guidance for Australian organisations.",
+      "sources": [
+        {
+          "label": "ACSC",
+          "url": "https://www.cyber.gov.au/"
+        }
+      ]
+    },
+    {
+      "id": "etsi",
+      "name": "ETSI",
+      "category": "Standards",
+      "role": "European standards body",
+      "primaryHost": "www.etsi.org",
+      "hosts": ["www.etsi.org", "etsi.org"],
+      "detail": "Runs post-quantum standards work and publishes quantum-safe cryptography specifications.",
+      "sources": [
+        {
+          "label": "ETSI quantum-safe cryptography",
+          "url": "https://www.etsi.org/technologies/quantum-safe-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "openquantumsafe",
+      "name": "Open Quantum Safe",
+      "category": "Community",
+      "role": "Open-source PQC project",
+      "primaryHost": "openquantumsafe.org",
+      "hosts": ["openquantumsafe.org"],
+      "detail": "Maintains open-source post-quantum libraries and prototypes, including TLS integrations.",
+      "sources": [
+        {
+          "label": "Open Quantum Safe",
+          "url": "https://openquantumsafe.org/"
+        }
+      ]
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "category": "Vendor",
+      "role": "Quantum-safe technology vendor",
+      "primaryHost": "www.ibm.com",
+      "hosts": ["www.ibm.com"],
+      "detail": "Markets IBM Quantum Safe and post-quantum migration services.",
+      "sources": [
+        {
+          "label": "IBM Quantum Safe",
+          "url": "https://www.ibm.com/quantum/quantum-safe"
+        }
+      ]
+    },
+    {
+      "id": "thales",
+      "name": "Thales",
+      "category": "Vendor",
+      "role": "Security and encryption vendor",
+      "primaryHost": "www.thalesgroup.com",
+      "hosts": ["www.thalesgroup.com"],
+      "detail": "Markets post-quantum encryption and migration products.",
+      "sources": [
+        {
+          "label": "Thales",
+          "url": "https://www.thalesgroup.com/en"
+        }
+      ]
+    },
+    {
+      "id": "entrust",
+      "name": "Entrust",
+      "category": "Vendor",
+      "role": "PKI and identity vendor",
+      "primaryHost": "www.entrust.com",
+      "hosts": ["www.entrust.com"],
+      "detail": "Markets post-quantum-ready PKI, certificates and cryptographic inventory.",
+      "sources": [
+        {
+          "label": "Entrust post-quantum solutions",
+          "url": "https://www.entrust.com/solutions/post-quantum-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "digicert",
+      "name": "DigiCert",
+      "category": "Vendor",
+      "role": "Certificate authority",
+      "primaryHost": "www.digicert.com",
+      "hosts": ["www.digicert.com"],
+      "detail": "Markets post-quantum TLS certificates and crypto-agility services.",
+      "sources": [
+        {
+          "label": "DigiCert post-quantum cryptography",
+          "url": "https://www.digicert.com/tls-ssl/post-quantum-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "pqshield",
+      "name": "PQShield",
+      "category": "Vendor",
+      "role": "Post-quantum cryptography vendor",
+      "primaryHost": "www.pqshield.com",
+      "hosts": ["www.pqshield.com"],
+      "detail": "Sells post-quantum cryptography software and hardware IP.",
+      "sources": [
+        {
+          "label": "PQShield",
+          "url": "https://pqshield.com/"
+        }
+      ]
+    },
+    {
+      "id": "sandboxaq",
+      "name": "SandboxAQ",
+      "category": "Vendor",
+      "role": "Quantum-safe security vendor",
+      "primaryHost": "www.sandboxaq.com",
+      "hosts": ["www.sandboxaq.com"],
+      "detail": "Sells cryptographic inventory and post-quantum migration products.",
+      "sources": [
+        {
+          "label": "SandboxAQ",
+          "url": "https://www.sandboxaq.com/"
+        }
+      ]
+    },
+    {
+      "id": "keyfactor",
+      "name": "Keyfactor",
+      "category": "Vendor",
+      "role": "Machine identity and PKI vendor",
+      "primaryHost": "www.keyfactor.com",
+      "hosts": ["www.keyfactor.com"],
+      "detail": "Markets post-quantum cryptography discovery and certificate lifecycle tools.",
+      "sources": [
+        {
+          "label": "Keyfactor post-quantum cryptography",
+          "url": "https://www.keyfactor.com/solutions/post-quantum-cryptography/"
+        }
+      ]
+    },
+    {
+      "id": "postquantum",
+      "name": "PostQuantum.com",
+      "category": "Media",
+      "role": "Industry analysis site",
+      "primaryHost": "postquantum.com",
+      "hosts": ["postquantum.com"],
+      "detail": "Publishes post-quantum policy and deployment analysis, including the Apple MTC policy coverage linked on this page.",
+      "sources": [
+        {
+          "label": "PostQuantum.com",
+          "url": "https://postquantum.com/"
+        }
+      ]
+    }
+  ]
+}

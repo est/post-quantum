@@ -14,6 +14,7 @@
  * expose the negotiated TLS group.
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import tls from "node:tls";
@@ -22,6 +23,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const COMPANIES_FILE = path.join(ROOT, "data", "companies.json");
+const ADVOCATES_FILE = path.join(ROOT, "data", "advocates.json");
 const LIVE_FILE = path.join(ROOT, "site", "data", "live.json");
 const HISTORY_FILE = path.join(ROOT, "site", "data", "history.json");
 
@@ -208,6 +210,13 @@ function probeOnce(host, forceTls13) {
           const raw = current.raw;
           const sigOid = certificateSignatureOid(raw);
           const keyOid = certificateKeyOid(raw);
+          const sha256 = crypto.createHash("sha256").update(raw).digest("hex");
+          const fingerprint256 =
+            current.fingerprint256 ??
+            sha256
+              .toUpperCase()
+              .match(/../g)
+              .join(":");
           chain.push({
             subject: current.subject?.CN ?? "",
             issuer: current.issuer?.CN ?? "",
@@ -216,7 +225,11 @@ function probeOnce(host, forceTls13) {
             key: describeKey(keyOid, current),
             keyOid,
             pq: isPostQuantumOid(sigOid),
-            validTo: current.valid_to ?? ""
+            sha256,
+            fingerprint256,
+            validFrom: current.valid_from ?? "",
+            validTo: current.valid_to ?? "",
+            ...(depth === 0 ? { derBase64: raw.toString("base64") } : {})
           });
 
           current = current.issuerCertificate;
@@ -244,7 +257,11 @@ function probeOnce(host, forceTls13) {
                 key: leaf.key,
                 keyOid: leaf.keyOid,
                 pq: leaf.pq,
+                sha256: leaf.sha256,
+                fingerprint256: leaf.fingerprint256,
+                validFrom: leaf.validFrom,
                 validTo: leaf.validTo,
+                derBase64: leaf.derBase64,
                 chain
               }
             : null
@@ -317,6 +334,87 @@ async function readJson(file, fallback) {
   }
 }
 
+/**
+ * Save one PEM file per unique leaf certificate and maintain a public
+ * evidence index. Duplicate certificates seen on several hostnames share
+ * the same file; firstSeen is preserved across runs.
+ */
+async function saveCertificateEvidence(groups, generatedAt) {
+  const dir = path.join(ROOT, "site", "data", "certs");
+  const indexFile = path.join(dir, "index.json");
+  await fs.mkdir(dir, { recursive: true });
+
+  const existing = await readJson(indexFile, { certificates: [] });
+  const entries = new Map((existing.certificates ?? []).map((entry) => [entry.sha256, entry]));
+  const observed = new Map();
+
+  for (const group of groups) {
+    for (const result of group.results ?? []) {
+      const cert = result.ok ? result.cert : null;
+      if (!cert?.sha256 || !cert.derBase64) continue;
+      const record = observed.get(cert.sha256) ?? { cert, hosts: [] };
+      record.hosts.push(result.host);
+      observed.set(cert.sha256, record);
+    }
+  }
+
+  for (const [sha256, { cert, hosts }] of observed) {
+    const fileName = `sha256-${sha256}.pem`;
+    const publicPath = `data/certs/${fileName}`;
+    const pemFile = path.join(dir, fileName);
+
+    try {
+      await fs.access(pemFile);
+    } catch {
+      const body = cert.derBase64.match(/.{1,64}/g).join("\n");
+      await fs.writeFile(
+        pemFile,
+        `-----BEGIN CERTIFICATE-----\n${body}\n-----END CERTIFICATE-----\n`,
+        "utf8"
+      );
+    }
+
+    const previous = entries.get(sha256);
+    entries.set(sha256, {
+      sha256,
+      fingerprint256: cert.fingerprint256,
+      file: publicPath,
+      subject: cert.subject,
+      issuer: cert.issuer,
+      signature: cert.signature,
+      key: cert.key,
+      validFrom: cert.validFrom,
+      validTo: cert.validTo,
+      firstSeen: previous?.firstSeen ?? generatedAt,
+      lastSeen: generatedAt,
+      hosts: [...new Set([...(previous?.hosts ?? []), ...hosts])].sort()
+    });
+    cert.evidence = publicPath;
+  }
+
+  const certificates = [...entries.values()].sort(
+    (a, b) => new Date(a.validTo).getTime() - new Date(b.validTo).getTime()
+  );
+  await fs.writeFile(
+    indexFile,
+    `${JSON.stringify({ generatedAt, certificates }, null, 2)}\n`,
+    "utf8"
+  );
+
+  // Keep the live JSON small: the DER bytes are now in the evidence files.
+  for (const group of groups) {
+    for (const result of group.results ?? []) {
+      if (!result.cert) continue;
+      delete result.cert.derBase64;
+      for (const link of result.cert.chain ?? []) {
+        delete link.derBase64;
+      }
+    }
+  }
+
+  return certificates.length;
+}
+
 async function main() {
   const nodeMajor = Number(process.versions.node.split(".")[0]);
   if (nodeMajor < 24) {
@@ -329,50 +427,73 @@ async function main() {
   }
 
   const meta = JSON.parse(await fs.readFile(COMPANIES_FILE, "utf8"));
+  const advocateMeta = await readJson(ADVOCATES_FILE, { organisations: [] });
   const companies = meta.companies;
+  const advocates = advocateMeta.organisations ?? [];
 
   const jobs = [];
   for (const company of companies) {
     for (const host of company.hosts) {
-      jobs.push({ company, host });
+      jobs.push({ kind: "signatory", entity: company, host });
+    }
+  }
+  for (const organisation of advocates) {
+    for (const host of organisation.hosts) {
+      jobs.push({ kind: "advocate", entity: organisation, host });
     }
   }
 
-  console.error(`Probing ${jobs.length} hostnames for ${companies.length} companies...`);
-  const probes = await mapLimit(jobs, CONCURRENCY, async ({ company, host }) => {
+  console.error(
+    `Probing ${jobs.length} hostnames for ${companies.length} companies and ${advocates.length} promoters...`
+  );
+  const probes = await mapLimit(jobs, CONCURRENCY, async ({ kind, entity, host }) => {
     const result = await probeHost(host);
     const status = result.ok
       ? `${result.group} / ${result.cert?.signature ?? "no cert"}`
       : `ERROR ${result.error}`;
-    console.error(`  ${company.name.padEnd(12)} ${host.padEnd(28)} ${status}`);
-    return { companyId: company.id, result };
+    console.error(`  ${entity.name.padEnd(12)} ${host.padEnd(28)} ${status}`);
+    return { kind, entityId: entity.id, result };
   });
 
-  const byCompany = new Map();
+  const byEntity = new Map();
+  const entityKey = (kind, id) => `${kind}:${id}`;
   for (const company of companies) {
-    byCompany.set(company.id, []);
+    byEntity.set(entityKey("signatory", company.id), []);
+  }
+  for (const organisation of advocates) {
+    byEntity.set(entityKey("advocate", organisation.id), []);
   }
   for (const probe of probes) {
-    byCompany.get(probe.companyId).push(probe.result);
+    byEntity.get(entityKey(probe.kind, probe.entityId)).push(probe.result);
   }
 
-  const liveCompanies = companies.map((company) => {
-    const results = byCompany.get(company.id) ?? [];
-    const primary = results.find((result) => result.host === company.primaryHost) ?? results[0] ?? null;
+  const liveFor = (entity, kind) => {
+    const results = byEntity.get(entityKey(kind, entity.id)) ?? [];
+    const primary = results.find((result) => result.host === entity.primaryHost) ?? results[0] ?? null;
     return {
-      id: company.id,
-      name: company.name,
-      core: company.core,
-      primaryHost: company.primaryHost,
+      id: entity.id,
+      name: entity.name,
+      core: entity.core ?? false,
+      primaryHost: entity.primaryHost,
       results,
       primary,
       pqKemAny: results.some((result) => result.ok && result.pqKem),
       pqCertAny: results.some((result) => result.ok && result.cert?.pq)
     };
-  });
+  };
+
+  const liveCompanies = companies.map((company) => liveFor(company, "signatory"));
+  const liveAdvocates = advocates.map((organisation) => ({
+    ...liveFor(organisation, "advocate"),
+    category: organisation.category,
+    role: organisation.role,
+    detail: organisation.detail,
+    sources: organisation.sources ?? []
+  }));
 
   const core = liveCompanies.filter((company) => company.core);
   const allResults = liveCompanies.flatMap((company) => company.results);
+  const advocateResults = liveAdvocates.flatMap((organisation) => organisation.results);
   const summary = {
     signatories: core.length,
     pqKemPrimary: core.filter((company) => company.primary?.ok && company.primary.pqKem).length,
@@ -381,16 +502,33 @@ async function main() {
     pqCertAny: core.filter((company) => company.pqCertAny).length,
     hostsChecked: allResults.length,
     hostsOk: allResults.filter((result) => result.ok).length,
-    hostsFailed: allResults.filter((result) => !result.ok).length
+    hostsFailed: allResults.filter((result) => !result.ok).length,
+    advocates: liveAdvocates.length,
+    advocateKemPrimary: liveAdvocates.filter(
+      (organisation) => organisation.primary?.ok && organisation.primary.pqKem
+    ).length,
+    advocateCertPrimary: liveAdvocates.filter(
+      (organisation) => organisation.primary?.ok && organisation.primary.cert?.pq
+    ).length,
+    advocateKemAny: liveAdvocates.filter((organisation) => organisation.pqKemAny).length,
+    advocateCertAny: liveAdvocates.filter((organisation) => organisation.pqCertAny).length,
+    advocateHostsChecked: advocateResults.length,
+    advocateHostsOk: advocateResults.filter((result) => result.ok).length,
+    advocateHostsFailed: advocateResults.filter((result) => !result.ok).length
   };
 
   const generatedAt = new Date().toISOString();
+  const evidenceCount = await saveCertificateEvidence(
+    [...liveCompanies, ...liveAdvocates],
+    generatedAt
+  );
   const live = {
     generatedAt,
     date: generatedAt.slice(0, 10),
     runId: process.env.GITHUB_RUN_ID ?? null,
     summary,
-    companies: liveCompanies
+    companies: liveCompanies,
+    advocates: liveAdvocates
   };
 
   await fs.mkdir(path.dirname(LIVE_FILE), { recursive: true });
@@ -405,7 +543,10 @@ async function main() {
     pqKemAny: summary.pqKemAny,
     pqCertAny: summary.pqCertAny,
     hostsOk: summary.hostsOk,
-    hostsChecked: summary.hostsChecked
+    hostsChecked: summary.hostsChecked,
+    advocates: summary.advocates,
+    advKemPrimary: summary.advocateKemPrimary,
+    advCertPrimary: summary.advocateCertPrimary
   };
   const withoutToday = history.filter((entry) => entry.date !== snapshot.date);
   const nextHistory = [...withoutToday, snapshot]
@@ -415,10 +556,16 @@ async function main() {
   await fs.writeFile(HISTORY_FILE, `${JSON.stringify(nextHistory, null, 2)}\n`, "utf8");
 
   console.error(
-    `\nSummary: PQ key exchange ${summary.pqKemPrimary}/${summary.signatories} (primary), ` +
+    `\nSignatories: PQ key exchange ${summary.pqKemPrimary}/${summary.signatories} (primary), ` +
       `PQ certificate ${summary.pqCertPrimary}/${summary.signatories} (primary). ` +
       `${summary.hostsOk}/${summary.hostsChecked} probes succeeded.`
   );
+  console.error(
+    `Promoters:   PQ key exchange ${summary.advocateKemPrimary}/${summary.advocates} (primary), ` +
+      `PQ certificate ${summary.advocateCertPrimary}/${summary.advocates} (primary). ` +
+      `${summary.advocateHostsOk}/${summary.advocateHostsChecked} probes succeeded.`
+  );
+  console.error(`Evidence:    ${evidenceCount} unique leaf certificate(s) in site/data/certs.`);
 
   if (summary.hostsOk === 0) {
     console.error("No probes succeeded — refusing to publish an empty snapshot.");
