@@ -58,5 +58,20 @@
     "advKemPrimary": 20,
     "advCertPrimary": 0,
     "advChrome2027Primary": 14
+  },
+  {
+    "date": "2026-12-08",
+    "pqKemPrimary": 8,
+    "pqCertPrimary": 0,
+    "pqKemAny": 8,
+    "pqCertAny": 0,
+    "hostsOk": 27,
+    "hostsChecked": 27,
+    "chrome2027Primary": 5,
+    "p256CaPrimary": 3,
+    "advocates": 20,
+    "advKemPrimary": 20,
+    "advCertPrimary": 0,
+    "advChrome2027Primary": 14
   }
 ]
