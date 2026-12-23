@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T14:06:48.735Z",
-  "date": "2026-12-22",
-  "runId": "51077571403",
+  "generatedAt": "2026-12-23T13:52:43.200Z",
+  "date": "2026-12-23",
+  "runId": "51348743322",
   "summary": {
     "signatories": 8,
     "pqKemPrimary": 8,
@@ -50,7 +50,7 @@
           "kexClass": "pq",
           "cert": {
             "subject": "www.amazon.com",
-            "issuer": "GeoTrust TLS RSA CA G1",
+            "issuer": "Amazon RSA 2048 M04",
             "signature": "RSA-SHA256",
             "signatureOid": "1.2.840.113549.1.1.11",
             "key": "RSA 2048",
@@ -58,10 +58,10 @@
             "keyCurve": null,
             "keyBits": 2048,
             "pq": false,
-            "sha256": "7759480d82fc90921032d939dba66bd30d181dbf11e87e45f48c07eada939e66",
-            "fingerprint256": "77:59:48:0D:82:FC:90:92:10:32:D9:39:DB:A6:6B:D3:0D:18:1D:BF:11:E8:7E:45:F4:8C:07:EA:DA:93:9E:66",
-            "validFrom": "Dec 16 00:00:00 2026 GMT",
-            "validTo": "Jul  1 23:59:59 2027 GMT",
+            "sha256": "c43bb70993f2885ec577f3441780b48afafff9fddf5692cbe229b5c9a87b0fec",
+            "fingerprint256": "C4:3B:B7:09:93:F2:88:5E:C5:77:F3:44:17:80:B4:8A:FA:FF:F9:FD:DF:56:92:CB:E2:29:B5:C9:A8:7B:0F:EC",
+            "validFrom": "Dec 11 00:00:00 2026 GMT",
+            "validTo": "Jun 26 23:59:59 2027 GMT",
             "p256Ca": false,
             "p256CaNames": [],
             "p256Any": false,
@@ -69,12 +69,13 @@
             "chainKeys": [
               "RSA 2048",
               "RSA 2048",
+              "RSA 2048",
               "RSA 2048"
             ],
             "chain": [
               {
                 "subject": "www.amazon.com",
-                "issuer": "GeoTrust TLS RSA CA G1",
+                "issuer": "Amazon RSA 2048 M04",
                 "signature": "RSA-SHA256",
                 "signatureOid": "1.2.840.113549.1.1.11",
                 "key": "RSA 2048",
@@ -84,14 +85,14 @@
                 "isP256": false,
                 "isCa": false,
                 "pq": false,
-                "sha256": "7759480d82fc90921032d939dba66bd30d181dbf11e87e45f48c07eada939e66",
-                "fingerprint256": "77:59:48:0D:82:FC:90:92:10:32:D9:39:DB:A6:6B:D3:0D:18:1D:BF:11:E8:7E:45:F4:8C:07:EA:DA:93:9E:66",
-                "validFrom": "Dec 16 00:00:00 2026 GMT",
-                "validTo": "Jul  1 23:59:59 2027 GMT"
+                "sha256": "c43bb70993f2885ec577f3441780b48afafff9fddf5692cbe229b5c9a87b0fec",
+                "fingerprint256": "C4:3B:B7:09:93:F2:88:5E:C5:77:F3:44:17:80:B4:8A:FA:FF:F9:FD:DF:56:92:CB:E2:29:B5:C9:A8:7B:0F:EC",
+                "validFrom": "Dec 11 00:00:00 2026 GMT",
+                "validTo": "Jun 26 23:59:59 2027 GMT"
               },
               {
-                "subject": "GeoTrust TLS RSA CA G1",
-                "issuer": "DigiCert Global Root G2",
+                "subject": "Amazon RSA 2048 M04",
+                "issuer": "Amazon Root CA 1",
                 "signature": "RSA-SHA256",
                 "signatureOid": "1.2.840.113549.1.1.11",
                 "key": "RSA 2048",
@@ -101,14 +102,14 @@
                 "isP256": false,
                 "isCa": true,
                 "pq": false,
-                "sha256": "c06e307f7cfc1d32fa72a4c033c87b90019af216f0775d64978a2eca6c8a230e",
-                "fingerprint256": "C0:6E:30:7F:7C:FC:1D:32:FA:72:A4:C0:33:C8:7B:90:01:9A:F2:16:F0:77:5D:64:97:8A:2E:CA:6C:8A:23:0E",
-                "validFrom": "Nov  2 12:23:37 2017 GMT",
-                "validTo": "Nov  2 12:23:37 2027 GMT"
+                "sha256": "138bdf6e23ac971eb4e626b279dd6a26f057510f1de394293a5eea2860de019b",
+                "fingerprint256": "13:8B:DF:6E:23:AC:97:1E:B4:E6:26:B2:79:DD:6A:26:F0:57:51:0F:1D:E3:94:29:3A:5E:EA:28:60:DE:01:9B",
+                "validFrom": "Aug 23 22:26:35 2022 GMT",
+                "validTo": "Aug 23 22:26:35 2030 GMT"
               },
               {
-                "subject": "DigiCert Global Root G2",
-                "issuer": "VeriSign Class 3 Public Primary Certification Authority - G5",
+                "subject": "Amazon Root CA 1",
+                "issuer": "Starfield Services Root Certificate Authority - G2",
                 "signature": "RSA-SHA256",
                 "signatureOid": "1.2.840.113549.1.1.11",
                 "key": "RSA 2048",
@@ -118,13 +119,30 @@
                 "isP256": false,
                 "isCa": true,
                 "pq": false,
-                "sha256": "aadadd5a879d2eb8c41a89597291292709d42052f5b6399541c694c3b7353cd1",
-                "fingerprint256": "AA:DA:DD:5A:87:9D:2E:B8:C4:1A:89:59:72:91:29:27:09:D4:20:52:F5:B6:39:95:41:C6:94:C3:B7:35:3C:D1",
-                "validFrom": "Apr  3 00:00:00 2018 GMT",
-                "validTo": "Apr  2 23:59:59 2028 GMT"
+                "sha256": "87dcd4dc74640a322cd205552506d1be64f12596258096544986b4850bc72706",
+                "fingerprint256": "87:DC:D4:DC:74:64:0A:32:2C:D2:05:55:25:06:D1:BE:64:F1:25:96:25:80:96:54:49:86:B4:85:0B:C7:27:06",
+                "validFrom": "May 25 12:00:00 2015 GMT",
+                "validTo": "Dec 31 01:00:00 2037 GMT"
+              },
+              {
+                "subject": "Starfield Services Root Certificate Authority - G2",
+                "issuer": "Starfield Services Root Certificate Authority - G2",
+                "signature": "RSA-SHA256",
+                "signatureOid": "1.2.840.113549.1.1.11",
+                "key": "RSA 2048",
+                "keyOid": "1.2.840.113549.1.1.1",
+                "keyCurve": null,
+                "keyBits": 2048,
+                "isP256": false,
+                "isCa": true,
+                "pq": false,
+                "sha256": "568d6905a2c88708a4b3025190edcfedb1974a606a13c6e5290fcb2ae63edab5",
+                "fingerprint256": "56:8D:69:05:A2:C8:87:08:A4:B3:02:51:90:ED:CF:ED:B1:97:4A:60:6A:13:C6:E5:29:0F:CB:2A:E6:3E:DA:B5",
+                "validFrom": "Sep  1 00:00:00 2009 GMT",
+                "validTo": "Dec 31 23:59:59 2037 GMT"
               }
             ],
-            "evidence": "data/certs/sha256-7759480d82fc90921032d939dba66bd30d181dbf11e87e45f48c07eada939e66.pem"
+            "evidence": "data/certs/sha256-c43bb70993f2885ec577f3441780b48afafff9fddf5692cbe229b5c9a87b0fec.pem"
           }
         },
         {
@@ -337,7 +355,7 @@
         "kexClass": "pq",
         "cert": {
           "subject": "www.amazon.com",
-          "issuer": "GeoTrust TLS RSA CA G1",
+          "issuer": "Amazon RSA 2048 M04",
           "signature": "RSA-SHA256",
           "signatureOid": "1.2.840.113549.1.1.11",
           "key": "RSA 2048",
@@ -345,10 +363,10 @@
           "keyCurve": null,
           "keyBits": 2048,
           "pq": false,
-          "sha256": "7759480d82fc90921032d939dba66bd30d181dbf11e87e45f48c07eada939e66",
-          "fingerprint256": "77:59:48:0D:82:FC:90:92:10:32:D9:39:DB:A6:6B:D3:0D:18:1D:BF:11:E8:7E:45:F4:8C:07:EA:DA:93:9E:66",
-          "validFrom": "Dec 16 00:00:00 2026 GMT",
-          "validTo": "Jul  1 23:59:59 2027 GMT",
+          "sha256": "c43bb70993f2885ec577f3441780b48afafff9fddf5692cbe229b5c9a87b0fec",
+          "fingerprint256": "C4:3B:B7:09:93:F2:88:5E:C5:77:F3:44:17:80:B4:8A:FA:FF:F9:FD:DF:56:92:CB:E2:29:B5:C9:A8:7B:0F:EC",
+          "validFrom": "Dec 11 00:00:00 2026 GMT",
+          "validTo": "Jun 26 23:59:59 2027 GMT",
           "p256Ca": false,
           "p256CaNames": [],
           "p256Any": false,
@@ -356,12 +374,13 @@
           "chainKeys": [
             "RSA 2048",
             "RSA 2048",
+            "RSA 2048",
             "RSA 2048"
           ],
           "chain": [
             {
               "subject": "www.amazon.com",
-              "issuer": "GeoTrust TLS RSA CA G1",
+              "issuer": "Amazon RSA 2048 M04",
               "signature": "RSA-SHA256",
               "signatureOid": "1.2.840.113549.1.1.11",
               "key": "RSA 2048",
@@ -371,14 +390,14 @@
               "isP256": false,
               "isCa": false,
               "pq": false,
-              "sha256": "7759480d82fc90921032d939dba66bd30d181dbf11e87e45f48c07eada939e66",
-              "fingerprint256": "77:59:48:0D:82:FC:90:92:10:32:D9:39:DB:A6:6B:D3:0D:18:1D:BF:11:E8:7E:45:F4:8C:07:EA:DA:93:9E:66",
-              "validFrom": "Dec 16 00:00:00 2026 GMT",
-              "validTo": "Jul  1 23:59:59 2027 GMT"
+              "sha256": "c43bb70993f2885ec577f3441780b48afafff9fddf5692cbe229b5c9a87b0fec",
+              "fingerprint256": "C4:3B:B7:09:93:F2:88:5E:C5:77:F3:44:17:80:B4:8A:FA:FF:F9:FD:DF:56:92:CB:E2:29:B5:C9:A8:7B:0F:EC",
+              "validFrom": "Dec 11 00:00:00 2026 GMT",
+              "validTo": "Jun 26 23:59:59 2027 GMT"
             },
             {
-              "subject": "GeoTrust TLS RSA CA G1",
-              "issuer": "DigiCert Global Root G2",
+              "subject": "Amazon RSA 2048 M04",
+              "issuer": "Amazon Root CA 1",
               "signature": "RSA-SHA256",
               "signatureOid": "1.2.840.113549.1.1.11",
               "key": "RSA 2048",
@@ -388,14 +407,14 @@
               "isP256": false,
               "isCa": true,
               "pq": false,
-              "sha256": "c06e307f7cfc1d32fa72a4c033c87b90019af216f0775d64978a2eca6c8a230e",
-              "fingerprint256": "C0:6E:30:7F:7C:FC:1D:32:FA:72:A4:C0:33:C8:7B:90:01:9A:F2:16:F0:77:5D:64:97:8A:2E:CA:6C:8A:23:0E",
-              "validFrom": "Nov  2 12:23:37 2017 GMT",
-              "validTo": "Nov  2 12:23:37 2027 GMT"
+              "sha256": "138bdf6e23ac971eb4e626b279dd6a26f057510f1de394293a5eea2860de019b",
+              "fingerprint256": "13:8B:DF:6E:23:AC:97:1E:B4:E6:26:B2:79:DD:6A:26:F0:57:51:0F:1D:E3:94:29:3A:5E:EA:28:60:DE:01:9B",
+              "validFrom": "Aug 23 22:26:35 2022 GMT",
+              "validTo": "Aug 23 22:26:35 2030 GMT"
             },
             {
-              "subject": "DigiCert Global Root G2",
-              "issuer": "VeriSign Class 3 Public Primary Certification Authority - G5",
+              "subject": "Amazon Root CA 1",
+              "issuer": "Starfield Services Root Certificate Authority - G2",
               "signature": "RSA-SHA256",
               "signatureOid": "1.2.840.113549.1.1.11",
               "key": "RSA 2048",
@@ -405,13 +424,30 @@
               "isP256": false,
               "isCa": true,
               "pq": false,
-              "sha256": "aadadd5a879d2eb8c41a89597291292709d42052f5b6399541c694c3b7353cd1",
-              "fingerprint256": "AA:DA:DD:5A:87:9D:2E:B8:C4:1A:89:59:72:91:29:27:09:D4:20:52:F5:B6:39:95:41:C6:94:C3:B7:35:3C:D1",
-              "validFrom": "Apr  3 00:00:00 2018 GMT",
-              "validTo": "Apr  2 23:59:59 2028 GMT"
+              "sha256": "87dcd4dc74640a322cd205552506d1be64f12596258096544986b4850bc72706",
+              "fingerprint256": "87:DC:D4:DC:74:64:0A:32:2C:D2:05:55:25:06:D1:BE:64:F1:25:96:25:80:96:54:49:86:B4:85:0B:C7:27:06",
+              "validFrom": "May 25 12:00:00 2015 GMT",
+              "validTo": "Dec 31 01:00:00 2037 GMT"
+            },
+            {
+              "subject": "Starfield Services Root Certificate Authority - G2",
+              "issuer": "Starfield Services Root Certificate Authority - G2",
+              "signature": "RSA-SHA256",
+              "signatureOid": "1.2.840.113549.1.1.11",
+              "key": "RSA 2048",
+              "keyOid": "1.2.840.113549.1.1.1",
+              "keyCurve": null,
+              "keyBits": 2048,
+              "isP256": false,
+              "isCa": true,
+              "pq": false,
+              "sha256": "568d6905a2c88708a4b3025190edcfedb1974a606a13c6e5290fcb2ae63edab5",
+              "fingerprint256": "56:8D:69:05:A2:C8:87:08:A4:B3:02:51:90:ED:CF:ED:B1:97:4A:60:6A:13:C6:E5:29:0F:CB:2A:E6:3E:DA:B5",
+              "validFrom": "Sep  1 00:00:00 2009 GMT",
+              "validTo": "Dec 31 23:59:59 2037 GMT"
             }
           ],
-          "evidence": "data/certs/sha256-7759480d82fc90921032d939dba66bd30d181dbf11e87e45f48c07eada939e66.pem"
+          "evidence": "data/certs/sha256-c43bb70993f2885ec577f3441780b48afafff9fddf5692cbe229b5c9a87b0fec.pem"
         }
       },
       "pqKemAny": true,
@@ -1487,10 +1523,10 @@
             "keyCurve": "P-256",
             "keyBits": 256,
             "pq": false,
-            "sha256": "48a02a4f43ff4f6cae448adfc13ab18760441bf735ac52bb8159537abf167713",
-            "fingerprint256": "48:A0:2A:4F:43:FF:4F:6C:AE:44:8A:DF:C1:3A:B1:87:60:44:1B:F7:35:AC:52:BB:81:59:53:7A:BF:16:77:13",
-            "validFrom": "Dec 20 16:15:33 2026 GMT",
-            "validTo": "Feb 18 15:14:46 2027 GMT",
+            "sha256": "b52387f71db85fe89876631f050cb1250c763da0f98fe6921ab4638acd8a2bfe",
+            "fingerprint256": "B5:23:87:F7:1D:B8:5F:E8:98:76:63:1F:05:0C:B1:25:0C:76:3D:A0:F9:8F:E6:92:1A:B4:63:8A:CD:8A:2B:FE",
+            "validFrom": "Dec 22 20:39:45 2026 GMT",
+            "validTo": "Feb 20 19:38:43 2027 GMT",
             "p256Ca": false,
             "p256CaNames": [],
             "p256Any": true,
@@ -1513,10 +1549,10 @@
                 "isP256": true,
                 "isCa": false,
                 "pq": false,
-                "sha256": "48a02a4f43ff4f6cae448adfc13ab18760441bf735ac52bb8159537abf167713",
-                "fingerprint256": "48:A0:2A:4F:43:FF:4F:6C:AE:44:8A:DF:C1:3A:B1:87:60:44:1B:F7:35:AC:52:BB:81:59:53:7A:BF:16:77:13",
-                "validFrom": "Dec 20 16:15:33 2026 GMT",
-                "validTo": "Feb 18 15:14:46 2027 GMT"
+                "sha256": "b52387f71db85fe89876631f050cb1250c763da0f98fe6921ab4638acd8a2bfe",
+                "fingerprint256": "B5:23:87:F7:1D:B8:5F:E8:98:76:63:1F:05:0C:B1:25:0C:76:3D:A0:F9:8F:E6:92:1A:B4:63:8A:CD:8A:2B:FE",
+                "validFrom": "Dec 22 20:39:45 2026 GMT",
+                "validTo": "Feb 20 19:38:43 2027 GMT"
               },
               {
                 "subject": "WE6",
@@ -1553,7 +1589,7 @@
                 "validTo": "Jan 28 00:00:42 2028 GMT"
               }
             ],
-            "evidence": "data/certs/sha256-48a02a4f43ff4f6cae448adfc13ab18760441bf735ac52bb8159537abf167713.pem"
+            "evidence": "data/certs/sha256-b52387f71db85fe89876631f050cb1250c763da0f98fe6921ab4638acd8a2bfe.pem"
           }
         }
       ],
@@ -3193,10 +3229,10 @@
             "keyCurve": null,
             "keyBits": 2048,
             "pq": false,
-            "sha256": "31102f229c446ee6a4199e99faba5fc0cc29fec5bc786fc8791e6bb07979aed9",
-            "fingerprint256": "31:10:2F:22:9C:44:6E:E6:A4:19:9E:99:FA:BA:5F:C0:CC:29:FE:C5:BC:78:6F:C8:79:1E:6B:B0:79:79:AE:D9",
-            "validFrom": "Sep 30 00:00:00 2026 GMT",
-            "validTo": "Dec 29 23:59:59 2026 GMT",
+            "sha256": "03785a042e7ac987d60b93122a70823d36915caab0e2db4b57ace024e664087c",
+            "fingerprint256": "03:78:5A:04:2E:7A:C9:87:D6:0B:93:12:2A:70:82:3D:36:91:5C:AA:B0:E2:DB:4B:57:AC:E0:24:E6:64:08:7C",
+            "validFrom": "Oct  1 00:00:00 2026 GMT",
+            "validTo": "Dec 30 23:59:59 2026 GMT",
             "p256Ca": false,
             "p256CaNames": [],
             "p256Any": false,
@@ -3219,10 +3255,10 @@
                 "isP256": false,
                 "isCa": false,
                 "pq": false,
-                "sha256": "31102f229c446ee6a4199e99faba5fc0cc29fec5bc786fc8791e6bb07979aed9",
-                "fingerprint256": "31:10:2F:22:9C:44:6E:E6:A4:19:9E:99:FA:BA:5F:C0:CC:29:FE:C5:BC:78:6F:C8:79:1E:6B:B0:79:79:AE:D9",
-                "validFrom": "Sep 30 00:00:00 2026 GMT",
-                "validTo": "Dec 29 23:59:59 2026 GMT"
+                "sha256": "03785a042e7ac987d60b93122a70823d36915caab0e2db4b57ace024e664087c",
+                "fingerprint256": "03:78:5A:04:2E:7A:C9:87:D6:0B:93:12:2A:70:82:3D:36:91:5C:AA:B0:E2:DB:4B:57:AC:E0:24:E6:64:08:7C",
+                "validFrom": "Oct  1 00:00:00 2026 GMT",
+                "validTo": "Dec 30 23:59:59 2026 GMT"
               },
               {
                 "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
@@ -3259,7 +3295,7 @@
                 "validTo": "Jan 15 12:00:00 2038 GMT"
               }
             ],
-            "evidence": "data/certs/sha256-31102f229c446ee6a4199e99faba5fc0cc29fec5bc786fc8791e6bb07979aed9.pem"
+            "evidence": "data/certs/sha256-03785a042e7ac987d60b93122a70823d36915caab0e2db4b57ace024e664087c.pem"
           }
         },
         {
@@ -3280,10 +3316,10 @@
             "keyCurve": null,
             "keyBits": 2048,
             "pq": false,
-            "sha256": "73557c1ab40064e61ce4c27b915793b3651f7e3b7d5c3b32938734eeafb645fc",
-            "fingerprint256": "73:55:7C:1A:B4:00:64:E6:1C:E4:C2:7B:91:57:93:B3:65:1F:7E:3B:7D:5C:3B:32:93:87:34:EE:AF:B6:45:FC",
-            "validFrom": "Sep 30 00:00:00 2026 GMT",
-            "validTo": "Dec 29 23:59:59 2026 GMT",
+            "sha256": "e38d82d6089e39860d251f3c40a51f2f6a1db331215614fbe3853a7edb6d1b43",
+            "fingerprint256": "E3:8D:82:D6:08:9E:39:86:0D:25:1F:3C:40:A5:1F:2F:6A:1D:B3:31:21:56:14:FB:E3:85:3A:7E:DB:6D:1B:43",
+            "validFrom": "Oct  1 00:00:00 2026 GMT",
+            "validTo": "Dec 30 23:59:59 2026 GMT",
             "p256Ca": false,
             "p256CaNames": [],
             "p256Any": false,
@@ -3306,10 +3342,10 @@
                 "isP256": false,
                 "isCa": false,
                 "pq": false,
-                "sha256": "73557c1ab40064e61ce4c27b915793b3651f7e3b7d5c3b32938734eeafb645fc",
-                "fingerprint256": "73:55:7C:1A:B4:00:64:E6:1C:E4:C2:7B:91:57:93:B3:65:1F:7E:3B:7D:5C:3B:32:93:87:34:EE:AF:B6:45:FC",
-                "validFrom": "Sep 30 00:00:00 2026 GMT",
-                "validTo": "Dec 29 23:59:59 2026 GMT"
+                "sha256": "e38d82d6089e39860d251f3c40a51f2f6a1db331215614fbe3853a7edb6d1b43",
+                "fingerprint256": "E3:8D:82:D6:08:9E:39:86:0D:25:1F:3C:40:A5:1F:2F:6A:1D:B3:31:21:56:14:FB:E3:85:3A:7E:DB:6D:1B:43",
+                "validFrom": "Oct  1 00:00:00 2026 GMT",
+                "validTo": "Dec 30 23:59:59 2026 GMT"
               },
               {
                 "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
@@ -3346,7 +3382,7 @@
                 "validTo": "Jan 15 12:00:00 2038 GMT"
               }
             ],
-            "evidence": "data/certs/sha256-73557c1ab40064e61ce4c27b915793b3651f7e3b7d5c3b32938734eeafb645fc.pem"
+            "evidence": "data/certs/sha256-e38d82d6089e39860d251f3c40a51f2f6a1db331215614fbe3853a7edb6d1b43.pem"
           }
         },
         {
@@ -3367,10 +3403,10 @@
             "keyCurve": "P-256",
             "keyBits": 256,
             "pq": false,
-            "sha256": "0aa47c6b45a3736073cd272fd825ae549165c7140bab6281d7cb30c06feec79c",
-            "fingerprint256": "0A:A4:7C:6B:45:A3:73:60:73:CD:27:2F:D8:25:AE:54:91:65:C7:14:0B:AB:62:81:D7:CB:30:C0:6F:EE:C7:9C",
-            "validFrom": "Sep 30 00:00:00 2026 GMT",
-            "validTo": "Dec 29 23:59:59 2026 GMT",
+            "sha256": "ba09ec99fcd1448fe17a53cecd69a313874d10f5c19bff077c58c9d6457ca97f",
+            "fingerprint256": "BA:09:EC:99:FC:D1:44:8F:E1:7A:53:CE:CD:69:A3:13:87:4D:10:F5:C1:9B:FF:07:7C:58:C9:D6:45:7C:A9:7F",
+            "validFrom": "Oct  1 00:00:00 2026 GMT",
+            "validTo": "Dec 30 23:59:59 2026 GMT",
             "p256Ca": false,
             "p256CaNames": [],
             "p256Any": true,
@@ -3393,10 +3429,10 @@
                 "isP256": true,
                 "isCa": false,
                 "pq": false,
-                "sha256": "0aa47c6b45a3736073cd272fd825ae549165c7140bab6281d7cb30c06feec79c",
-                "fingerprint256": "0A:A4:7C:6B:45:A3:73:60:73:CD:27:2F:D8:25:AE:54:91:65:C7:14:0B:AB:62:81:D7:CB:30:C0:6F:EE:C7:9C",
-                "validFrom": "Sep 30 00:00:00 2026 GMT",
-                "validTo": "Dec 29 23:59:59 2026 GMT"
+                "sha256": "ba09ec99fcd1448fe17a53cecd69a313874d10f5c19bff077c58c9d6457ca97f",
+                "fingerprint256": "BA:09:EC:99:FC:D1:44:8F:E1:7A:53:CE:CD:69:A3:13:87:4D:10:F5:C1:9B:FF:07:7C:58:C9:D6:45:7C:A9:7F",
+                "validFrom": "Oct  1 00:00:00 2026 GMT",
+                "validTo": "Dec 30 23:59:59 2026 GMT"
               },
               {
                 "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
@@ -3433,7 +3469,7 @@
                 "validTo": "Jan 15 12:00:00 2038 GMT"
               }
             ],
-            "evidence": "data/certs/sha256-0aa47c6b45a3736073cd272fd825ae549165c7140bab6281d7cb30c06feec79c.pem"
+            "evidence": "data/certs/sha256-ba09ec99fcd1448fe17a53cecd69a313874d10f5c19bff077c58c9d6457ca97f.pem"
           }
         }
       ],
@@ -3455,10 +3491,10 @@
           "keyCurve": null,
           "keyBits": 2048,
           "pq": false,
-          "sha256": "31102f229c446ee6a4199e99faba5fc0cc29fec5bc786fc8791e6bb07979aed9",
-          "fingerprint256": "31:10:2F:22:9C:44:6E:E6:A4:19:9E:99:FA:BA:5F:C0:CC:29:FE:C5:BC:78:6F:C8:79:1E:6B:B0:79:79:AE:D9",
-          "validFrom": "Sep 30 00:00:00 2026 GMT",
-          "validTo": "Dec 29 23:59:59 2026 GMT",
+          "sha256": "03785a042e7ac987d60b93122a70823d36915caab0e2db4b57ace024e664087c",
+          "fingerprint256": "03:78:5A:04:2E:7A:C9:87:D6:0B:93:12:2A:70:82:3D:36:91:5C:AA:B0:E2:DB:4B:57:AC:E0:24:E6:64:08:7C",
+          "validFrom": "Oct  1 00:00:00 2026 GMT",
+          "validTo": "Dec 30 23:59:59 2026 GMT",
           "p256Ca": false,
           "p256CaNames": [],
           "p256Any": false,
@@ -3481,10 +3517,10 @@
               "isP256": false,
               "isCa": false,
               "pq": false,
-              "sha256": "31102f229c446ee6a4199e99faba5fc0cc29fec5bc786fc8791e6bb07979aed9",
-              "fingerprint256": "31:10:2F:22:9C:44:6E:E6:A4:19:9E:99:FA:BA:5F:C0:CC:29:FE:C5:BC:78:6F:C8:79:1E:6B:B0:79:79:AE:D9",
-              "validFrom": "Sep 30 00:00:00 2026 GMT",
-              "validTo": "Dec 29 23:59:59 2026 GMT"
+              "sha256": "03785a042e7ac987d60b93122a70823d36915caab0e2db4b57ace024e664087c",
+              "fingerprint256": "03:78:5A:04:2E:7A:C9:87:D6:0B:93:12:2A:70:82:3D:36:91:5C:AA:B0:E2:DB:4B:57:AC:E0:24:E6:64:08:7C",
+              "validFrom": "Oct  1 00:00:00 2026 GMT",
+              "validTo": "Dec 30 23:59:59 2026 GMT"
             },
             {
               "subject": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
@@ -3521,7 +3557,7 @@
               "validTo": "Jan 15 12:00:00 2038 GMT"
             }
           ],
-          "evidence": "data/certs/sha256-31102f229c446ee6a4199e99faba5fc0cc29fec5bc786fc8791e6bb07979aed9.pem"
+          "evidence": "data/certs/sha256-03785a042e7ac987d60b93122a70823d36915caab0e2db4b57ace024e664087c.pem"
         }
       },
       "pqKemAny": true,
