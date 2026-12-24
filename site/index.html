@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Post-Quantum HTTPS Reality Check — 8/8 use PQ key exchange, 0/8 use PQ certificates</title>
-  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate. 2 of 8 still chain to an ECDSA P-256 CA key that Chrome will distrust on 15 March 2027." />
+  <meta name="description" content="Live, daily-checked dashboard: the eight companies that signed the December 2026 post-quantum statement all use post-quantum key exchange, but none serve a post-quantum HTTPS certificate. 1 of 8 still chain to an ECDSA P-256 CA key that Chrome will distrust on 15 March 2027." />
   <meta name="theme-color" content="#0b0f14" />
   <meta property="og:title" content="Post-Quantum HTTPS Reality Check" />
-  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. 2 of 8 still chain to an ECDSA P-256 CA key that Chrome distrusts from 15 March 2027." />
+  <meta property="og:description" content="8 of 8 signatories use post-quantum key exchange. 0 of 8 serve a post-quantum HTTPS certificate. 1 of 8 still chain to an ECDSA P-256 CA key that Chrome distrusts from 15 March 2027." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext x='50' y='69' font-size='54' text-anchor='middle' fill='%2335e0a1'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
@@ -47,7 +47,7 @@
       </p>
       <p class="lede lede--strong">
         But a post-quantum handshake is not a post-quantum certificate. We probe the signatories’ own HTTPS endpoints
-        every day. As of <time datetime="2026-12-23T13:52:43.200Z" data-local-time>23 Dec 2026, 13:52 UTC</time>:
+        every day. As of <time datetime="2026-12-24T13:56:47.008Z" data-local-time>24 Dec 2026, 13:56 UTC</time>:
       </p>
 
       <div class="verdict" id="verdict">
@@ -61,7 +61,7 @@
             <span>serve a post-quantum-signed <strong>HTTPS certificate</strong>.</span>
           </div>
           <div class="verdict-line">
-            <span class="verdict-num warn">6/8</span>
+            <span class="verdict-num warn">7/8</span>
             <span>are clear of Chrome’s <strong>P-256 CA shutdown</strong> on 15 March 2027.</span>
           </div>
         </div>
@@ -196,14 +196,14 @@
       </div>
       <div class="counters counters--browser">
         <article class="counter counter--good">
-          <span class="counter-num">6<span class="counter-den">/8</span></span>
+          <span class="counter-num">7<span class="counter-den">/8</span></span>
           <h3>Chrome-clear signatories</h3>
-          <p>No ECDSA P-256 CA key in the served chain. 2 of 8 still have one and need a reissue.</p>
+          <p>No ECDSA P-256 CA key in the served chain. 1 of 8 still have one and need a reissue.</p>
         </article>
         <article class="counter counter--info">
-          <span class="counter-num">14<span class="counter-den">/20</span></span>
+          <span class="counter-num">15<span class="counter-den">/20</span></span>
           <h3>Chrome-clear promoters</h3>
-          <p>The same test for the agencies, standards bodies and vendors. 6 of 20 still chain to a P-256 CA key.</p>
+          <p>The same test for the agencies, standards bodies and vendors. 5 of 20 still chain to a P-256 CA key.</p>
         </article>
         <article class="counter counter--warn">
           <span class="counter-num">0<span class="counter-den">/8</span></span>
@@ -238,7 +238,7 @@
               <th scope="row">No ECDSA P-256 CA key after 15 Mar 2027</th>
               <td data-label="Set by">Chrome</td>
               <td data-label="How this page checks it">Public-key curve of every CA certificate in the served chain</td>
-              <td data-label="Result now">6/8 clear · 2 need reissue</td>
+              <td data-label="Result now">7/8 clear · 1 need reissue</td>
             </tr>
             <tr>
               <th scope="row">Server key moved off ECDSA P-256 <span class="tag">advisory</span></th>
@@ -387,16 +387,16 @@
             <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
-            <span class="badge badge--classical">ECDSA P-256</span>
+            <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
-          <td data-label="Validity"><span class="small">Renewed 15 Dec 2026</span><span class="cell-note">Next renewal 13 Feb 2027</span></td>
-          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
+          <td data-label="Validity"><span class="small">Renewed 24 Dec 2026</span><span class="cell-note">Next renewal 22 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
-            <span class="small">WE1</span>
+            <span class="small">WE6</span>
             <span class="cell-note mono">EC P-256</span>
-            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
-            <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-223448d2c259c62a3746599fc7dea6eef5bb8002d9775de0876049d37b5f9bda.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 22:34:48:D2:C2:59:C6:2A:37:46:59:9F:C7:DE:A6:EE:F5:BB:80:02:D9:77:5D:E0:87:60:49:D3:7B:5F:9B:DA">SHA-256 223448d2c259c62a…</a></span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384</span>
+            <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-3cb6a542a1d5d8df238283a827c2fde752bc6b00ab6a4d9221cf8364933fc787.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 3C:B6:A5:42:A1:D5:D8:DF:23:82:83:A8:27:C2:FD:E7:52:BC:6B:00:AB:6A:4D:92:21:CF:83:64:93:3F:C7:87">SHA-256 3cb6a542a1d5d8df…</a></span>
           </td>
         </tr>
         <tr>
@@ -619,10 +619,10 @@
             <td>Cloudflare</td>
             <td class="mono">www.cloudflare.com</td>
             <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
-            <td><span class="badge badge--classical">ECDSA P-256</span></td>
-            <td>13 Feb 2027</td>
-            <td><span class="badge badge--bad">P-256 CA</span></td>
-            <td>WE1<br /><a class="fingerprint mono" href="data/certs/sha256-223448d2c259c62a3746599fc7dea6eef5bb8002d9775de0876049d37b5f9bda.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 22:34:48:D2:C2:59:C6:2A:37:46:59:9F:C7:DE:A6:EE:F5:BB:80:02:D9:77:5D:E0:87:60:49:D3:7B:5F:9B:DA">SHA-256 223448d2c259c62a…</a></td>
+            <td><span class="badge badge--classical">ECDSA P-384</span></td>
+            <td>22 Feb 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
+            <td>WE6<br /><a class="fingerprint mono" href="data/certs/sha256-3cb6a542a1d5d8df238283a827c2fde752bc6b00ab6a4d9221cf8364933fc787.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 3C:B6:A5:42:A1:D5:D8:DF:23:82:83:A8:27:C2:FD:E7:52:BC:6B:00:AB:6A:4D:92:21:CF:83:64:93:3F:C7:87">SHA-256 3cb6a542a1d5d8df…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
           </tr>
@@ -740,10 +740,10 @@
             <td>OpenAI</td>
             <td class="mono">chatgpt.com</td>
             <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
-            <td><span class="badge badge--classical">ECDSA P-256</span></td>
-            <td>16 Feb 2027</td>
-            <td><span class="badge badge--bad">P-256 CA</span></td>
-            <td>WE1<br /><a class="fingerprint mono" href="data/certs/sha256-283a2025d3dc19df716b51c7f7b921cd4dccd11dfb809590d5de0ba8d10c4880.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 28:3A:20:25:D3:DC:19:DF:71:6B:51:C7:F7:B9:21:CD:4D:CC:D1:1D:FB:80:95:90:D5:DE:0B:A8:D1:0C:48:80">SHA-256 283a2025d3dc19df…</a></td>
+            <td><span class="badge badge--classical">ECDSA P-384</span></td>
+            <td>23 Mar 2027</td>
+            <td><span class="badge badge--good">clear</span></td>
+            <td>YE1<br /><a class="fingerprint mono" href="data/certs/sha256-866b7ec79daa4c73467bbb50c4d3e86266a5c87128fb211e4cc8a8f5eeb59e6f.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 86:6B:7E:C7:9D:AA:4C:73:46:7B:BB:50:C4:D3:E8:62:66:A5:C8:71:28:FB:21:1E:4C:C8:A8:F5:EE:B5:9E:6F">SHA-256 866b7ec79daa4c73…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
           </tr>
@@ -785,9 +785,9 @@
             <td class="mono">www.meta.com</td>
             <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
-            <td>30 Dec 2026</td>
+            <td>31 Dec 2026</td>
             <td><span class="badge badge--good">clear</span></td>
-            <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-03785a042e7ac987d60b93122a70823d36915caab0e2db4b57ace024e664087c.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 03:78:5A:04:2E:7A:C9:87:D6:0B:93:12:2A:70:82:3D:36:91:5C:AA:B0:E2:DB:4B:57:AC:E0:24:E6:64:08:7C">SHA-256 03785a042e7ac987…</a></td>
+            <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-ef03101c2ecd952f9294249a63024b8df4bcf38b47a46e984fb83ea651eeced0.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: EF:03:10:1C:2E:CD:95:2F:92:94:24:9A:63:02:4B:8D:F4:BC:F3:8B:47:A4:6E:98:4F:B8:3E:A6:51:EE:CE:D0">SHA-256 ef03101c2ecd952f…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
           </tr>
@@ -796,9 +796,9 @@
             <td class="mono">meta.com</td>
             <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
-            <td>30 Dec 2026</td>
+            <td>31 Dec 2026</td>
             <td><span class="badge badge--good">clear</span></td>
-            <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-e38d82d6089e39860d251f3c40a51f2f6a1db331215614fbe3853a7edb6d1b43.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: E3:8D:82:D6:08:9E:39:86:0D:25:1F:3C:40:A5:1F:2F:6A:1D:B3:31:21:56:14:FB:E3:85:3A:7E:DB:6D:1B:43">SHA-256 e38d82d6089e3986…</a></td>
+            <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-f59c59f30c87e217b2ec06ba3f97061f180b11e07d5495ac627f820e08aa42f8.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: F5:9C:59:F3:0C:87:E2:17:B2:EC:06:BA:3F:97:06:1F:18:0B:11:E0:7D:54:95:AC:62:7F:82:0E:08:AA:42:F8">SHA-256 f59c59f30c87e217…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
           </tr>
@@ -807,9 +807,9 @@
             <td class="mono">facebook.com</td>
             <td><span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span></td>
             <td><span class="badge badge--classical">RSA-SHA256</span></td>
-            <td>30 Dec 2026</td>
+            <td>31 Dec 2026</td>
             <td><span class="badge badge--good">clear</span></td>
-            <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-ba09ec99fcd1448fe17a53cecd69a313874d10f5c19bff077c58c9d6457ca97f.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: BA:09:EC:99:FC:D1:44:8F:E1:7A:53:CE:CD:69:A3:13:87:4D:10:F5:C1:9B:FF:07:7C:58:C9:D6:45:7C:A9:7F">SHA-256 ba09ec99fcd1448f…</a></td>
+            <td>DigiCert Global G2 TLS RSA SHA256 2020 CA1<br /><a class="fingerprint mono" href="data/certs/sha256-9a30e2857297c744d6caad99e41be759cd7bdbd40df4aa97ca6315047038dcad.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 9A:30:E2:85:72:97:C7:44:D6:CA:AD:99:E4:1B:E7:59:CD:7B:DB:D4:0D:F4:AA:97:CA:63:15:04:70:38:DC:AD">SHA-256 9a30e2857297c744…</a></td>
             <td><span class="mark mark--yes" aria-label="PQ key exchange">✓</span></td>
             <td><span class="mark mark--no" aria-label="classical certificate">✗</span></td>
           </tr></tbody>
@@ -817,7 +817,7 @@
       </div>
     </details>
       <p class="footnote">
-        Probe time: 23 Dec 2026, 13:52 UTC. We probe three hostnames per company; the table above shows the primary.
+        Probe time: 24 Dec 2026, 13:56 UTC. We probe three hostnames per company; the table above shows the primary.
         A handshake can terminate at a CDN or edge provider rather than the company’s own origin. That still tells you
         what a browser sees at the front door; it does not describe every internal system. Amazon’s apex
         <span class="mono">amazon.com</span> still negotiates classical <span class="mono">X25519</span>;
@@ -983,16 +983,16 @@
             <span class="badge badge--good">X25519MLKEM768</span><span class="cell-note">Hybrid PQ</span>
           </td>
           <td data-label="Certificate signature">
-            <span class="badge badge--classical">ECDSA P-256</span>
+            <span class="badge badge--classical">ECDSA P-384</span>
             <span class="cell-note"><span class="mark mark--no" aria-label="classical certificate">✗</span> classical certificate</span>
           </td>
-          <td data-label="Validity"><span class="small">Renewed 26 Oct 2026</span><span class="cell-note">Next renewal 24 Jan 2027</span></td>
-          <td data-label="Chrome 2027"><span class="badge badge--bad">P-256 CA</span><span class="cell-note">Reissue before 15&nbsp;Mar&nbsp;2027: WE1</span></td>
+          <td data-label="Validity"><span class="small">Renewed 24 Dec 2026</span><span class="cell-note">Next renewal 22 Feb 2027</span></td>
+          <td data-label="Chrome 2027"><span class="badge badge--good">Clear</span><span class="cell-note">No P-256 CA key in served chain</span></td>
           <td data-label="Issued by">
-            <span class="small">WE1</span>
+            <span class="small">WE6</span>
             <span class="cell-note mono">EC P-256</span>
-            <span class="cell-note mono">chain: EC P-256 → EC P-256 → EC P-384</span>
-            <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-45975fa52d4746f161c702d395db62304fb812f32dddef0f3af143917adfb9b1.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: 45:97:5F:A5:2D:47:46:F1:61:C7:02:D3:95:DB:62:30:4F:B8:12:F3:2D:DD:EF:0F:3A:F1:43:91:7A:DF:B9:B1">SHA-256 45975fa52d4746f1…</a></span>
+            <span class="cell-note mono">chain: EC P-256 → EC P-384 → EC P-384</span>
+            <span class="cell-note"><a class="fingerprint mono" href="data/certs/sha256-bc3e9f0f76108c043dfb52de4d5796a266aba4188856f762e708b9d7e544b1fa.pem" target="_blank" rel="noopener noreferrer" title="SHA-256: BC:3E:9F:0F:76:10:8C:04:3D:FB:52:DE:4D:57:96:A2:66:AB:A4:18:88:56:F7:62:E7:08:B9:D7:E5:44:B1:FA">SHA-256 bc3e9f0f76108c04…</a></span>
           </td>
         </tr>
         <tr>
@@ -1388,7 +1388,7 @@
         </table>
       </div>
       <p class="footnote">
-        Probe time: 23 Dec 2026, 13:52 UTC. This is a curated, representative list, not every site that uses the phrase
+        Probe time: 24 Dec 2026, 13:56 UTC. This is a curated, representative list, not every site that uses the phrase
         “post-quantum”. Government and standards bodies are included because they publish the migration rules; vendors,
         community projects and media sites are included because they promote it. Promoter results are excluded from the eight-signatory counters
         and from the daily trend chart. All 30 promoter probes succeeded.
@@ -1625,22 +1625,22 @@
          <text class="axis" x="26" y="132" text-anchor="end">0</text><line class="grid" x1="34" y1="75" x2="686" y2="75" />
          <text class="axis" x="26" y="79" text-anchor="end">4</text><line class="grid" x1="34" y1="22" x2="686" y2="22" />
          <text class="axis" x="26" y="26" text-anchor="end">8</text>
-        <path class="line line--kem" d="M34.0,22.0 L70.2,22.0 L106.4,22.0 L142.7,22.0 L178.9,22.0 L215.1,22.0 L251.3,22.0 L287.6,22.0 L323.8,22.0 L360.0,22.0 L396.2,22.0 L432.4,22.0 L468.7,22.0 L504.9,22.0 L541.1,22.0 L577.3,22.0 L613.6,22.0 L649.8,22.0 L686.0,22.0" />
-        <path class="line line--cert" d="M34.0,128.0 L70.2,128.0 L106.4,128.0 L142.7,128.0 L178.9,128.0 L215.1,128.0 L251.3,128.0 L287.6,128.0 L323.8,128.0 L360.0,128.0 L396.2,128.0 L432.4,128.0 L468.7,128.0 L504.9,128.0 L541.1,128.0 L577.3,128.0 L613.6,128.0 L649.8,128.0 L686.0,128.0" />
-        <circle class="dot dot--kem" cx="34.0" cy="22.0" r="4"><title>4 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="70.2" cy="22.0" r="4"><title>5 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="106.4" cy="22.0" r="4"><title>6 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="142.7" cy="22.0" r="4"><title>7 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="178.9" cy="22.0" r="4"><title>8 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="215.1" cy="22.0" r="4"><title>9 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="251.3" cy="22.0" r="4"><title>10 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="287.6" cy="22.0" r="4"><title>11 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="323.8" cy="22.0" r="4"><title>12 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="360.0" cy="22.0" r="4"><title>13 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="396.2" cy="22.0" r="4"><title>15 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="432.4" cy="22.0" r="4"><title>16 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="468.7" cy="22.0" r="4"><title>17 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="504.9" cy="22.0" r="4"><title>18 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="541.1" cy="22.0" r="4"><title>19 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="577.3" cy="22.0" r="4"><title>20 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="613.6" cy="22.0" r="4"><title>21 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="649.8" cy="22.0" r="4"><title>22 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="686.0" cy="22.0" r="4"><title>23 Dec 2026: 8/8</title></circle>
-        <circle class="dot dot--cert" cx="34.0" cy="128.0" r="4"><title>4 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="70.2" cy="128.0" r="4"><title>5 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="106.4" cy="128.0" r="4"><title>6 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="142.7" cy="128.0" r="4"><title>7 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="178.9" cy="128.0" r="4"><title>8 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="215.1" cy="128.0" r="4"><title>9 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="251.3" cy="128.0" r="4"><title>10 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="287.6" cy="128.0" r="4"><title>11 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="323.8" cy="128.0" r="4"><title>12 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="360.0" cy="128.0" r="4"><title>13 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="396.2" cy="128.0" r="4"><title>15 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="432.4" cy="128.0" r="4"><title>16 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="468.7" cy="128.0" r="4"><title>17 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="504.9" cy="128.0" r="4"><title>18 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="541.1" cy="128.0" r="4"><title>19 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="577.3" cy="128.0" r="4"><title>20 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="613.6" cy="128.0" r="4"><title>21 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="649.8" cy="128.0" r="4"><title>22 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="686.0" cy="128.0" r="4"><title>23 Dec 2026: 0/8</title></circle>
+        <path class="line line--kem" d="M34.0,22.0 L68.3,22.0 L102.6,22.0 L136.9,22.0 L171.3,22.0 L205.6,22.0 L239.9,22.0 L274.2,22.0 L308.5,22.0 L342.8,22.0 L377.2,22.0 L411.5,22.0 L445.8,22.0 L480.1,22.0 L514.4,22.0 L548.7,22.0 L583.1,22.0 L617.4,22.0 L651.7,22.0 L686.0,22.0" />
+        <path class="line line--cert" d="M34.0,128.0 L68.3,128.0 L102.6,128.0 L136.9,128.0 L171.3,128.0 L205.6,128.0 L239.9,128.0 L274.2,128.0 L308.5,128.0 L342.8,128.0 L377.2,128.0 L411.5,128.0 L445.8,128.0 L480.1,128.0 L514.4,128.0 L548.7,128.0 L583.1,128.0 L617.4,128.0 L651.7,128.0 L686.0,128.0" />
+        <circle class="dot dot--kem" cx="34.0" cy="22.0" r="4"><title>4 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="68.3" cy="22.0" r="4"><title>5 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="102.6" cy="22.0" r="4"><title>6 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="136.9" cy="22.0" r="4"><title>7 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="171.3" cy="22.0" r="4"><title>8 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="205.6" cy="22.0" r="4"><title>9 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="239.9" cy="22.0" r="4"><title>10 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="274.2" cy="22.0" r="4"><title>11 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="308.5" cy="22.0" r="4"><title>12 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="342.8" cy="22.0" r="4"><title>13 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="377.2" cy="22.0" r="4"><title>15 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="411.5" cy="22.0" r="4"><title>16 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="445.8" cy="22.0" r="4"><title>17 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="480.1" cy="22.0" r="4"><title>18 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="514.4" cy="22.0" r="4"><title>19 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="548.7" cy="22.0" r="4"><title>20 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="583.1" cy="22.0" r="4"><title>21 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="617.4" cy="22.0" r="4"><title>22 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="651.7" cy="22.0" r="4"><title>23 Dec 2026: 8/8</title></circle><circle class="dot dot--kem" cx="686.0" cy="22.0" r="4"><title>24 Dec 2026: 8/8</title></circle>
+        <circle class="dot dot--cert" cx="34.0" cy="128.0" r="4"><title>4 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="68.3" cy="128.0" r="4"><title>5 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="102.6" cy="128.0" r="4"><title>6 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="136.9" cy="128.0" r="4"><title>7 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="171.3" cy="128.0" r="4"><title>8 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="205.6" cy="128.0" r="4"><title>9 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="239.9" cy="128.0" r="4"><title>10 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="274.2" cy="128.0" r="4"><title>11 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="308.5" cy="128.0" r="4"><title>12 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="342.8" cy="128.0" r="4"><title>13 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="377.2" cy="128.0" r="4"><title>15 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="411.5" cy="128.0" r="4"><title>16 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="445.8" cy="128.0" r="4"><title>17 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="480.1" cy="128.0" r="4"><title>18 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="514.4" cy="128.0" r="4"><title>19 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="548.7" cy="128.0" r="4"><title>20 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="583.1" cy="128.0" r="4"><title>21 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="617.4" cy="128.0" r="4"><title>22 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="651.7" cy="128.0" r="4"><title>23 Dec 2026: 0/8</title></circle><circle class="dot dot--cert" cx="686.0" cy="128.0" r="4"><title>24 Dec 2026: 0/8</title></circle>
         <text class="axis" x="34" y="146">4 Dec 2026</text>
-        <text class="axis" x="686" y="146" text-anchor="end">23 Dec 2026</text>
+        <text class="axis" x="686" y="146" text-anchor="end">24 Dec 2026</text>
       </svg>
       <figcaption>
         <span class="legend"><i class="swatch swatch--kem"></i>PQ key exchange</span>
         <span class="legend"><i class="swatch swatch--cert"></i>PQ certificate</span>
-        <span class="muted">One point per UTC day, last 19 days.</span>
+        <span class="muted">One point per UTC day, last 20 days.</span>
       </figcaption>
     </figure>
       <p class="footnote">
         History is committed to the repository, so the trend survives beyond the last deployment.
-        Latest snapshot: 23 Dec 2026.
+        Latest snapshot: 24 Dec 2026.
       </p>
     </section>
 
@@ -1915,7 +1915,7 @@
         <p class="muted">Live facts, public sources, no tracking.</p>
       </div>
       <div class="footer-meta">
-        <p>Last probe: <time datetime="2026-12-23T13:52:43.200Z">23 Dec 2026, 13:52 UTC</time></p>
+        <p>Last probe: <time datetime="2026-12-24T13:56:47.008Z">24 Dec 2026, 13:56 UTC</time></p>
         <p>
           <a href="data/live.json">Raw JSON</a>
           <span aria-hidden="true">·</span><a href="data/certs/index.json">Certificate evidence</a>
