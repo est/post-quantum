@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:56:47.008Z",
+  "generatedAt": "2026-12-25T13:52:19.862Z",
   "certificates": [
     {
       "sha256": "f466456ab9a189f99aee6c61f43592fa8bce11cff50f36cce6ad2e625ca5691c",
@@ -978,6 +978,54 @@
       ]
     },
     {
+      "sha256": "6fb38bab80a248b3836db8d428e1a58d6ae718f5391582bcb3276bf9ccd0e2d3",
+      "fingerprint256": "6F:B3:8B:AB:80:A2:48:B3:83:6D:B8:D4:28:E1:A5:8D:6A:E7:18:F5:39:15:82:BC:B3:27:6B:F9:CC:D0:E2:D3",
+      "file": "data/certs/sha256-6fb38bab80a248b3836db8d428e1a58d6ae718f5391582bcb3276bf9ccd0e2d3.pem",
+      "subject": "*.www.meta.com",
+      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "signature": "RSA-SHA256",
+      "key": "RSA 2048",
+      "validFrom": "Oct  3 00:00:00 2026 GMT",
+      "validTo": "Jan  1 23:59:59 2027 GMT",
+      "firstSeen": "2026-12-25T13:52:19.862Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
+      "hosts": [
+        "www.meta.com"
+      ]
+    },
+    {
+      "sha256": "4933582f9d0faf9185e52f771ca27694a1b9630f1afe6fd71357ab9175ec09e2",
+      "fingerprint256": "49:33:58:2F:9D:0F:AF:91:85:E5:2F:77:1C:A2:76:94:A1:B9:63:0F:1A:FE:6F:D7:13:57:AB:91:75:EC:09:E2",
+      "file": "data/certs/sha256-4933582f9d0faf9185e52f771ca27694a1b9630f1afe6fd71357ab9175ec09e2.pem",
+      "subject": "*.meta.com",
+      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "signature": "RSA-SHA256",
+      "key": "RSA 2048",
+      "validFrom": "Oct  3 00:00:00 2026 GMT",
+      "validTo": "Jan  1 23:59:59 2027 GMT",
+      "firstSeen": "2026-12-25T13:52:19.862Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
+      "hosts": [
+        "meta.com"
+      ]
+    },
+    {
+      "sha256": "dba72dc1ca7dccd5b6f64ee8e5fd2bc8316746964813bbe2f85565f3c2ff4ec3",
+      "fingerprint256": "DB:A7:2D:C1:CA:7D:CC:D5:B6:F6:4E:E8:E5:FD:2B:C8:31:67:46:96:48:13:BB:E2:F8:55:65:F3:C2:FF:4E:C3",
+      "file": "data/certs/sha256-dba72dc1ca7dccd5b6f64ee8e5fd2bc8316746964813bbe2f85565f3c2ff4ec3.pem",
+      "subject": "*.facebook.com",
+      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "signature": "RSA-SHA256",
+      "key": "EC P-256",
+      "validFrom": "Oct  3 00:00:00 2026 GMT",
+      "validTo": "Jan  1 23:59:59 2027 GMT",
+      "firstSeen": "2026-12-25T13:52:19.862Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
+      "hosts": [
+        "facebook.com"
+      ]
+    },
+    {
       "sha256": "f42c456afffcae42883472b2af20a15d6a0676e9eb819536f92a0297c75f8541",
       "fingerprint256": "F4:2C:45:6A:FF:FC:AE:42:88:34:72:B2:AF:20:A1:5D:6A:06:76:E9:EB:81:95:36:F9:2A:02:97:C7:5F:85:41",
       "file": "data/certs/sha256-f42c456afffcae42883472b2af20a15d6a0676e9eb819536f92a0297c75f8541.pem",
@@ -1069,7 +1117,7 @@
       "validFrom": "Jan 22 19:55:21 2026 GMT",
       "validTo": "Jan 17 19:55:21 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.microsoft.com"
       ]
@@ -1149,7 +1197,7 @@
       "validFrom": "Oct 27 06:01:21 2026 GMT",
       "validTo": "Jan 25 06:01:20 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "cyber.gov.au"
       ]
@@ -1198,7 +1246,7 @@
       "validFrom": "Oct 28 12:52:23 2026 GMT",
       "validTo": "Jan 26 12:52:22 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "csrc.nist.gov"
       ]
@@ -1214,7 +1262,7 @@
       "validFrom": "Dec 12 00:00:00 2026 GMT",
       "validTo": "Jan 26 23:59:59 2027 GMT",
       "firstSeen": "2026-12-12T22:15:45.530Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.digicert.com"
       ]
@@ -1230,7 +1278,7 @@
       "validFrom": "Oct 31 12:30:47 2026 GMT",
       "validTo": "Jan 29 13:30:33 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.sandboxaq.com"
       ]
@@ -1262,7 +1310,7 @@
       "validFrom": "Nov  3 00:18:09 2026 GMT",
       "validTo": "Feb  1 01:18:06 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "postquantum.com"
       ]
@@ -1278,7 +1326,7 @@
       "validFrom": "Nov  3 15:26:23 2026 GMT",
       "validTo": "Feb  1 15:26:22 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.anthropic.com"
       ]
@@ -1294,7 +1342,7 @@
       "validFrom": "Nov  3 18:24:44 2026 GMT",
       "validTo": "Feb  1 18:24:43 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "anthropic.com"
       ]
@@ -1310,7 +1358,7 @@
       "validFrom": "Nov  3 20:48:17 2026 GMT",
       "validTo": "Feb  1 20:48:16 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "nsa.gov",
         "www.nsa.gov"
@@ -1327,7 +1375,7 @@
       "validFrom": "Nov  3 22:47:56 2026 GMT",
       "validTo": "Feb  1 23:47:08 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "cloudflare.com"
       ]
@@ -1343,7 +1391,7 @@
       "validFrom": "Nov  5 10:30:45 2026 GMT",
       "validTo": "Feb  3 11:25:18 2027 GMT",
       "firstSeen": "2026-12-04T07:12:08.787Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "mozilla.org"
       ]
@@ -1359,7 +1407,7 @@
       "validFrom": "Nov  8 13:43:37 2026 GMT",
       "validTo": "Feb  6 13:43:36 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "claude.ai"
       ]
@@ -1375,7 +1423,7 @@
       "validFrom": "Nov  8 14:30:30 2026 GMT",
       "validTo": "Feb  6 15:30:27 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "etsi.org"
       ]
@@ -1391,7 +1439,7 @@
       "validFrom": "Feb  6 00:00:00 2026 GMT",
       "validTo": "Feb  7 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.oracle.com"
       ]
@@ -1455,7 +1503,7 @@
       "validFrom": "Nov 10 23:05:06 2026 GMT",
       "validTo": "Feb  9 00:03:25 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.pqshield.com"
       ]
@@ -1471,7 +1519,7 @@
       "validFrom": "Nov 16 16:51:42 2026 GMT",
       "validTo": "Feb  9 20:22:52 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "apple.com"
       ]
@@ -1487,7 +1535,7 @@
       "validFrom": "Nov 12 18:40:38 2026 GMT",
       "validTo": "Feb 10 19:40:31 2027 GMT",
       "firstSeen": "2026-12-04T07:12:08.787Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "blog.mozilla.org"
       ]
@@ -1503,7 +1551,7 @@
       "validFrom": "Nov 13 19:11:51 2026 GMT",
       "validTo": "Feb 11 20:11:39 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.keyfactor.com"
       ]
@@ -1519,7 +1567,7 @@
       "validFrom": "Nov 14 05:25:41 2026 GMT",
       "validTo": "Feb 12 06:25:38 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "openai.com",
         "www.openai.com"
@@ -1536,7 +1584,7 @@
       "validFrom": "Dec 15 04:56:01 2026 GMT",
       "validTo": "Feb 13 03:55:57 2027 GMT",
       "firstSeen": "2026-12-16T02:22:27.913Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.etsi.org"
       ]
@@ -1584,7 +1632,7 @@
       "validFrom": "Aug  2 00:00:00 2026 GMT",
       "validTo": "Feb 15 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "ncsc.gov.uk"
       ]
@@ -1600,7 +1648,7 @@
       "validFrom": "Nov 18 12:57:54 2026 GMT",
       "validTo": "Feb 16 12:57:53 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.cyber.gov.au"
       ]
@@ -1664,7 +1712,7 @@
       "validFrom": "Dec 24 01:12:52 2026 GMT",
       "validTo": "Feb 22 00:12:22 2027 GMT",
       "firstSeen": "2026-12-24T13:56:47.008Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.cloudflare.com"
       ]
@@ -1680,7 +1728,7 @@
       "validFrom": "Dec 24 06:05:43 2026 GMT",
       "validTo": "Feb 22 05:05:41 2027 GMT",
       "firstSeen": "2026-12-24T13:56:47.008Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.ncsc.gov.uk"
       ]
@@ -1696,7 +1744,7 @@
       "validFrom": "Nov 30 08:34:09 2026 GMT",
       "validTo": "Feb 22 08:34:08 2027 GMT",
       "firstSeen": "2026-12-16T02:22:27.913Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "cloud.google.com",
         "google.com"
@@ -1730,7 +1778,7 @@
       "validFrom": "Nov 30 08:37:04 2026 GMT",
       "validTo": "Feb 22 08:37:03 2027 GMT",
       "firstSeen": "2026-12-16T02:22:27.913Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.google.com"
       ]
@@ -1749,6 +1797,22 @@
       "lastSeen": "2026-12-15T01:51:50.849Z",
       "hosts": [
         "www.google.com"
+      ]
+    },
+    {
+      "sha256": "5430c4a089f4dbca5300097cbef962a5973b9db8ee24a4ccf3da94645d4917f6",
+      "fingerprint256": "54:30:C4:A0:89:F4:DB:CA:53:00:09:7C:BE:F9:62:A5:97:3B:9D:B8:EE:24:A4:CC:F3:DA:94:64:5D:49:17:F6",
+      "file": "data/certs/sha256-5430c4a089f4dbca5300097cbef962a5973b9db8ee24a4ccf3da94645d4917f6.pem",
+      "subject": "chatgpt.com",
+      "issuer": "WE6",
+      "signature": "ECDSA P-384",
+      "key": "EC P-256",
+      "validFrom": "Dec 25 08:31:34 2026 GMT",
+      "validTo": "Feb 23 07:31:01 2027 GMT",
+      "firstSeen": "2026-12-25T13:52:19.862Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
+      "hosts": [
+        "chatgpt.com"
       ]
     },
     {
@@ -1778,7 +1842,7 @@
       "validFrom": "Aug 17 00:00:00 2026 GMT",
       "validTo": "Mar  3 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "cisa.gov",
         "www.cisa.gov"
@@ -1795,7 +1859,7 @@
       "validFrom": "Aug 19 00:00:00 2026 GMT",
       "validTo": "Mar  4 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "aws.amazon.com"
       ]
@@ -1811,7 +1875,7 @@
       "validFrom": "Dec  6 17:03:41 2026 GMT",
       "validTo": "Mar  6 17:03:40 2027 GMT",
       "firstSeen": "2026-12-07T19:40:34.980Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "whitehouse.gov",
         "www.whitehouse.gov"
@@ -1844,7 +1908,7 @@
       "validFrom": "Dec  7 23:23:29 2026 GMT",
       "validTo": "Mar  7 23:23:28 2027 GMT",
       "firstSeen": "2026-12-08T18:32:41.103Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "openquantumsafe.org"
       ]
@@ -1876,7 +1940,7 @@
       "validFrom": "Dec  7 10:37:14 2026 GMT",
       "validTo": "Mar 17 09:37:14 2027 GMT",
       "firstSeen": "2026-12-07T19:40:34.980Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "microsoft.com"
       ]
@@ -1892,7 +1956,7 @@
       "validFrom": "Sep  1 00:00:00 2026 GMT",
       "validTo": "Mar 17 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.enisa.europa.eu"
       ]
@@ -1908,7 +1972,7 @@
       "validFrom": "Dec 20 00:58:12 2026 GMT",
       "validTo": "Mar 20 00:58:11 2027 GMT",
       "firstSeen": "2026-12-20T12:22:57.597Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.mozilla.org"
       ]
@@ -1924,7 +1988,7 @@
       "validFrom": "Dec 20 07:38:13 2026 GMT",
       "validTo": "Mar 20 07:38:12 2027 GMT",
       "firstSeen": "2026-12-20T12:22:57.597Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.nist.gov"
       ]
@@ -1962,6 +2026,38 @@
       ]
     },
     {
+      "sha256": "7c78b2c72293dcb27864c61478ec25c1e2ef2309ec982ca6d528a19d85cf5046",
+      "fingerprint256": "7C:78:B2:C7:22:93:DC:B2:78:64:C6:14:78:EC:25:C1:E2:EF:23:09:EC:98:2C:A6:D5:28:A1:9D:85:CF:50:46",
+      "file": "data/certs/sha256-7c78b2c72293dcb27864c61478ec25c1e2ef2309ec982ca6d528a19d85cf5046.pem",
+      "subject": "imperva.com",
+      "issuer": "GlobalSign Atlas R46 DV TLS CA 2026 Q4",
+      "signature": "RSA-SHA256",
+      "key": "RSA 2048",
+      "validFrom": "Dec 24 19:58:21 2026 GMT",
+      "validTo": "Mar 24 19:58:21 2027 GMT",
+      "firstSeen": "2026-12-25T13:52:19.862Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
+      "hosts": [
+        "www.thalesgroup.com"
+      ]
+    },
+    {
+      "sha256": "fa591d23b2ba5829514fc4a5e2ea50ab47b4f1d9d40ffdbc67ecc6e2dfbce22a",
+      "fingerprint256": "FA:59:1D:23:B2:BA:58:29:51:4F:C4:A5:E2:EA:50:AB:47:B4:F1:D9:D4:0F:FD:BC:67:EC:C6:E2:DF:BC:E2:2A",
+      "file": "data/certs/sha256-fa591d23b2ba5829514fc4a5e2ea50ab47b4f1d9d40ffdbc67ecc6e2dfbce22a.pem",
+      "subject": "developers.cloudflare.com",
+      "issuer": "YE1",
+      "signature": "ECDSA P-384",
+      "key": "EC P-256",
+      "validFrom": "Dec 24 22:51:36 2026 GMT",
+      "validTo": "Mar 24 22:51:35 2027 GMT",
+      "firstSeen": "2026-12-25T13:52:19.862Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
+      "hosts": [
+        "developers.cloudflare.com"
+      ]
+    },
+    {
       "sha256": "b8a26f6bbb9a01a952bea389ebfa18fd3185c3dac0deb382fc56a88bb198782c",
       "fingerprint256": "B8:A2:6F:6B:BB:9A:01:A9:52:BE:A3:89:EB:FA:18:FD:31:85:C3:DA:C0:DE:B3:82:FC:56:A8:8B:B1:98:78:2C",
       "file": "data/certs/sha256-b8a26f6bbb9a01a952bea389ebfa18fd3185c3dac0deb382fc56a88bb198782c.pem",
@@ -1972,7 +2068,7 @@
       "validFrom": "Sep 15 13:19:18 2026 GMT",
       "validTo": "Apr  1 13:19:16 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.bsi.bund.de"
       ]
@@ -1988,7 +2084,7 @@
       "validFrom": "Sep 16 19:05:38 2026 GMT",
       "validTo": "Apr  2 19:05:38 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "azure.microsoft.com"
       ]
@@ -2004,7 +2100,7 @@
       "validFrom": "Sep 20 00:00:00 2026 GMT",
       "validTo": "Apr  5 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "amazon.com"
       ]
@@ -2020,7 +2116,7 @@
       "validFrom": "Oct 21 00:00:00 2026 GMT",
       "validTo": "Apr 30 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "cloud.oracle.com"
       ]
@@ -2036,7 +2132,7 @@
       "validFrom": "Nov 11 19:08:23 2026 GMT",
       "validTo": "May 13 17:54:00 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.apple.com"
       ]
@@ -2052,7 +2148,7 @@
       "validFrom": "Nov 11 19:08:28 2026 GMT",
       "validTo": "May 18 17:29:05 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "support.apple.com"
       ]
@@ -2068,7 +2164,7 @@
       "validFrom": "Nov  9 00:00:00 2026 GMT",
       "validTo": "May 26 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.entrust.com"
       ]
@@ -2084,7 +2180,7 @@
       "validFrom": "Nov 13 15:16:49 2026 GMT",
       "validTo": "May 31 15:16:48 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "cyber.gouv.fr",
         "www.cyber.gouv.fr"
@@ -2101,7 +2197,7 @@
       "validFrom": "Nov 20 00:00:00 2026 GMT",
       "validTo": "Jun  6 23:59:59 2027 GMT",
       "firstSeen": "2026-12-04T02:38:38.459Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "oracle.com"
       ]
@@ -2117,7 +2213,7 @@
       "validFrom": "Dec 11 00:00:00 2026 GMT",
       "validTo": "Jun 26 23:59:59 2027 GMT",
       "firstSeen": "2026-12-11T23:35:35.475Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.amazon.com"
       ]
@@ -2133,7 +2229,7 @@
       "validFrom": "Dec 11 00:00:00 2026 GMT",
       "validTo": "Jun 27 23:59:59 2027 GMT",
       "firstSeen": "2026-12-18T12:50:39.955Z",
-      "lastSeen": "2026-12-24T13:56:47.008Z",
+      "lastSeen": "2026-12-25T13:52:19.862Z",
       "hosts": [
         "www.ibm.com"
       ]
